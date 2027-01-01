@@ -338,6 +338,162 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
             list.removeView(setupDone);
             list.addView(setupDone);
         }
+        mahdiPowerCard();
+    }
+
+    /** Dedicated MAHDI-ANDROID power hub: Profiles, Persistent Memory, Biometric Lock, Export, and Updates. */
+    private void mahdiPowerCard() {
+        LinearLayout g = section(getString(R.string.mahdi_power_title), 16);
+        AgentProfiles.Profile active = AgentProfiles.active(this);
+        g.addView(linkRow(this, getString(R.string.mahdi_profiles_title),
+                active == null ? getString(R.string.mahdi_profiles_sub) : active.name + " · " + Account.nameOf(active.agent),
+                null, v -> profilesSheet()), full());
+        g.addView(linkRow(this, getString(R.string.mahdi_memory_title), getString(R.string.mahdi_memory_sub),
+                null, v -> memorySheet()), full());
+        if (!Edition.MCP) {
+            boolean bioAvail = AppLock.available(this);
+            g.addView(switchRow(this, getString(R.string.mahdi_lock_title),
+                    getString(bioAvail ? R.string.mahdi_lock_sub : R.string.mahdi_lock_unavailable),
+                    AppLock.enabled(this), on -> {
+                        if (!bioAvail) {
+                            Toast.makeText(this, R.string.mahdi_lock_unavailable, Toast.LENGTH_LONG).show();
+                            render();
+                            return;
+                        }
+                        AppLock.setEnabled(this, on);
+                    }), full());
+        }
+        g.addView(linkRow(this, getString(R.string.mahdi_export_title), getString(R.string.mahdi_export_sub),
+                null, v -> exportLatestChat()), full());
+        Sideload upd = Sideload.get();
+        if (upd != null) {
+            g.addView(linkRow(this, getString(R.string.mahdi_update_btn_check),
+                    "v" + BuildInfo.VERSION, null, v -> upd.openUpdateSheet(this)), full());
+        }
+    }
+
+    private void profilesSheet() {
+        LinearLayout c = column(this);
+        c.addView(title(this, getString(R.string.mahdi_profiles_title), 18));
+        TextView info = text(this, getString(R.string.mahdi_profiles_sub), 13, MUTED);
+        info.setPaddingRelative(0, dp(this, 4), 0, dp(this, 8));
+        c.addView(info);
+        final Dialog[] box = new Dialog[1];
+        AgentProfiles.Profile cur = AgentProfiles.active(this);
+        java.util.List<AgentProfiles.Profile> all = AgentProfiles.list(this);
+        for (AgentProfiles.Profile p : all) {
+            String sub = Account.nameOf(p.agent) + (p.model.isEmpty() ? "" : " · " + p.model) + (p.devMode ? " · Dev" : "");
+            boolean sel = cur != null && cur.id.equals(p.id);
+            LinearLayout r = mirrorChoice(p.name, sub, sel, v -> {
+                AgentProfiles.apply(this, p);
+                if (box[0] != null) box[0].dismiss();
+                Toast.makeText(this, p.name, Toast.LENGTH_SHORT).show();
+                render();
+            });
+            r.setOnLongClickListener(v -> {
+                AgentProfiles.remove(this, p.id);
+                if (box[0] != null) box[0].dismiss();
+                profilesSheet();
+                return true;
+            });
+            c.addView(r, full());
+        }
+        Button add = button(this, getString(R.string.mahdi_profiles_add), true);
+        add.setOnClickListener(v -> {
+            if (box[0] != null) box[0].dismiss();
+            addProfileDialog();
+        });
+        c.addView(add, topGap(12));
+        box[0] = bottomSheet(this, c);
+        box[0].show();
+    }
+
+    private void addProfileDialog() {
+        LinearLayout c = column(this);
+        c.addView(title(this, getString(R.string.mahdi_profiles_add), 18));
+        android.widget.EditText nameIn = new android.widget.EditText(this);
+        nameIn.setHint(R.string.mahdi_profiles_name_hint);
+        nameIn.setTextColor(TEXT);
+        nameIn.setHintTextColor(MUTED);
+        nameIn.setSingleLine(true);
+        c.addView(nameIn, topGap(10));
+        Button save = button(this, getString(R.string.mahdi_save), true);
+        final Dialog[] box = new Dialog[1];
+        save.setOnClickListener(v -> {
+            String n = nameIn.getText().toString().trim();
+            if (n.isEmpty()) return;
+            AgentProfiles.Profile p = AgentProfiles.add(this, n, Prefs.backend(this), "", Prefs.devMode(this));
+            AgentProfiles.apply(this, p);
+            if (box[0] != null) box[0].dismiss();
+            render();
+        });
+        c.addView(save, topGap(12));
+        box[0] = bottomSheet(this, c);
+        box[0].show();
+    }
+
+    private void memorySheet() {
+        if (!Linux.installed(this)) {
+            Toast.makeText(this, R.string.helper_linux_missing, Toast.LENGTH_LONG).show();
+            return;
+        }
+        java.io.File memFile = new java.io.File(Linux.root(this), "root/.buddy/work/buddy-memory/main.md");
+        String existing = "";
+        try {
+            if (memFile.isFile()) {
+                existing = new String(java.nio.file.Files.readAllBytes(memFile.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        } catch (Exception ignored) {
+        }
+        LinearLayout c = column(this);
+        c.addView(title(this, getString(R.string.mahdi_memory_title), 18));
+        TextView note = text(this, getString(R.string.mahdi_memory_note), 13, MUTED);
+        note.setPaddingRelative(0, dp(this, 4), 0, dp(this, 8));
+        c.addView(note);
+        android.widget.EditText editor = new android.widget.EditText(this);
+        editor.setText(existing);
+        editor.setTextColor(TEXT);
+        editor.setHintTextColor(MUTED);
+        editor.setHint("## Always\n- Answer in Arabic.\n");
+        editor.setMinLines(6);
+        editor.setMaxLines(12);
+        editor.setGravity(Gravity.TOP | Gravity.START);
+        editor.setBackground(rounded(this, CARD2, 12));
+        int pad = dp(this, 12);
+        editor.setPadding(pad, pad, pad, pad);
+        c.addView(editor, full());
+        final Dialog[] box = new Dialog[1];
+        Button save = button(this, getString(R.string.mahdi_save), true);
+        save.setOnClickListener(v -> {
+            String content = editor.getText().toString();
+            try {
+                java.io.File dir = memFile.getParentFile();
+                if (dir != null && !dir.exists()) dir.mkdirs();
+                java.nio.file.Files.write(memFile.toPath(), content.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                Toast.makeText(this, R.string.mahdi_memory_saved, Toast.LENGTH_SHORT).show();
+                if (box[0] != null) box[0].dismiss();
+            } catch (Exception e) {
+                Toast.makeText(this, String.valueOf(e.getMessage()), Toast.LENGTH_LONG).show();
+            }
+        });
+        c.addView(save, topGap(12));
+        box[0] = bottomSheet(this, c);
+        box[0].show();
+    }
+
+    private void exportLatestChat() {
+        ChatHub hub = ChatHub.get(this);
+        Sessions.Session s = hub.sessions.current;
+        if (s == null || s.messages.isEmpty()) {
+            Toast.makeText(this, R.string.mahdi_export_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String md = ChatExport.toMarkdown(s);
+        Intent send = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, s.title == null || s.title.isEmpty() ? getString(R.string.app_name) : s.title)
+                .putExtra(Intent.EXTRA_TEXT, md);
+        startActivity(Intent.createChooser(send, getString(R.string.mahdi_export_title)));
     }
 
     private void menuGroup(int heading, String... ids) {
@@ -1659,7 +1815,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         LinearLayout legal = section(null, 16);
         legal.addView(linkRow(this, getString(R.string.setup_licences), null, null, v -> licences()));
         legal.addView(linkRow(this, getString(R.string.setup_privacy_policy), null, null, v -> openUrl(Edition.PRIVACY_URL)));
-        TextView ver = monoText(this, "buddy " + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
+        TextView ver = monoText(this, "MAHDI-ANDROID " + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
         ver.setGravity(Gravity.CENTER);
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);

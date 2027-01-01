@@ -41,16 +41,22 @@ public class CheckActivity extends Screen {
     /** About what an agent, node and Alpine's packages need to install or update. */
     static final long SPACE_NEEDED = 1024L * 1024 * 1024;
 
-    /** One check's result: ok, a sentence, and the fix (null: none). */
+    /** One check's result: ok, warn (informational amber note, not a failure), a sentence, and the fix (null: none). */
     static final class Result {
         final String name, detail;
         final boolean ok;
+        final boolean warn;
         final String fixLabel;
         final Runnable fix;
 
         Result(String name, boolean ok, String detail, String fixLabel, Runnable fix) {
+            this(name, ok, false, detail, fixLabel, fix);
+        }
+
+        Result(String name, boolean ok, boolean warn, String detail, String fixLabel, Runnable fix) {
             this.name = name;
             this.ok = ok;
+            this.warn = warn;
             this.detail = detail;
             this.fixLabel = fixLabel;
             this.fix = fix;
@@ -361,7 +367,7 @@ public class CheckActivity extends Screen {
 
         String k414 = Linux.kernel414Warning(this);
         if (k414 != null) {
-            r.add(new Result("Linux Kernel", false, k414, null, null));
+            r.add(new Result("Linux Kernel", true, true, k414, null, null));
         }
         return r;
     }
@@ -528,11 +534,16 @@ public class CheckActivity extends Screen {
             }
             if (Linux.installed(this)) {
                 try {
+                    Mirrors.apply(this);
+                } catch (Exception ignored) {
+                }
+                try {
                     if (!helperCurrent(this)) Helper.resync(this);
                 } catch (Exception ignored) {
                 }
                 try {
-                    Linux.exec(this, "for a in opencode codex pi copilot; do "
+                    Linux.exec(this, "rm -f /tmp/buddy-update-*.gate /tmp/npm*.log 2>/dev/null; "
+                            + "for a in opencode codex pi copilot; do "
                             + "[ -x /root/bin/buddy-update ] && /root/bin/buddy-update --recover \"$a\" >/dev/null 2>&1 || true; "
                             + "done", 45);
                 } catch (Exception ignored) {
@@ -549,11 +560,13 @@ public class CheckActivity extends Screen {
     private LinearLayout resultRow(Result r) {
         LinearLayout l = row(this);
         l.setPaddingRelative(dp(this, 14), dp(this, 12), dp(this, 12), dp(this, 12));
-        l.addView(icon(this, r.ok ? R.drawable.ms_check : R.drawable.ms_error, r.ok ? OK : ERR, 20));
+        int ic = !r.ok ? R.drawable.ms_error : r.warn ? R.drawable.ms_error : R.drawable.ms_check;
+        int col = !r.ok ? ERR : r.warn ? WARN : OK;
+        l.addView(icon(this, ic, col, 20));
         LinearLayout t = column(this);
         t.setPaddingRelative(dp(this, 12), 0, dp(this, 8), 0);
         t.addView(title(this, r.name, 15));
-        if (r.detail != null) t.addView(text(this, r.detail, 13, r.ok ? MUTED : ERR), topGap(2));
+        if (r.detail != null) t.addView(text(this, r.detail, 13, !r.ok ? ERR : r.warn ? WARN : MUTED), topGap(2));
         l.addView(t, weight1());
         if (!r.ok && r.fix != null) {
             Button b = outlinedButton(this, r.fixLabel, ACCENT_TEXT);

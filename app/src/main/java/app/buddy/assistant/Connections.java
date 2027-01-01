@@ -277,11 +277,16 @@ final class Connections {
             return out;
         }
         String url = url(p, api);
-        String[] a = post(url, key, "messages".equals(api), body(api, model, false, Relay.isOpenAi(url)).toString());
+        String[] a = postWithRetry(url, key, "messages".equals(api), body(api, model, false, Relay.isOpenAi(url)).toString());
         boolean ok = a[0].startsWith("2");
         out.put("answers", new JSONObject().put("ok", ok).put("said", ok ? "" : said(a)));
-        if (ok) { // (no answer at all: the tool request would only say the same again)
-            String[] t = post(url, key, "messages".equals(api), body(api, model, true, Relay.isOpenAi(url)).toString());
+        if (ok) { // brief gap reduces HTTP 429 burst limits on shared free tiers (e.g. OpenRouter :free)
+            try {
+                Thread.sleep(1500L);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+            String[] t = postWithRetry(url, key, "messages".equals(api), body(api, model, true, Relay.isOpenAi(url)).toString());
             boolean called = t[0].startsWith("2") && calledTool(api, t[1]);
             out.put("tools", new JSONObject().put("ok", called).put("said", called ? ""
                     : t[0].startsWith("2") ? BuddyApp.str(R.string.conn_check_no_call) : said(t)));
@@ -375,6 +380,21 @@ final class Connections {
         String said = t.isEmpty() ? r[1].trim() : t;
         String s = said.startsWith(r[0] + " ") ? said : (r[0] + " " + said).trim(); // (some repeat the status as their code)
         return s.length() > 400 ? s.substring(0, 400) + "…" : s;
+    }
+
+    /** Retries transient HTTP 429/503 responses with short backoff (helps free tiers like OpenRouter :free). */
+    private static String[] postWithRetry(String url, String key, boolean anthropic, String json) {
+        String[] res = post(url, key, anthropic, json);
+        for (int attempt = 1; attempt <= 2 && ("429".equals(res[0]) || "503".equals(res[0])); attempt++) {
+            try {
+                Thread.sleep(attempt * 2000L);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+            res = post(url, key, anthropic, json);
+        }
+        return res;
     }
 
     /** {status code (or "" when it never answered), body}. The key never shows in either. */

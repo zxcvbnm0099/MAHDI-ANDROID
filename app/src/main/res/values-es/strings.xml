@@ -3476,4 +3476,25 @@
     <string name="mahdi_lang_en">English</string>
     <string name="mahdi_lang_fr">Français</string>
     <string name="mahdi_lang_es">Español</string>
+
+    <!-- MAHDI-ANDROID v4.1.0 power hub & 4-edge bubble resize -->
+    <string name="mahdi_bubble_resize_hint">Consejo: arrastra cualquiera de los 4 bordes o esquinas del panel para redimensionarlo suavemente. Toca dos veces para restablecer.</string>
+    <string name="mahdi_bubble_reset_size">Restablecer tamaño del panel</string>
+    <string name="mahdi_bubble_reset_done">Tamaño del panel restablecido.</string>
+    <string name="mahdi_power_title">Centro MAHDI-ANDROID</string>
+    <string name="mahdi_profiles_title">Perfiles de agentes</string>
+    <string name="mahdi_profiles_sub">Guarda y cambia perfiles (mantén pulsado para borrar).</string>
+    <string name="mahdi_profiles_add">Guardar configuración actual</string>
+    <string name="mahdi_profiles_name_hint">Nombre del perfil (ej: Trabajo, Casa)</string>
+    <string name="mahdi_memory_title">Memoria persistente</string>
+    <string name="mahdi_memory_sub">Notas compartidas entre todos los chats y agentes.</string>
+    <string name="mahdi_memory_note">Guardado localmente en /root/.buddy/work/buddy-memory/main.md. Nunca guardes contraseñas ni claves.</string>
+    <string name="mahdi_memory_saved">Memoria guardada.</string>
+    <string name="mahdi_lock_title">Bloqueo biométrico</string>
+    <string name="mahdi_lock_sub">Pedir huella o bloqueo de pantalla para abrir MAHDI-ANDROID.</string>
+    <string name="mahdi_lock_unavailable">No hay bloqueo biométrico configurado en este teléfono.</string>
+    <string name="mahdi_export_title">Exportar chat actual</string>
+    <string name="mahdi_export_sub">Compartir la conversación activa como Markdown.</string>
+    <string name="mahdi_export_empty">Aún no hay mensajes para exportar.</string>
+    <string name="mahdi_save">Guardar</string>
 </resources>

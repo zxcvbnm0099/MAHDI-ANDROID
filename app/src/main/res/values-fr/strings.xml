@@ -3477,4 +3477,25 @@
     <string name="mahdi_lang_en">English</string>
     <string name="mahdi_lang_fr">Français</string>
     <string name="mahdi_lang_es">Español</string>
+
+    <!-- MAHDI-ANDROID v4.1.0 power hub & 4-edge bubble resize -->
+    <string name="mahdi_bubble_resize_hint">Astuce : faites glisser l\'un des 4 bords ou coins du panneau pour le redimensionner en douceur. Double-tapez pour réinitialiser.</string>
+    <string name="mahdi_bubble_reset_size">Réinitialiser la taille du panneau</string>
+    <string name="mahdi_bubble_reset_done">Taille du panneau réinitialisée.</string>
+    <string name="mahdi_power_title">Centre MAHDI-ANDROID</string>
+    <string name="mahdi_profiles_title">Profils d\'agents</string>
+    <string name="mahdi_profiles_sub">Enregistrez et changez de profil (appui long pour supprimer).</string>
+    <string name="mahdi_profiles_add">Enregistrer la configuration actuelle</string>
+    <string name="mahdi_profiles_name_hint">Nom du profil (ex : Travail, Maison)</string>
+    <string name="mahdi_memory_title">Mémoire persistante</string>
+    <string name="mahdi_memory_sub">Notes partagées entre toutes les discussions et agents.</string>
+    <string name="mahdi_memory_note">Stocké localement dans /root/.buddy/work/buddy-memory/main.md. N\'écrivez jamais de mots de passe ou clés.</string>
+    <string name="mahdi_memory_saved">Mémoire enregistrée.</string>
+    <string name="mahdi_lock_title">Verrouillage biométrique</string>
+    <string name="mahdi_lock_sub">Exiger l\'empreinte ou le verrou d\'écran pour ouvrir MAHDI-ANDROID.</string>
+    <string name="mahdi_lock_unavailable">Aucun verrouillage biométrique configuré sur cet appareil.</string>
+    <string name="mahdi_export_title">Exporter la discussion</string>
+    <string name="mahdi_export_sub">Partager la conversation active en Markdown.</string>
+    <string name="mahdi_export_empty">Aucun message à exporter.</string>
+    <string name="mahdi_save">Enregistrer</string>
 </resources>

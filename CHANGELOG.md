@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.1.0] - MAHDI-ANDROID (2027-01-01)
+
+### Added & Improved
+- **Smooth 4-Edge & 4-Corner Bubble Panel Resize (`Bubble.java`, `Prefs.java`, `FullSettings.java`)**: Drag any of the 4 edges (Top, Bottom, Left, Right) or 4 corners of the expanded floating bubble panel smoothly at vsync rate (`Choreographer`-throttled, zero stutter!). Subtle rounded accent grip pills show the 4 resize edges, double-tapping any grip resets to default size, custom dimensions persist across sessions, and Settings → Bubble adds a **Reset bubble panel size** button.
+- **MAHDI-ANDROID Power Hub in Settings (`SetupActivity.java`)**:
+  - **Agent Profiles Manager (`AgentProfiles`)**: View, activate, add (saving current agent/dev-mode + updating home widget), or long-press to delete named profiles.
+  - **Persistent Cross-Chat Memory Editor**: Directly view & edit `/root/.buddy/work/buddy-memory/main.md` (with user consent note, never storing passwords/keys) shared across **all 10 agents**!
+  - **Biometric App Lock Switch (`AppLock`)**: Toggle fingerprint/device-credential lock right from Settings.
+  - **Export Conversation (`ChatExport`)**: One-tap share/export of the active conversation as Markdown.
+  - **In-App Update Check**: Direct version check row showing `v4.1.0`.
+- **Smart HTTP 429 / 503 Backoff in Connection Tests (`Connections.java`)**: Adds a 1.5 s pause between the reply test and tool-calling test plus automatic 2× backoff retry on `429` / `503` responses (reduces flaky failures on OpenRouter `:free` models and other rate-limited free tiers).
+- **Health Dashboard Accuracy (`CheckActivity.java`)**: Changed Linux kernel `4.14.x` from a false-positive red `FAIL` to an amber informational `WARN` (modern Termux `proot 5.1.107.102` starts in ~0.2 s on Xiaomi Redmi Note 8 / kernel `4.14.190`), and enhanced **Repair all** to re-sync live DNS (`Mirrors.apply`) and clear stale temp logs/gates.
+- **Rebrand polish**: Updated Settings footer version line from `buddy` to `MAHDI-ANDROID`.
+
 ## [4.0.3] - MAHDI-ANDROID (2027-01-01)
 
 ### Added (Full In-App Arabic RTL Language Switcher)

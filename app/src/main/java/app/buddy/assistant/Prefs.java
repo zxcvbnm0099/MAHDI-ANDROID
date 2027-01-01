@@ -667,6 +667,20 @@ final class Prefs {
         sp(c).edit().putString("panel_size", size).apply();
     }
 
+    /** Custom floating bubble panel bounds {width, height, x, y} set by 4-edge drag resizing; {0,0,0,0} = default. */
+    static int[] panelBounds(Context c) {
+        SharedPreferences p = sp(c);
+        return new int[]{p.getInt("panel_w", 0), p.getInt("panel_h", 0), p.getInt("panel_x", 0), p.getInt("panel_y", 0)};
+    }
+
+    static void setPanelBounds(Context c, int w, int h, int x, int y) {
+        sp(c).edit().putInt("panel_w", w).putInt("panel_h", h).putInt("panel_x", x).putInt("panel_y", y).apply();
+    }
+
+    static void resetPanelBounds(Context c) {
+        sp(c).edit().remove("panel_w").remove("panel_h").remove("panel_x").remove("panel_y").apply();
+    }
+
     /** The agent of the chat live voice starts from the hold menu or the power button; "" for the default agent. */
     static String liveAgent(Context c) {
         String a = sp(c).getString("live_agent", "");

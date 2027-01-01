@@ -3285,4 +3285,25 @@
     <string name="mahdi_lang_en">English</string>
     <string name="mahdi_lang_fr">Français</string>
     <string name="mahdi_lang_es">Español</string>
+
+    <!-- MAHDI-ANDROID v4.1.0 power hub & 4-edge bubble resize -->
+    <string name="mahdi_bubble_resize_hint">تلميح: اسحب أي حافة من الحواف الأربع أو الزوايا في لوحة الفقاعة لتغيير حجمها بسلاسة. اضغط مرتين على المقبض لإعادة الضبط.</string>
+    <string name="mahdi_bubble_reset_size">إعادة ضبط حجم لوحة الفقاعة</string>
+    <string name="mahdi_bubble_reset_done">تمت إعادة ضبط حجم لوحة الفقاعة إلى الافتراضي.</string>
+    <string name="mahdi_power_title">مركز مميزات MAHDI-ANDROID</string>
+    <string name="mahdi_profiles_title">ملفات تعريف الوكلاء</string>
+    <string name="mahdi_profiles_sub">احفظ وبدّل إعدادات الوكيل والوضع (اضغط مطوّلاً للحذف).</string>
+    <string name="mahdi_profiles_add">حفظ الإعداد الحالي كملف تعريف</string>
+    <string name="mahdi_profiles_name_hint">اسم الملف (مثل: العمل، البيت)</string>
+    <string name="mahdi_memory_title">الذاكرة الدائمة بين المحادثات</string>
+    <string name="mahdi_memory_sub">ملاحظات مشتركة يتذكّرها جميع الوكلاء في كل المحادثات.</string>
+    <string name="mahdi_memory_note">تُحفظ محلياً في /root/.buddy/work/buddy-memory/main.md بموافقتك. لا تكتب أبداً كلمات مرور أو مفاتيح أو بيانات بنكية.</string>
+    <string name="mahdi_memory_saved">تم حفظ الذاكرة الدائمة.</string>
+    <string name="mahdi_lock_title">قفل التطبيق بالبصمة</string>
+    <string name="mahdi_lock_sub">اطلب البصمة أو قفل الشاشة لفتح MAHDI-ANDROID.</string>
+    <string name="mahdi_lock_unavailable">لا يوجد قفل شاشة أو بصمة مفعّلة على هذا الهاتف.</string>
+    <string name="mahdi_export_title">تصدير المحادثة الحالية</string>
+    <string name="mahdi_export_sub">شارك المحادثة النشطة بصيغة Markdown.</string>
+    <string name="mahdi_export_empty">لا توجد رسائل لتصديرها بعد.</string>
+    <string name="mahdi_save">حفظ</string>
 </resources>

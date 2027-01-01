@@ -1117,18 +1117,44 @@ final class Bubble extends Cards implements ChatHub.Listener {
         return Math.max(Math.max(edges.left, edges.right) + dp(8), usable().width() / 8);
     }
 
+    /** True when the user has dragged one of the 4 panel edges to a custom size. */
+    private boolean hasCustomBounds() {
+        int[] b = Prefs.panelBounds(svc);
+        return b[0] > 0 && b[1] > 0;
+    }
+
+    /** Clamp custom panel geometry safely inside the usable screen bounds. */
+    private int[] clampBounds(int w, int h, int x, int y) {
+        Rect u = usable();
+        int maxW = Math.max(dp(240), u.width());
+        int maxH = Math.max(dp(220), u.height() - dp(16));
+        int cw = Math.max(dp(240), Math.min(maxW, w));
+        int ch = Math.max(dp(220), Math.min(maxH, h));
+        int cx = Math.max(0, Math.min(Math.max(0, u.width() - cw), x));
+        int maxY = Math.max(dp(8), u.height() - ch - dp(8));
+        int cy = Math.max(dp(8), Math.min(maxY, y));
+        return new int[]{cw, ch, cx, cy};
+    }
+
     private void applyExpandedParams() {
         // between the status bar and the navigation bar: an accessibility overlay is drawn above the navigation
         // bar, so a panel reaching into it hid Back, Home and Recents with 3-button navigation (issue #1)
         Rect usable = usable();
-        lp.width = usable.width() - 2 * panelSide();
-        // full height (in "compact", in portrait, that has Buddy's face above the panel and two buttons below it); the
-        // keyboard is made room for by padding (fitKeyboard), only when it's for Buddy's own text field (not another
-        // app's, e.g. while the agent types in Messenger)
-        lp.height = cardOnly ? WindowManager.LayoutParams.WRAP_CONTENT : Math.max(dp(220), usable.height() - dp(8) - dp(8));
-        lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-        lp.x = 0;
-        lp.y = dp(8); // just under the status bar, so no strip of the app behind shows above the panel
+        int[] custom = Prefs.panelBounds(svc);
+        if (!cardOnly && custom[0] > 0 && custom[1] > 0) {
+            int[] c = clampBounds(custom[0], custom[1], custom[2], custom[3]);
+            lp.width = c[0];
+            lp.height = c[1];
+            lp.gravity = Gravity.TOP | Gravity.LEFT;
+            lp.x = c[2];
+            lp.y = c[3];
+        } else {
+            lp.width = usable.width() - 2 * panelSide();
+            lp.height = cardOnly ? WindowManager.LayoutParams.WRAP_CONTENT : Math.max(dp(220), usable.height() - dp(8) - dp(8));
+            lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+            lp.x = 0;
+            lp.y = dp(8); // just under the status bar, so no strip of the app behind shows above the panel
+        }
         if (cardOnly) { // a card on its own sits at the bottom, where the thumb is and the keyboard comes up under it
             lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
             lp.y = screen().bottom - usable.bottom + dp(8);
@@ -1180,6 +1206,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             // Fresh params: after heads() the panel still carries the column's (height 0, weight 1).
             root.addView(panel, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT));
+            attachResizeHandles();
             return;
         }
         LinearLayout col = new LinearLayout(svc);
@@ -1203,6 +1230,154 @@ final class Bubble extends Cards implements ChatHub.Listener {
         col.addView(buttons, bp);
         headButtons = buttons;
         root.addView(col);
+        attachResizeHandles();
+    }
+
+    /** Edge bitmask constants for smooth 4-edge + 4-corner panel resizing. */
+    private static final int EDGE_LEFT = 1, EDGE_RIGHT = 2, EDGE_TOP = 4, EDGE_BOTTOM = 8;
+    private boolean resizePending;
+    private long lastGripTap;
+
+    /**
+     * Adds silky-smooth vsync-throttled drag handles on all 4 edges (Top, Bottom, Left, Right) and 4 corners.
+     * Double-tapping any edge handle resets the panel to full default size.
+     */
+    private void attachResizeHandles() {
+        if (cardOnly) return;
+        int edgeThick = dp(14);
+        int cornerSize = dp(26);
+        int edgeSpan = dp(64);
+        addResizeEdge(EDGE_TOP, FrameLayout.LayoutParams.MATCH_PARENT, edgeThick, Gravity.TOP, edgeSpan, dp(3), true);
+        addResizeEdge(EDGE_BOTTOM, FrameLayout.LayoutParams.MATCH_PARENT, edgeThick, Gravity.BOTTOM, edgeSpan, dp(3), true);
+        addResizeEdge(EDGE_LEFT, edgeThick, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.LEFT, dp(3), edgeSpan, false);
+        addResizeEdge(EDGE_RIGHT, edgeThick, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.RIGHT, dp(3), edgeSpan, false);
+        addResizeCorner(EDGE_TOP | EDGE_LEFT, cornerSize, Gravity.TOP | Gravity.LEFT);
+        addResizeCorner(EDGE_TOP | EDGE_RIGHT, cornerSize, Gravity.TOP | Gravity.RIGHT);
+        addResizeCorner(EDGE_BOTTOM | EDGE_LEFT, cornerSize, Gravity.BOTTOM | Gravity.LEFT);
+        addResizeCorner(EDGE_BOTTOM | EDGE_RIGHT, cornerSize, Gravity.BOTTOM | Gravity.RIGHT);
+    }
+
+    private void addResizeEdge(int edges, int w, int h, int gravity, int pillW, int pillH, boolean horizontal) {
+        FrameLayout zone = new FrameLayout(svc);
+        View pill = new View(svc);
+        pill.setBackground(rounded(Ui.ACCENT, 4, 0, 0));
+        pill.setAlpha(0.32f);
+        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(pillW, pillH, Gravity.CENTER);
+        zone.addView(pill, pp);
+        zone.setOnTouchListener(makeResizeListener(edges, pill));
+        FrameLayout.LayoutParams zp = new FrameLayout.LayoutParams(w, h, gravity);
+        if (horizontal) {
+            zp.leftMargin = dp(28);
+            zp.rightMargin = dp(28);
+        } else {
+            zp.topMargin = dp(28);
+            zp.bottomMargin = dp(28);
+        }
+        root.addView(zone, zp);
+    }
+
+    private void addResizeCorner(int edges, int size, int gravity) {
+        View corner = new View(svc);
+        corner.setOnTouchListener(makeResizeListener(edges, null));
+        root.addView(corner, new FrameLayout.LayoutParams(size, size, gravity));
+    }
+
+    private View.OnTouchListener makeResizeListener(int edges, View pill) {
+        final float[] startRaw = new float[2];
+        final int[] startRect = new int[4];
+        final int[] targetRect = new int[4];
+        final android.view.Choreographer.FrameCallback frameCb = new android.view.Choreographer.FrameCallback() {
+            @Override
+            public void doFrame(long frameTimeNanos) {
+                resizePending = false;
+                if (!expanded) return;
+                lp.width = targetRect[0];
+                lp.height = targetRect[1];
+                lp.gravity = Gravity.TOP | Gravity.LEFT;
+                lp.x = targetRect[2];
+                lp.y = targetRect[3];
+                try {
+                    wm.updateViewLayout(root, lp);
+                } catch (Exception ignored) {
+                }
+            }
+        };
+        return (v, e) -> {
+            if (!expanded || cardOnly) return false;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN: {
+                    long now = SystemClock.uptimeMillis();
+                    if (now - lastGripTap < 300L) {
+                        lastGripTap = 0;
+                        v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+                        Prefs.resetPanelBounds(svc);
+                        applyExpandedParams();
+                        try {
+                            wm.updateViewLayout(root, lp);
+                        } catch (Exception ignored) {
+                        }
+                        fitPanelHeight();
+                        return true;
+                    }
+                    lastGripTap = now;
+                    startRaw[0] = e.getRawX();
+                    startRaw[1] = e.getRawY();
+                    int[] loc = new int[2];
+                    root.getLocationOnScreen(loc);
+                    int curW = lp.width > 0 ? lp.width : root.getWidth();
+                    int curH = lp.height > 0 ? lp.height : root.getHeight();
+                    int curX = (lp.gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT ? lp.x : loc[0];
+                    int curY = (lp.gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.TOP ? lp.y : loc[1];
+                    startRect[0] = curW;
+                    startRect[1] = curH;
+                    startRect[2] = curX;
+                    startRect[3] = curY;
+                    targetRect[0] = curW;
+                    targetRect[1] = curH;
+                    targetRect[2] = curX;
+                    targetRect[3] = curY;
+                    if (pill != null) pill.animate().alpha(0.95f).setDuration(90).start();
+                    v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+                    return true;
+                }
+                case MotionEvent.ACTION_MOVE: {
+                    int dx = Math.round(e.getRawX() - startRaw[0]);
+                    int dy = Math.round(e.getRawY() - startRaw[1]);
+                    int w = startRect[0], h = startRect[1], x = startRect[2], y = startRect[3];
+                    if ((edges & EDGE_RIGHT) != 0) w += dx;
+                    if ((edges & EDGE_LEFT) != 0) {
+                        w -= dx;
+                        x += dx;
+                    }
+                    if ((edges & EDGE_BOTTOM) != 0) h += dy;
+                    if ((edges & EDGE_TOP) != 0) {
+                        h -= dy;
+                        y += dy;
+                    }
+                    int[] c = clampBounds(w, h, x, y);
+                    // Anchor right/bottom edge cleanly when clamping hits minW/minH
+                    if ((edges & EDGE_LEFT) != 0 && c[0] != w) c[2] = startRect[2] + startRect[0] - c[0];
+                    if ((edges & EDGE_TOP) != 0 && c[1] != h) c[3] = startRect[3] + startRect[1] - c[1];
+                    targetRect[0] = c[0];
+                    targetRect[1] = c[1];
+                    targetRect[2] = c[2];
+                    targetRect[3] = c[3];
+                    if (!resizePending) {
+                        resizePending = true;
+                        android.view.Choreographer.getInstance().postFrameCallback(frameCb);
+                    }
+                    return true;
+                }
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    if (pill != null) pill.animate().alpha(0.32f).setDuration(140).start();
+                    if (targetRect[0] > 0 && targetRect[1] > 0) {
+                        Prefs.setPanelBounds(svc, targetRect[0], targetRect[1], targetRect[2], targetRect[3]);
+                    }
+                    return true;
+            }
+            return false;
+        };
     }
 
     private Button headButton(String label, View.OnClickListener l) {
@@ -1223,7 +1398,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             @Override
             public void onGlobalLayout() {
                 root.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                if (!expanded || cardOnly) return; // a card on its own takes the room it needs
+                if (!expanded || cardOnly || hasCustomBounds()) return; // preserve custom resized panel size
                 int[] loc = new int[2];
                 root.getLocationOnScreen(loc);
                 int h = Math.max(dp(220), usable().bottom - dp(8) - loc[1]);

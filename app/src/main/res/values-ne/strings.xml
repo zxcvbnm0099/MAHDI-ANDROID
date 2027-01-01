@@ -2975,4 +2975,25 @@
     <string name="mahdi_lang_en">English</string>
     <string name="mahdi_lang_fr">Français</string>
     <string name="mahdi_lang_es">Español</string>
+
+    <!-- MAHDI-ANDROID v4.1.0 power hub & 4-edge bubble resize -->
+    <string name="mahdi_bubble_resize_hint">Tip: drag any of the 4 edges or corners of the open bubble panel to resize smoothly. Double-tap an edge grip to reset.</string>
+    <string name="mahdi_bubble_reset_size">Reset bubble panel size</string>
+    <string name="mahdi_bubble_reset_done">Bubble panel size reset to default.</string>
+    <string name="mahdi_power_title">MAHDI-ANDROID Power Hub</string>
+    <string name="mahdi_profiles_title">Agent profiles</string>
+    <string name="mahdi_profiles_sub">Save and switch agent/model presets (long-press to delete).</string>
+    <string name="mahdi_profiles_add">Save current setup as profile</string>
+    <string name="mahdi_profiles_name_hint">Profile name (e.g. Work, Home)</string>
+    <string name="mahdi_memory_title">Persistent memory</string>
+    <string name="mahdi_memory_sub">Shared notes remembered across chats and all agents.</string>
+    <string name="mahdi_memory_note">Stored locally in /root/.buddy/work/buddy-memory/main.md. Never write passwords, keys, or bank details.</string>
+    <string name="mahdi_memory_saved">Memory saved.</string>
+    <string name="mahdi_lock_title">Biometric app lock</string>
+    <string name="mahdi_lock_sub">Require fingerprint or screen lock to open MAHDI-ANDROID.</string>
+    <string name="mahdi_lock_unavailable">No biometric or screen lock is set up on this phone.</string>
+    <string name="mahdi_export_title">Export current chat</string>
+    <string name="mahdi_export_sub">Share the active conversation as Markdown.</string>
+    <string name="mahdi_export_empty">No messages to export yet.</string>
+    <string name="mahdi_save">Save</string>
 </resources>

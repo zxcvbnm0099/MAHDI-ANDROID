@@ -129,6 +129,11 @@ final class FullSettings {
             a.render();
         }), a.topGap(10));
         size.addView(text(a, a.getString(R.string.setup_panel_size_info), 13, MUTED), a.topGap(8));
+        size.addView(text(a, a.getString(R.string.mahdi_bubble_resize_hint), 13, ACCENT_TEXT), a.topGap(8));
+        ex.addView(linkRow(a, a.getString(R.string.mahdi_bubble_reset_size), null, null, v -> {
+            Prefs.resetPanelBounds(a);
+            android.widget.Toast.makeText(a, R.string.mahdi_bubble_reset_done, android.widget.Toast.LENGTH_SHORT).show();
+        }));
     }
 
     /** What long-pressing power starts: Talk (the bubble listens) or live voice (the bubble's call). */
