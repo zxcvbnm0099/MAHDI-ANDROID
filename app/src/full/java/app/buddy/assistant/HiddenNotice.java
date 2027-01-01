@@ -15,13 +15,13 @@ import android.content.Intent;
 public final class HiddenNotice extends BroadcastReceiver {
     private static final String CHANNEL = "bubble_hidden";
     private static final int ID = 1;
-    static final String ACTION_SHOW = "app.buddy.assistant.SHOW_BUBBLE";
+    static final String ACTION_SHOW = "app.mahdi.android.SHOW_BUBBLE";
     /** Resume, on the notice of a bubble hidden while a task was paused (issue #72). */
-    static final String ACTION_RESUME = "app.buddy.assistant.RESUME_HIDDEN";
+    static final String ACTION_RESUME = "app.mahdi.android.RESUME_HIDDEN";
     /** Turn on now, and Always for this app, on the notice while Buddy is off for an app (Aside). */
     /** "Turn on" on the notice that says phone control is off (WorkNotice). */
-    static final String ACTION_CONTROL_ON = "app.buddy.assistant.CONTROL_ON";
-    static final String ACTION_ASIDE_ON = "app.buddy.assistant.ASIDE_ON", ACTION_ASIDE_ALWAYS = "app.buddy.assistant.ASIDE_ALWAYS";
+    static final String ACTION_CONTROL_ON = "app.mahdi.android.CONTROL_ON";
+    static final String ACTION_ASIDE_ON = "app.mahdi.android.ASIDE_ON", ACTION_ASIDE_ALWAYS = "app.mahdi.android.ASIDE_ALWAYS";
 
     static void show(Context c) {
         show(c, false);

@@ -18,16 +18,16 @@
 # A token on a path line that names an app is an app; on an assets-pick line every other token is a file under the
 # path. Paths that don't exist yet are skipped, so a line may name a folder a later change creates.
 
-id           github app.buddy.assistant
-id           fdroid app.buddy.assistant
+id           github app.mahdi.android
+id           fdroid app.mahdi.android
 id           play   app.buddy.code
 id           mcp    app.buddy.mcp
 id           watch  app.buddy.watch
 id           watch-play app.buddy.code
 
 # the github build is also copied to build/buddy-release.apk, where earlier builds put it
-apk          github build/github/buddy-release.apk
-apk          fdroid build/fdroid/buddy-fdroid-release.apk
+apk          github build/github/mahdi-android-release.apk
+apk          fdroid build/fdroid/mahdi-android-fdroid-release.apk
 apk          play   build/play/buddy-code-release.apk
 apk          mcp    build/mcp/buddy-mcp-release.apk
 apk          watch  build/watch/buddy-watch-release.apk

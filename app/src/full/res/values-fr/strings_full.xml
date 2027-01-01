@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The texts only the full Buddy shows (app/src/full), from app/src/main/res/values-fr/strings.xml. -->
 <resources>
-    <string name="service_label">Assistant Buddy</string>
+    <string name="service_label">Assistant MAHDI-ANDROID</string>
     <string name="service_description">Affiche la bulle de discussion de Buddy et permet à l\'agent que vous choisissez (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot ou Pi), qui tourne dans Buddy sur ce téléphone, de lire l\'écran, d\'appuyer, d\'écrire et de faire défiler pour vous. Rien ne quitte le téléphone, sauf ce que l\'agent lui-même envoie à son service d\'IA (Anthropic, OpenAI, Google, xAI, GitHub ou le fournisseur de votre modèle OpenCode ou Pi).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->

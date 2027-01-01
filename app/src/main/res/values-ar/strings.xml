@@ -1288,7 +1288,7 @@
     <string name="tools_handoff_signed_in">تم تسجيل الدخول إلى %1$s. العودة إلى Buddy.</string>
     <!-- The same, when the sign-in's page has to be opened first. %1$s = a service, e.g. ElevenLabs. -->
     <string name="tools_handoff_approve">الموافقة على تسجيل الدخول إلى %1$s في المتصفح</string>
-    <string name="rules_service_label">قواعد الإشعارات في Buddy</string>
+    <string name="rules_service_label">قواعد الإشعارات في MAHDI-ANDROID</string>
     <string name="rules_title">قواعد الإشعارات</string>
     <string name="rules_intro">عند وصول إشعار اخترته، يرسل Buddy توجيهك إلى وكيل، كأنه رسالة كتبتها بنفسك. أما الإشعارات التي لا تطابق أي قاعدة فيتم تجاهلها.</string>
     <string name="rules_access_off_title">الوصول إلى الإشعارات غير مفعّل</string>
@@ -1453,7 +1453,7 @@
     <string name="later_title">رسالة الوكيل في %1$s</string>
     <string name="later_cancel">إلغاء الرسالة</string>
     <string name="later_cancel_reminder">إلغاء التذكير</string>
-    <string name="share_label">اسأل Buddy</string>
+    <string name="share_label">اسأل MAHDI-ANDROID</string>
     <string name="share_title">مشاركة مع Buddy</string>
     <string name="share_new_chat">محادثة جديدة مع %1$s</string>
     <string name="share_new_chat_other">محادثة جديدة مع وكيل آخر</string>
@@ -1996,7 +1996,7 @@
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">الإجراءات المحفوظة</string>
     <string name="shortcut_talk">تحدّث</string>
-    <string name="shortcut_talk_long">تحدّث إلى Buddy</string>
+    <string name="shortcut_talk_long">تحدّث إلى MAHDI-ANDROID</string>
     <string name="shortcut_bubble">الفقاعة</string>
     <string name="shortcut_bubble_long">إظهار الفقاعة</string>
     <string name="hub_tool_routine">يطّلع على الإجراءات</string>

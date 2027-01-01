@@ -21,7 +21,7 @@ import java.util.List;
  * approval cards' notices have no Reply, and a card that waits goes on waiting. What decides is in NoticeReply.
  */
 final class ReplyNotices {
-    static final String ACTION = "app.buddy.assistant.REPLY";
+    static final String ACTION = "app.mahdi.android.REPLY";
     /**
      * Answers to such replies: a channel that vibrates, so that the watch the user wrote on does. The other notices stay
      * on their quiet one (RunNotices.CHANNEL).

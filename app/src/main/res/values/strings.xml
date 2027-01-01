@@ -5,7 +5,7 @@
      updates) in app/src/full/res/values/strings_full.xml, and Buddy Code's own wording of some of these is in
      app/src/play/res/values/strings_code.xml. -->
 <resources>
-    <string name="app_name" translatable="false">Buddy</string>
+    <string name="app_name" translatable="false">MAHDI-ANDROID</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
 
@@ -1830,7 +1830,7 @@
     <!-- Notification rules (Settings → Notification rules): when a notification from an app the user picks arrives
          (optionally from someone, or containing some words), Buddy gives the user's instruction to an agent. -->
     <!-- Name of Buddy's entry in Android's notification access settings. -->
-    <string name="rules_service_label">Buddy notification rules</string>
+    <string name="rules_service_label">MAHDI-ANDROID notification rules</string>
     <string name="rules_title">Notification rules</string>
     <string name="rules_intro">When a notification you pick arrives, Buddy gives your instruction to an agent, like a message you\'d type. Notifications that no rule matches are ignored.</string>
     <string name="rules_access_off_title">Notification access is off</string>
@@ -2074,7 +2074,7 @@
     <string name="later_cancel">Cancel message</string>
     <string name="later_cancel_reminder">Cancel reminder</string>
     <string name="later_item" translatable="false">%1$s · %2$s</string>
-    <string name="share_label">Ask Buddy</string>
+    <string name="share_label">Ask MAHDI-ANDROID</string>
     <string name="share_title">Share with Buddy</string>
     <string name="share_new_chat">New chat with %1$s</string>
     <!-- Heading above the agents that are not the default one. -->
@@ -2684,7 +2684,7 @@
     <string name="routines_title">Routines</string>
     <!-- Home screen: Talk, New chat (main_new_chat) and Bubble on Buddy's icon, and routines as buttons there. -->
     <string name="shortcut_talk">Talk</string>
-    <string name="shortcut_talk_long">Talk to Buddy</string>
+    <string name="shortcut_talk_long">Talk to MAHDI-ANDROID</string>
     <string name="shortcut_bubble">Bubble</string>
     <string name="shortcut_bubble_long">Show the bubble</string>
     <string name="hub_tool_routine">Looking at routines</string>

@@ -41,8 +41,8 @@ public final class Updates extends BroadcastReceiver {
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
     static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (buddy.apk), or with Obtainium "
             + "for automatic updates (see " + REPO + "#updating).";
-    private static final String API = "https://api.github.com/repos/ghorbelhamdi/buddy-android/releases/latest";
-    private static final String CHANNEL = "updates", ACTION_MUTE = "app.buddy.assistant.MUTE_UPDATES";
+    private static final String API = "https://api.github.com/repos/m777m44/MAHDI-ANDROID/releases/latest";
+    private static final String CHANNEL = "updates", ACTION_MUTE = "app.mahdi.android.MUTE_UPDATES";
     private static final int ID = 3;
     private static final long DAY = 24 * 3600_000L;
 

@@ -18,7 +18,7 @@ import java.util.List;
  * the service runs for (onDemand).
  */
 final class WorkNotice implements ChatHub.Listener {
-    static final String ACTION_STOP = "app.buddy.assistant.STOP_RUNS", EXTRA_OUTSIDE_ONLY = "outsideOnly",
+    static final String ACTION_STOP = "app.mahdi.android.STOP_RUNS", EXTRA_OUTSIDE_ONLY = "outsideOnly",
             EXTRA_OUTSIDE = "outside";
     private static final int ID = 11;
 

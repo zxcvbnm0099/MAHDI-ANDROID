@@ -274,7 +274,7 @@ public final class Schedules extends BroadcastReceiver {
         return out;
     }
 
-    static final String ACTION_FIRE = "app.buddy.assistant.SCHEDULE";
+    static final String ACTION_FIRE = "app.mahdi.android.SCHEDULE";
     private static final String CHANNEL = "schedules", TAG = "schedule";
     /** How long a run waits for the user to unlock, or for another chat to leave the screen, before giving up. */
     private static final long WAIT_MS = 3600_000L, LOOK_MS = 30_000L, SOON_MS = 3000L, UNLOCK_WAIT_MS = 45_000L,

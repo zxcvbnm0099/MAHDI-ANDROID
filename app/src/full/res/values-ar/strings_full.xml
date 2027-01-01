@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The texts only the full Buddy shows (app/src/full), from app/src/main/res/values-ar/strings.xml. -->
 <resources>
-    <string name="service_label">مساعد Buddy</string>
+    <string name="service_label">مساعد MAHDI-ANDROID</string>
     <string name="service_description">تعرض فقاعة المحادثة في Buddy، وتتيح للوكيل الذي تختاره (Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi)، الذي يعمل داخل Buddy على هذا الهاتف، قراءة الشاشة والنقر والكتابة والتمرير نيابةً عنك. لا يخرج أي شيء من الهاتف إلا ما يرسله الوكيل نفسه إلى خدمة الذكاء الاصطناعي الخاصة به (Anthropic أو OpenAI أو Google أو xAI أو GitHub أو مزوّد النموذج الذي تستخدمه في OpenCode أو Pi).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->

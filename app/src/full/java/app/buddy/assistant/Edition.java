@@ -20,24 +20,24 @@ final class Edition {
     // apps can run side by side; the full Buddy keeps the ports it always had. Constants, so the classes that use them
     // compile exactly as they did when the numbers were written there.
     /** The server for agents, the helper and the web page (McpServer). */
-    static final int PORT = 8765;
+    static final int PORT = 8795;
     /** SSH into Buddy's Linux from Termux (SshServer). */
-    static final int SSH_PORT = 8767;
+    static final int SSH_PORT = 8797;
     /** The on-phone engine (OnPhone). */
-    static final int ENGINE_PORT = 8772;
+    static final int ENGINE_PORT = 8798;
     /** The Bluetooth service a watch finds this app by (WatchLink). */
     static final java.util.UUID WATCH_SERVICE = WatchWire.SERVICE;
     /** The name `ssh` knows Buddy's Linux by in Termux (the Termux command in Settings adds it there). */
-    static final String SSH_HOST = "buddy";
+    static final String SSH_HOST = "mahdi";
 
     /**
      * Buddy's apps (Ids.ours): their windows are off-limits to agents, none may be allowed without asking, and their
-     * calls never pause the phone. Buddy Code's and Buddy MCP's count too, as they can be installed beside this one.
+     * calls never pause the phone. Original Buddy, Buddy Code and Buddy MCP count too, as they can be installed side-by-side.
      */
-    static final String[] OWN_APPS = {"app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"};
+    static final String[] OWN_APPS = {"app.mahdi.android", "app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"};
 
     /** The one of them with the chats the screen's agents answer in: they may bring the user back to it (open_app). */
-    static final String CHAT_APP = "app.buddy.assistant";
+    static final String CHAT_APP = "app.mahdi.android";
 
     /**
      * CoreService runs only while something needs it, with a notification that says what (CoreService.Why). Not here:

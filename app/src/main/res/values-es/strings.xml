@@ -1590,7 +1590,7 @@
     <string name="tools_handoff_signed_in">Sesión iniciada en %1$s. Volver a Buddy.</string>
     <!-- The same, when the sign-in's page has to be opened first. %1$s = a service, e.g. ElevenLabs. -->
     <string name="tools_handoff_approve">Aprobar el inicio de sesión en %1$s en el navegador</string>
-    <string name="rules_service_label">Reglas de notificaciones de Buddy</string>
+    <string name="rules_service_label">Reglas de notificaciones de MAHDI-ANDROID</string>
     <string name="rules_title">Reglas de notificaciones</string>
     <string name="rules_intro">Cuando llega una notificación que elegiste, Buddy le pasa tu instrucción a un agente, como si fuera un mensaje escrito por ti. Las notificaciones que no coinciden con ninguna regla se ignoran.</string>
     <string name="rules_access_off_title">El acceso a las notificaciones está desactivado</string>
@@ -1755,7 +1755,7 @@
     <string name="later_title">Mensaje del agente para %1$s</string>
     <string name="later_cancel">Cancelar mensaje</string>
     <string name="later_cancel_reminder">Cancelar recordatorio</string>
-    <string name="share_label">Preguntar a Buddy</string>
+    <string name="share_label">Preguntar a MAHDI-ANDROID</string>
     <string name="share_title">Compartir con Buddy</string>
     <string name="share_new_chat">Nuevo chat con %1$s</string>
     <string name="share_new_chat_other">Nuevo chat con otro agente</string>
@@ -2294,7 +2294,7 @@
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Rutinas</string>
     <string name="shortcut_talk">Hablar</string>
-    <string name="shortcut_talk_long">Hablar con Buddy</string>
+    <string name="shortcut_talk_long">Hablar con MAHDI-ANDROID</string>
     <string name="shortcut_bubble">Burbuja</string>
     <string name="shortcut_bubble_long">Mostrar la burbuja</string>
     <string name="hub_tool_routine">Mirando las rutinas</string>

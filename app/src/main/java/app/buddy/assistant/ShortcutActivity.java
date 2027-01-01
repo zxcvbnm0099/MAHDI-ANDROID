@@ -21,8 +21,8 @@ import android.view.Display;
  * open a new chat that listens (listen).
  */
 public final class ShortcutActivity extends Activity {
-    static final String TALK = "app.buddy.assistant.shortcut.TALK", NEW_CHAT = "app.buddy.assistant.shortcut.NEW_CHAT",
-            BUBBLE = "app.buddy.assistant.shortcut.BUBBLE", ROUTINE = "app.buddy.assistant.shortcut.ROUTINE";
+    static final String TALK = "app.mahdi.android.shortcut.TALK", NEW_CHAT = "app.mahdi.android.shortcut.NEW_CHAT",
+            BUBBLE = "app.mahdi.android.shortcut.BUBBLE", ROUTINE = "app.mahdi.android.shortcut.ROUTINE";
 
     @Override
     protected void onCreate(Bundle state) {

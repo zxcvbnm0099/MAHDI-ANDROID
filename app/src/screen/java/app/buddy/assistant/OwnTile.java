@@ -8,7 +8,7 @@ import java.util.Locale;
  * words tell (ScreenGuard.ownTile). Plain Java, so tools/tiletap-test.sh runs it on a computer.
  */
 final class OwnTile {
-    static final String APP = "app.buddy.assistant", SERVICE = "app.buddy.assistant.PhoneControlTile";
+    static final String APP = "app.mahdi.android", SERVICE = "app.mahdi.android.PhoneControlTile";
     /** Texts of the full Buddy's: the title of its notice while phone control is off, and the button of the one while it is away. */
     static final String[] WORDS = {"phone_control_off_title", "aside_on"};
 
