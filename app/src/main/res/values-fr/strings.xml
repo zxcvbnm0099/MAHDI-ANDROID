@@ -3466,6 +3466,6 @@
     <string name="mahdi_update_progress">Téléchargement : %1$d%% (%2$s / %3$s)</string>
     <string name="mahdi_update_progress_indeterminate">Téléchargement : %1$s…</string>
     <string name="mahdi_update_installing">Installation sur la version actuelle…</string>
-    <string name="mahdi_update_install_failed">Échec de l'installation interne : %1$s</string>
-    <string name="mahdi_update_signature_mismatch">La version installée utilise une autre signature. Désinstallez-la une fois puis installez cette version : les mises à jour suivantes s'installeront directement par-dessus.</string>
+    <string name="mahdi_update_install_failed">Échec de l\'installation interne : %1$s</string>
+    <string name="mahdi_update_signature_mismatch">La version installée utilise une autre signature. Désinstallez-la une fois puis installez cette version : les mises à jour suivantes s\'installeront directement par-dessus.</string>
 </resources>
