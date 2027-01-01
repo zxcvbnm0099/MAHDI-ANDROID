@@ -384,7 +384,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         for (AgentProfiles.Profile p : all) {
             String sub = Account.nameOf(p.agent) + (p.model.isEmpty() ? "" : " · " + p.model) + (p.devMode ? " · Dev" : "");
             boolean sel = cur != null && cur.id.equals(p.id);
-            LinearLayout r = mirrorChoice(p.name, sub, sel, v -> {
+            View r = mirrorChoice(p.name, sub, sel, v -> {
                 AgentProfiles.apply(this, p);
                 if (box[0] != null) box[0].dismiss();
                 Toast.makeText(this, p.name, Toast.LENGTH_SHORT).show();
