@@ -3064,4 +3064,16 @@
     <string name="maint_gap">마지막 확인이 너무 오래전이라 얼마나 빨리 느는지 알 수 없어요.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">마지막 확인</string>
+
+    <!-- MAHDI-ANDROID v4.0.0 additions -->
+    <string name="check_kernel_414_warn">Linux kernel %1$s detected (4.14.x): older proot builds may hang on fork (termux/proot#417).</string>
+    <string name="mahdi_stats_title">Live System Usage</string>
+    <string name="mahdi_cpu_label">CPU: %1$d%%</string>
+    <string name="mahdi_ram_label">RAM: %1$d%% (%2$d/%3$d MB)</string>
+    <string name="mahdi_repair_all">Repair all</string>
+    <string name="mahdi_repair_done">Repair finished — re-checking subsystems.</string>
+    <string name="mahdi_surface_neon">Neon OLED</string>
+    <string name="mahdi_lock_prompt">Unlock MAHDI-ANDROID</string>
+    <string name="mahdi_widget_chat">New chat</string>
+    <string name="mahdi_widget_health">Health</string>
 </resources>

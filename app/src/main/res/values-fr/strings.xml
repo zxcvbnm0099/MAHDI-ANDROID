@@ -3448,4 +3448,16 @@
     <string name="maint_gap">La dernière vérification est trop ancienne pour dire à quelle vitesse Buddy grossit.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Dernière vérification</string>
+
+    <!-- MAHDI-ANDROID v4.0.0 additions -->
+    <string name="check_kernel_414_warn">Noyau Linux %1$s détecté (4.14.x) : d\'anciennes versions de proot peuvent se bloquer sur fork (termux/proot#417).</string>
+    <string name="mahdi_stats_title">Utilisation système en direct</string>
+    <string name="mahdi_cpu_label">CPU : %1$d%%</string>
+    <string name="mahdi_ram_label">RAM : %1$d%% (%2$d/%3$d Mo)</string>
+    <string name="mahdi_repair_all">Tout réparer</string>
+    <string name="mahdi_repair_done">Réparation terminée — nouvelle vérification en cours.</string>
+    <string name="mahdi_surface_neon">Néon OLED</string>
+    <string name="mahdi_lock_prompt">Déverrouiller MAHDI-ANDROID</string>
+    <string name="mahdi_widget_chat">Nouveau chat</string>
+    <string name="mahdi_widget_health">Santé</string>
 </resources>
