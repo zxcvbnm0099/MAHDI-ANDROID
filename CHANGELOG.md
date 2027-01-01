@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1] - MAHDI-ANDROID (2027-01-01)
+
+### Fixed
+- **Crash opening Settings (`SecurityException: Must have USE_BIOMETRIC permission`)**:
+  - Added `<uses-permission android:name="android.permission.USE_BIOMETRIC" />` to `app/src/main/AndroidManifest.xml`.
+  - Wrapped `AppLock.available()` and `AppLock.promptIfNeeded()` in defensive `try/catch (Throwable)` guards so biometric checks never crash on any Android ROM.
+
 ## [4.2.0] - MAHDI-ANDROID (2027-01-01)
 
 ### Added

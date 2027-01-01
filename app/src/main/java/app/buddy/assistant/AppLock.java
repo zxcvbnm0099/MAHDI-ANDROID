@@ -39,12 +39,16 @@ final class AppLock {
     }
 
     static boolean available(Context c) {
-        if (Build.VERSION.SDK_INT < 30) return false;
-        BiometricManager bm = c.getSystemService(BiometricManager.class);
-        if (bm == null) return false;
-        int auth = BiometricManager.Authenticators.BIOMETRIC_STRONG
-                | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
-        return bm.canAuthenticate(auth) == BiometricManager.BIOMETRIC_SUCCESS;
+        if (Build.VERSION.SDK_INT < 30 || c == null) return false;
+        try {
+            BiometricManager bm = c.getSystemService(BiometricManager.class);
+            if (bm == null) return false;
+            int auth = BiometricManager.Authenticators.BIOMETRIC_STRONG
+                    | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+            return bm.canAuthenticate(auth) == BiometricManager.BIOMETRIC_SUCCESS;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     static void markBackground() {
@@ -60,34 +64,38 @@ final class AppLock {
     static void promptIfNeeded(Activity a) {
         if (Build.VERSION.SDK_INT < 30 || prompting || !needsPrompt(a)) return;
         prompting = true;
-        CancellationSignal cancel = new CancellationSignal();
-        BiometricPrompt prompt = new BiometricPrompt.Builder(a)
-                .setTitle(a.getString(R.string.app_name))
-                .setSubtitle(a.getString(R.string.mahdi_lock_prompt))
-                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                .build();
-        prompt.authenticate(cancel, a.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-            @Override
-            public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                prompting = false;
-                unlocked = true;
-                lastBackgroundAt = 0;
-            }
-
-            @Override
-            public void onAuthenticationError(int errorCode, CharSequence errString) {
-                prompting = false;
-                if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED
-                        || errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED) {
-                    a.moveTaskToBack(true);
+        try {
+            CancellationSignal cancel = new CancellationSignal();
+            BiometricPrompt prompt = new BiometricPrompt.Builder(a)
+                    .setTitle(a.getString(R.string.app_name))
+                    .setSubtitle(a.getString(R.string.mahdi_lock_prompt))
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
+                            | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build();
+            prompt.authenticate(cancel, a.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                    prompting = false;
+                    unlocked = true;
+                    lastBackgroundAt = 0;
                 }
-            }
 
-            @Override
-            public void onAuthenticationFailed() {
-                // Keep prompting; Android displays retry feedback.
-            }
-        });
+                @Override
+                public void onAuthenticationError(int errorCode, CharSequence errString) {
+                    prompting = false;
+                    if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED
+                            || errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED) {
+                        a.moveTaskToBack(true);
+                    }
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    // Keep prompting; Android displays retry feedback.
+                }
+            });
+        } catch (Throwable ignored) {
+            prompting = false;
+        }
     }
 }
