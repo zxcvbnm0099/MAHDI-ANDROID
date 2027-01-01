@@ -59,6 +59,19 @@ public class CheckActivity extends Screen {
 
     private LinearLayout body;
     private final List<Result> results = new ArrayList<>();
+    private final SystemStats stats = new SystemStats();
+    private UsageGraphView cpuGraph, ramGraph;
+    private TextView cpuLabel, ramLabel;
+    private final android.os.Handler statsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable statsTick = new Runnable() {
+        @Override
+        public void run() {
+            if (paused || isFinishing()) return;
+            stats.sample(CheckActivity.this);
+            updateStatsUi();
+            statsHandler.postDelayed(this, 2000L);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle state) {
@@ -101,6 +114,8 @@ public class CheckActivity extends Screen {
     protected void onResume() {
         super.onResume();
         paused = false;
+        statsHandler.removeCallbacks(statsTick);
+        statsHandler.post(statsTick);
         WatchLink.start(this); // (Nearby devices may just have been allowed, here or in Android's settings)
         run(); // again after a fix in Android's settings
         if (fallback != null) { // the settings Android's question gave way to: the walk goes on after them
@@ -119,6 +134,7 @@ public class CheckActivity extends Screen {
     @Override
     protected void onPause() {
         paused = true;
+        statsHandler.removeCallbacks(statsTick);
         super.onPause();
     }
 
@@ -342,6 +358,11 @@ public class CheckActivity extends Screen {
         r.add(new Result(getString(R.string.check_space), free >= SPACE_NEEDED, getString(free >= SPACE_NEEDED
                 ? R.string.check_space_ok : R.string.check_space_bad, size), getString(R.string.storage_title),
                 () -> startActivity(new Intent(this, StorageActivity.class))));
+
+        String k414 = Linux.kernel414Warning(this);
+        if (k414 != null) {
+            r.add(new Result("Linux Kernel", false, k414, null, null));
+        }
         return r;
     }
 
@@ -415,6 +436,7 @@ public class CheckActivity extends Screen {
                 : BuddyApp.plural(R.plurals.check_failed, failed, failed), 15);
         sum.setPaddingRelative(0, dp(this, 8), 0, dp(this, 12));
         body.addView(sum, full());
+        body.addView(statsCard(), full());
         int missing = SetupState.missing(this).size();
         if (missing > 0 && !walking) {
             Button walk = button(this, getString(R.string.walk_button, missing), true);
@@ -422,6 +444,13 @@ public class CheckActivity extends Screen {
             LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 48));
             wp.bottomMargin = dp(this, 12);
             body.addView(walk, wp);
+        }
+        if (failed > 0) {
+            Button repair = button(this, getString(R.string.mahdi_repair_all), true);
+            repair.setOnClickListener(v -> repairAll());
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 48));
+            rp.bottomMargin = dp(this, 12);
+            body.addView(repair, rp);
         }
         LinearLayout card = column(this);
         card.setBackground(rounded(this, CARD, 16));
@@ -440,6 +469,81 @@ public class CheckActivity extends Screen {
         Button bug = button(this, getString(R.string.check_report), false);
         bug.setOnClickListener(v -> reportBug());
         body.addView(bug, topGap(8));
+    }
+
+    private LinearLayout statsCard() {
+        LinearLayout card = column(this);
+        card.setBackground(rounded(this, CARD, 16));
+        card.setPaddingRelative(dp(this, 14), dp(this, 12), dp(this, 14), dp(this, 12));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cp.bottomMargin = dp(this, 12);
+        card.setLayoutParams(cp);
+
+        card.addView(title(this, getString(R.string.mahdi_stats_title), 14), full());
+
+        LinearLayout graphs = row(this);
+        graphs.setPaddingRelative(0, dp(this, 8), 0, 0);
+
+        LinearLayout cpuBox = column(this);
+        cpuLabel = text(this, getString(R.string.mahdi_cpu_label, 0), 12, MUTED);
+        cpuGraph = new UsageGraphView(this, ACCENT);
+        cpuBox.addView(cpuLabel, full());
+        cpuBox.addView(cpuGraph, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 44)));
+        graphs.addView(cpuBox, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+        android.view.View gap = new android.view.View(this);
+        graphs.addView(gap, new LinearLayout.LayoutParams(dp(this, 12), 1));
+
+        LinearLayout ramBox = column(this);
+        ramLabel = text(this, getString(R.string.mahdi_ram_label, 0, 0, 0), 12, MUTED);
+        ramGraph = new UsageGraphView(this, OK);
+        ramBox.addView(ramLabel, full());
+        ramBox.addView(ramGraph, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 44)));
+        graphs.addView(ramBox, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+        card.addView(graphs, full());
+        updateStatsUi();
+        return card;
+    }
+
+    private void updateStatsUi() {
+        if (cpuGraph == null || ramGraph == null || cpuLabel == null || ramLabel == null) return;
+        int cpu = Math.round(stats.cpuPercent());
+        int ram = Math.round(stats.ramPercent());
+        int cpuColor = cpu >= 85 ? ERR : cpu >= 60 ? WARN : ACCENT;
+        int ramColor = ram >= 85 ? ERR : ram >= 65 ? WARN : OK;
+        cpuLabel.setText(getString(R.string.mahdi_cpu_label, cpu));
+        ramLabel.setText(getString(R.string.mahdi_ram_label, ram, stats.usedRamMb(), stats.totalRamMb()));
+        cpuGraph.setSamples(stats.cpuSamples(), cpuColor);
+        ramGraph.setSamples(stats.ramSamples(), ramColor);
+    }
+
+    private void repairAll() {
+        Toast.makeText(this, R.string.mahdi_repair_all, Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            try {
+                Edition.restoreAccess(this, true);
+            } catch (Exception ignored) {
+            }
+            if (Linux.installed(this)) {
+                try {
+                    if (!helperCurrent(this)) Helper.resync(this);
+                } catch (Exception ignored) {
+                }
+                try {
+                    Linux.exec(this, "for a in opencode codex pi copilot; do "
+                            + "[ -x /root/bin/buddy-update ] && /root/bin/buddy-update --recover \"$a\" >/dev/null 2>&1 || true; "
+                            + "done", 45);
+                } catch (Exception ignored) {
+                }
+            }
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                Toast.makeText(this, R.string.mahdi_repair_done, Toast.LENGTH_SHORT).show();
+                run();
+            });
+        }, "repair-all").start();
     }
 
     private LinearLayout resultRow(Result r) {

@@ -16,7 +16,9 @@ final class Theme {
             {"#D97757", "Coral"}, {"#4F8BFF", "Ocean"}, {"#3FB98A", "Mint"},
             {"#9A7CFF", "Violet"}, {"#E5678F", "Rose"}, {"#E0A43A", "Amber"},
     };
-    static final String[][] SURFACES = {{"warm", "Warm"}, {"neutral", "Neutral"}, {"black", "Black"}};
+    static final String[][] SURFACES = {
+            {"warm", "Warm"}, {"neutral", "Neutral"}, {"black", "Black"}, {"neon", "Neon OLED"}
+    };
     static final String[][] MODES = {{"system", "System"}, {"light", "Light"}, {"dark", "Dark"}};
 
     private static String applied = "";
@@ -32,7 +34,8 @@ final class Theme {
 
     /** {@link #SURFACES} with labels in the user's language. */
     static String[][] surfaces(Context c) {
-        return labeled(c, SURFACES, R.string.prefs_surface_warm, R.string.prefs_surface_neutral, R.string.prefs_surface_black);
+        return labeled(c, SURFACES, R.string.prefs_surface_warm, R.string.prefs_surface_neutral,
+                R.string.prefs_surface_black, R.string.mahdi_surface_neon);
     }
 
     /** {@link #MODES} with labels in the user's language. */
@@ -58,8 +61,8 @@ final class Theme {
     /** Fill Ui's palette for the current settings. Cheap; returns whether anything changed. */
     static boolean load(Context c) {
         boolean dark = isDark(c);
-        int accent = Edition.MCP ? 0xFF2F6BE0 : Prefs.accent(c); // Buddy MCP has its own blue and no choice of another
         String surface = Prefs.surface(c);
+        int accent = Edition.MCP ? 0xFF2F6BE0 : resolveAccent(c, Prefs.accent(c), dark, surface);
         String key = dark + "|" + accent + "|" + surface;
         if (key.equals(applied)) return false;
         applied = key;
@@ -73,13 +76,16 @@ final class Theme {
                 case "black":
                     set(0xFF000000, 0xFF151413, 0xFF262420, 0xFF1C1B19, 0xFF000000);
                     break;
+                case "neon":
+                    set(0xFF000000, 0xFF0B0D14, 0xFF141926, 0xFF0E121C, 0xFF05070B);
+                    break;
                 default: // warm, the original tone
                     set(0xFF121110, 0xFF1D1B19, 0xFF2A2724, 0xFF24221F, 0xFF0F0E0D);
             }
-            Ui.TEXT = 0xFFF3EFE8;
-            Ui.TEXT2 = 0xFFC9C3B9;
-            Ui.MUTED = 0xFFA39D93;
-            Ui.OK = 0xFF5CC08A;
+            Ui.TEXT = "neon".equals(surface) ? 0xFFF2F7FF : 0xFFF3EFE8;
+            Ui.TEXT2 = "neon".equals(surface) ? 0xFFB8C6DE : 0xFFC9C3B9;
+            Ui.MUTED = "neon".equals(surface) ? 0xFF7D8FA8 : 0xFFA39D93;
+            Ui.OK = "neon".equals(surface) ? 0xFF39E5A0 : 0xFF5CC08A;
             Ui.ERR = 0xFFF0A090;
             Ui.WARN = 0xFFE8A04C;
             Ui.USER = blend(accent, Ui.BG, 0.32f);
@@ -105,6 +111,19 @@ final class Theme {
         Ui.CODE_TEXT = 0xFFF4EFE6; // the code block stays dark in both modes
         Ui.DARK = dark;
         return true;
+    }
+
+    /** Uses Material You dynamic system accent on Android 12+ when enabled, or neon cyan in Neon OLED mode. */
+    private static int resolveAccent(Context c, int configured, boolean dark, String surface) {
+        if ("neon".equals(surface) && dark) return 0xFF00E5FF;
+        if (android.os.Build.VERSION.SDK_INT >= 31 && configured == 0xFFD97757) {
+            try {
+                int res = dark ? android.R.color.system_accent1_300 : android.R.color.system_accent1_600;
+                return c.getColor(res) | 0xFF000000;
+            } catch (Exception ignored) {
+            }
+        }
+        return configured;
     }
 
     private static void set(int bg, int card, int card2, int nav, int code) {

@@ -43,7 +43,9 @@ abstract class Screen extends Activity {
         if (!Theme.key().equals(themeKey)) {
             madeAgain = true;
             recreate();
+            return;
         }
+        if (!Edition.MCP) AppLock.promptIfNeeded(this);
     }
 
     /** The look changed: this screen is about to go, and a new one takes its place (nothing opens on this one). */
@@ -105,6 +107,7 @@ abstract class Screen extends Activity {
         // Going from one of Buddy's screens to the next needs no wait: the next one starts before this one stops.
         if (--open <= 0) {
             open = 0;
+            if (!Edition.MCP) AppLock.markBackground();
             bubbleFollows(300);
         }
     }
@@ -122,5 +125,11 @@ abstract class Screen extends Activity {
     protected void rethemed() {
         Theme.apply(this);
         themeKey = Theme.key();
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 }

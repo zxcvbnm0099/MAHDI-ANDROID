@@ -209,6 +209,7 @@ final class ReplyNotices {
                 .setContentIntent(PendingIntent.getActivity(c, s == null ? 13 : s.id.hashCode(),
                         to.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
                         PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT))
+                .setGroup("mahdi_session_" + (s == null ? "general" : s.id))
                 .setAutoCancel(true);
     }
 }

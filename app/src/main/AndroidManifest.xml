@@ -283,6 +283,18 @@
             android:name=".Schedules"
             android:exported="false" />
 
+        <!-- Home screen widget showing active agent status and quick launch actions -->
+        <receiver
+            android:name=".MahdiWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mahdi_widget_info" />
+        </receiver>
+
         <!-- Sets the scheduled tasks' alarms again; from the system, so exported (it only re-reads Buddy's own schedules) -->
         <receiver
             android:name=".Schedules$Boot"
