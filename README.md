@@ -19,7 +19,30 @@
 
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
-# Buddy
+# MAHDI-ANDROID (v4.0.0)
+
+> **Side-by-side fork of [Buddy](https://github.com/ghorbelhamdi/buddy-android)** with package ID `app.mahdi.android`, dedicated local ports (`8795` / `8797` / `8798`), isolated provider authorities (`app.mahdi.android.files`, `app.mahdi.android.helper`), and isolated broadcast/shortcut actions so it installs and runs right beside the original `app.buddy.assistant`.
+
+### What's New in v4.0.0
+- **Side-by-side installation**: Renamed to **MAHDI-ANDROID** (`app.mahdi.android`) with unique authorities, ports, SSH host (`mahdi`), and shortcut/intent actions.
+- **Enhanced Health Dashboard (`CheckActivity`)**: Live CPU/RAM sparkline graphs (`SystemStats`, `UsageGraphView`), Linux kernel `4.14.x` warning (`termux/proot#417`), and one-tap **Repair all** (restores accessibility, resyncs helper, recovers stale `buddy-update` locks).
+- **Agent Profiles (`AgentProfiles`)**: Save and switch named agent/model/dev-mode profiles.
+- **Neon OLED & Material You Dynamic Theme (`Theme`)**: Added pure-black `Neon OLED` surface preset and Android 12+ Material You dynamic system accent extraction, plus smooth fade screen transitions.
+- **Conversation Export/Import (`ChatExport`)**: Pure-Java JSON and Markdown conversation export/import helpers.
+- **Smart Grouped Notifications (`ReplyNotices`)**: Per-session notification grouping (`mahdi_session_<id>`).
+- **Home Screen Widget (`MahdiWidgetProvider`)**: Shows active agent/profile with quick **New chat** and **Health** buttons.
+- **Optional Biometric App Lock (`AppLock`)**: Built-in Android `BiometricPrompt` lock (disabled by default; no external dependencies).
+- **Key Stability & Safety Fixes**:
+  - `linux/buddy-update` & `Account.java`: Pre-install disk space check (512 MB), exponential-backoff retries (3 attempts), and post-install `command -v` verification.
+  - `AndroidManifest.xml`: `MainActivity` `launchMode` changed from `singleTask` to `singleTop`.
+  - `AccessRestartReceiver`: Restores accessibility service after reboot/update when user still has phone control enabled.
+  - API 30 / null guards around `getWindowsOnAllDisplays()` and `getWindows()` (`Background`, `HiddenMute`, `TakeOver`, `ScreenService`, `ScreenTools`, `Installs`).
+  - `ACTION_VIEW` safety via `resolveActivity()` and user-facing toasts (`Ui.openLink`, `CheckActivity`, `SetupActivity`, `TermView`).
+- **Internationalization**: Updated labels and added new v4.0.0 strings across all 20 locales (`values-ar` RTL, `values-fr`, `values-es`, etc.), validated with `tools/strings_check.py`.
+
+---
+
+# Buddy (Upstream Overview)
 
 **A floating chat bubble that lets Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi use your Android phone.**
 

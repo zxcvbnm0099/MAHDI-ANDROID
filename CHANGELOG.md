@@ -1,17 +1,49 @@
 # Changelog
 
-## [Unreleased] - MAHDI-ANDROID
+## [4.0.0] - MAHDI-ANDROID (2027-01-01)
+
+### Rebrand & Side-by-Side Installation
+- Renamed app to **MAHDI-ANDROID** (`app_name`, `share_label`, `service_label`, `rules_service_label`, `shortcut_talk_long`) in EN, AR (RTL), FR, and ES.
+- Changed `github` and `fdroid` `applicationId` in `tools/editions.list` to `app.mahdi.android` (keeping `namespace = "app.buddy.assistant"` so Java packages stay intact).
+- Changed `HelperKeys` provider authority in `app/src/full/AndroidManifest.xml` from hardcoded `app.buddy.assistant.helper` to `${applicationId}.helper`.
+- Assigned dedicated local ports in `app/src/full/java/app/buddy/assistant/Edition.java` (`PORT=8795`, `SSH_PORT=8797`, `ENGINE_PORT=8798`, `SSH_HOST="mahdi"`) so MAHDI-ANDROID can run simultaneously alongside original Buddy (`8765`), Buddy Code (`8775`), and Buddy MCP (`8785`).
+- Added `app.mahdi.android` to `OWN_APPS` and updated `CHAT_APP`, `OwnTile`, `shortcuts.xml`, and internal broadcast action constants to `app.mahdi.android.*`.
+- Bumped `BuildInfo.VERSION` to `4.0.0` (`VERSION_CODE = 700`).
+- Updated `Ui.REPO`, `CheckActivity.ISSUES`, `Updates.API`, and `Installs` release URLs to `m777m44/MAHDI-ANDROID`.
 
 ### Fixed
-- **`linux/buddy-update`**: Added pre-install free disk space check (512 MB minimum), exponential-backoff retry (3 attempts) for `npm view` and `npm install`, and post-install `command -v "$bin"` verification so missing binaries (e.g. `opencode: not found`) fail loudly with a clear message.
-- **`app/src/main/AndroidManifest.xml`**: Changed `MainActivity` `android:launchMode` from `singleTask` to `singleTop` to prevent unexpectedly closing child activities.
-- **`CheckActivity.java` & `SetupActivity.java`**: Guarded `Intent.ACTION_VIEW` launches with `resolveActivity(getPackageManager()) != null` and added a user-facing `Toast` (`R.string.signin_no_browser`) when no browser is available.
+- **`linux/buddy-update`**: Added pre-install free disk space check (512 MB minimum), exponential-backoff retry (3 attempts) for `npm view` and `npm install`, and post-install `command -v "$bin"` verification.
+- **`Account.java`**: Hardened `npm()` installer with 512 MB free space check, 3-attempt exponential-backoff retry, and explicit binary existence check before `--version`.
+- **`app/src/main/AndroidManifest.xml`**: Changed `MainActivity` `android:launchMode` from `singleTask` to `singleTop`.
+- **`AccessRestartReceiver.java`**: Added `BOOT_COMPLETED` / `MY_PACKAGE_REPLACED` receiver to restore the accessibility service automatically when phone control is still enabled by the user.
+- **Window API & null safety**: Guarded all `getWindowsOnAllDisplays()` calls with `Build.VERSION.SDK_INT >= 30` and null checks (`Background.java`, `HiddenMute.java`, `TakeOver.java`, `ScreenService.java`, `ScreenTools.java`), and null-checked `screen().getWindows()` in `Installs.java`.
+- **`ACTION_VIEW` safety**: Guarded `CheckActivity.java`, `SetupActivity.java`, `Ui.openLink()`, and `TermView.java` with `resolveActivity(getPackageManager()) != null` and user-facing `Toast` messages when no browser is installed.
+- **`Linux.java`**: Added `kernelVersion()`, `isKernel414()`, and `kernel414Warning()` to detect Linux `4.14.x` kernels (`termux/proot#417`).
 
-### Audited (No issue found / Already handled)
-- `getWindowsOnAllDisplays()`: Not called anywhere in `app/src/main/`.
-- `bgSheetUpdate` / `toChat.run`: Not present in `app/src/main/`.
-- `SignInActivity.java`: Already catches exceptions and shows `R.string.signin_no_browser` / `R.string.signin_no_browser_page` Toasts.
+### Added
+- **Health Dashboard (`SystemStats.java`, `UsageGraphView.java`, `CheckActivity.java`)**: Live CPU/RAM sparkline graphs, kernel 4.14 diagnostic warning, and **Repair all** button.
+- **Agent Profiles (`AgentProfiles.java`)**: Named profiles storing agent, model, and developer mode settings.
+- **Neon OLED & Material You (`Theme.java`, `Screen.java`)**: Added `Neon OLED` surface preset, Android 12+ dynamic system accent support, and smooth fade activity transitions.
+- **Conversation Export/Import (`ChatExport.java`)**: Pure-Java JSON and Markdown serialization/parsing helpers.
+- **Smart Notification Grouping (`ReplyNotices.java`)**: Groups notifications per session (`mahdi_session_<id>`).
+- **Home Screen Widget (`MahdiWidgetProvider.java`, `mahdi_widget.xml`, `mahdi_widget_info.xml`)**: Status card with quick **New chat** and **Health** buttons.
+- **Biometric App Lock (`AppLock.java`)**: Optional `BiometricPrompt` lock (pure Android SDK, disabled by default).
+- **Localization**: Added new v4.0.0 strings across all 20 locale files (with Arabic RTL, French, and Spanish translations).
 
-### Blocked / Pending Environment
-- Building, linting, testing, and signing (`./gradlew lint`, `./gradlew test`, `./gradlew assembleRelease`) require JDK 17+, Gradle, and Android SDK (`platform-tools`, `build-tools 34+`, `platforms android-34`), which are not installed in the current environment.
-- Pushing and releasing to `m777m44/MAHDI-ANDROID` require GitHub authentication as `m777m44` (current `gh` session is `zxcvbnm0099` with read-only access).
+### Verified Locally
+- XML well-formedness across all 20 `strings.xml`, layouts, XML resources, and manifests: **PASS**
+- `python3 tools/strings_check.py github`: **PASS** (`3119 names used, 3211 defaults`)
+- `python3 tools/manifest.py` merged manifest verification: **PASS** (`package="app.mahdi.android"`, `.files` and `.helper` authorities expanded, `MahdiWidgetProvider` & `AccessRestartReceiver` registered)
+- `sh -n linux/buddy-update`: **PASS**
+
+### Already Present in Upstream (Verified During Audit)
+- Per-session chat draft persistence (`ChatActivity.KEPT`, flushed synchronously in `onPause()`).
+- `/root` home folder preservation during Alpine reinstall (`Linux.java`).
+- OpenCode double cleanup before reinstall (`Account.OC_REMOVE` & `OC_GLIBC`).
+- LaTeX formula rendering in both `ChatActivity.java` and `Bubble.java` (`MathRender.track`).
+- Android Keystore AES/GCM secret encryption (`Secrets.java`).
+- 20-language localization including Arabic RTL (`values-ar`), French (`values-fr`), and Spanish (`values-es`).
+
+### Blocked by Current Environment
+- `./gradlew lint`, `./gradlew test`, `./gradlew assembleRelease`, and `adb logcat`: require JDK 17+, Gradle, and Android SDK (`platform-tools`, `build-tools 34+`, `platforms android-34`), which are not installed here.
+- Pushing and creating GitHub release `v4.0.0` on `m777m44/MAHDI-ANDROID`: requires GitHub authentication as `m777m44` (current `gh` account `zxcvbnm0099` has read-only access).
