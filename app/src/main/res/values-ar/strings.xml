@@ -3322,4 +3322,7 @@
     <string name="mahdi_heroes_stop">إيقاف</string>
     <string name="mahdi_heroes_enabled_toast">تم تفعيل نداء هيروس. قل «هيروس» أو «HEROES» في أي وقت.</string>
     <string name="mahdi_heroes_disabled_toast">تم إيقاف نداء هيروس.</string>
+
+    <!-- MAHDI-ANDROID v4.2.3 fast mode label -->
+    <string name="mahdi_fast_working">جارِ التنفيذ السريع…</string>
 </resources>

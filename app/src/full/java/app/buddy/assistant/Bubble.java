@@ -708,12 +708,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             boolean now = !Prefs.thinkingEnabled(svc);
             Prefs.setThinkingEnabled(svc, now);
             Prefs.setThinkingOpen(svc, now);
-            Sessions.Session cur = sessions.current;
-            if (cur != null) {
-                String[][] effs = Models.efforts(cur);
-                if (!now && effs != null && effs.length > 0) hub.pickEffort(cur, effs[0][0]);
-                else if (now) hub.pickEffort(cur, "");
-            }
+            hub.onThinkingToggled(sessions.current);
             thinkBtn.setText(svc.getString(now ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short));
             thinkBtn.setTextColor(now ? Ui.ACCENT_TEXT : Ui.MUTED);
             thinkBtn.setBackground(rounded(now ? Ui.ACCENT_SOFT : Ui.CARD2, 12, 0, 0));
@@ -1266,50 +1261,55 @@ final class Bubble extends Cards implements ChatHub.Listener {
     private long lastGripTap;
 
     /**
-     * Adds silky-smooth vsync-throttled drag handles on all 4 edges (Top, Bottom, Left, Right) and 4 corners.
-     * Double-tapping any edge handle resets the panel to full default size.
+     * Adds ultra-smooth 4-CORNER-ONLY drag handles (Top-Left, Top-Right, Bottom-Left, Bottom-Right).
+     * Flat side edges stay completely free so scrolling, typing, and edge gestures never conflict.
+     * Uses Choreographer frame sync + temporary GPU hardware layer for silky 60-120 FPS resizing.
+     * Double-tapping any corner resets the panel to full default size.
      */
     private void attachResizeHandles() {
         if (cardOnly) return;
-        int edgeThick = dp(14);
-        int cornerSize = dp(26);
-        int edgeSpan = dp(64);
-        addResizeEdge(EDGE_TOP, FrameLayout.LayoutParams.MATCH_PARENT, edgeThick, Gravity.TOP, edgeSpan, dp(3), true);
-        addResizeEdge(EDGE_BOTTOM, FrameLayout.LayoutParams.MATCH_PARENT, edgeThick, Gravity.BOTTOM, edgeSpan, dp(3), true);
-        addResizeEdge(EDGE_LEFT, edgeThick, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.LEFT, dp(3), edgeSpan, false);
-        addResizeEdge(EDGE_RIGHT, edgeThick, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.RIGHT, dp(3), edgeSpan, false);
+        int cornerSize = dp(34);
         addResizeCorner(EDGE_TOP | EDGE_LEFT, cornerSize, Gravity.TOP | Gravity.LEFT);
         addResizeCorner(EDGE_TOP | EDGE_RIGHT, cornerSize, Gravity.TOP | Gravity.RIGHT);
         addResizeCorner(EDGE_BOTTOM | EDGE_LEFT, cornerSize, Gravity.BOTTOM | Gravity.LEFT);
         addResizeCorner(EDGE_BOTTOM | EDGE_RIGHT, cornerSize, Gravity.BOTTOM | Gravity.RIGHT);
     }
 
-    private void addResizeEdge(int edges, int w, int h, int gravity, int pillW, int pillH, boolean horizontal) {
-        FrameLayout zone = new FrameLayout(svc);
-        View pill = new View(svc);
-        pill.setBackground(rounded(Ui.ACCENT, 4, 0, 0));
-        pill.setAlpha(0.32f);
-        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(pillW, pillH, Gravity.CENTER);
-        zone.addView(pill, pp);
-        zone.setOnTouchListener(makeResizeListener(edges, pill));
-        FrameLayout.LayoutParams zp = new FrameLayout.LayoutParams(w, h, gravity);
-        if (horizontal) {
-            zp.leftMargin = dp(28);
-            zp.rightMargin = dp(28);
-        } else {
-            zp.topMargin = dp(28);
-            zp.bottomMargin = dp(28);
-        }
-        root.addView(zone, zp);
-    }
-
     private void addResizeCorner(int edges, int size, int gravity) {
-        View corner = new View(svc);
-        corner.setOnTouchListener(makeResizeListener(edges, null));
+        final boolean isLeft = (edges & EDGE_LEFT) != 0;
+        final boolean isTop = (edges & EDGE_TOP) != 0;
+        final View corner = new View(svc) {
+            private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private final android.graphics.Path arc = new android.graphics.Path();
+
+            @Override
+            protected void onDraw(android.graphics.Canvas canvas) {
+                super.onDraw(canvas);
+                p.setStyle(android.graphics.Paint.Style.STROKE);
+                p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                p.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+                p.setStrokeWidth(dp(3));
+                p.setColor(Ui.ACCENT);
+                float pad = dp(5);
+                float len = dp(13);
+                float w = getWidth(), h = getHeight();
+                arc.reset();
+                float sx = isLeft ? pad : w - pad;
+                float sy = isTop ? pad : h - pad;
+                float ex = isLeft ? pad + len : w - pad - len;
+                float ey = isTop ? pad + len : h - pad - len;
+                arc.moveTo(ex, sy);
+                arc.lineTo(sx, sy);
+                arc.lineTo(sx, ey);
+                canvas.drawPath(arc, p);
+            }
+        };
+        corner.setAlpha(0.62f);
+        corner.setOnTouchListener(makeResizeListener(edges, corner));
         root.addView(corner, new FrameLayout.LayoutParams(size, size, gravity));
     }
 
-    private View.OnTouchListener makeResizeListener(int edges, View pill) {
+    private View.OnTouchListener makeResizeListener(int edges, View handle) {
         final float[] startRaw = new float[2];
         final int[] startRect = new int[4];
         final int[] targetRect = new int[4];
@@ -1318,6 +1318,8 @@ final class Bubble extends Cards implements ChatHub.Listener {
             public void doFrame(long frameTimeNanos) {
                 resizePending = false;
                 if (!expanded) return;
+                if (lp.width == targetRect[0] && lp.height == targetRect[1]
+                        && lp.x == targetRect[2] && lp.y == targetRect[3]) return;
                 lp.width = targetRect[0];
                 lp.height = targetRect[1];
                 lp.gravity = Gravity.TOP | Gravity.LEFT;
@@ -1363,7 +1365,9 @@ final class Bubble extends Cards implements ChatHub.Listener {
                     targetRect[1] = curH;
                     targetRect[2] = curX;
                     targetRect[3] = curY;
-                    if (pill != null) pill.animate().alpha(0.95f).setDuration(90).start();
+                    // Smooth GPU hardware caching while resizing (eliminates text-reflow stutter)
+                    panel.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+                    if (handle != null) handle.animate().alpha(1f).scaleX(1.18f).scaleY(1.18f).setDuration(80).start();
                     v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
                     return true;
                 }
@@ -1382,7 +1386,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
                         y += dy;
                     }
                     int[] c = clampBounds(w, h, x, y);
-                    // Anchor right/bottom edge cleanly when clamping hits minW/minH
+                    // Anchor opposite corner cleanly when clamping hits minW/minH
                     if ((edges & EDGE_LEFT) != 0 && c[0] != w) c[2] = startRect[2] + startRect[0] - c[0];
                     if ((edges & EDGE_TOP) != 0 && c[1] != h) c[3] = startRect[3] + startRect[1] - c[1];
                     targetRect[0] = c[0];
@@ -1397,8 +1401,18 @@ final class Bubble extends Cards implements ChatHub.Listener {
                 }
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    if (pill != null) pill.animate().alpha(0.32f).setDuration(140).start();
+                    panel.setLayerType(View.LAYER_TYPE_NONE, null);
+                    if (handle != null) handle.animate().alpha(0.62f).scaleX(1f).scaleY(1f).setDuration(120).start();
                     if (targetRect[0] > 0 && targetRect[1] > 0) {
+                        lp.width = targetRect[0];
+                        lp.height = targetRect[1];
+                        lp.gravity = Gravity.TOP | Gravity.LEFT;
+                        lp.x = targetRect[2];
+                        lp.y = targetRect[3];
+                        try {
+                            wm.updateViewLayout(root, lp);
+                        } catch (Exception ignored) {
+                        }
                         Prefs.setPanelBounds(svc, targetRect[0], targetRect[1], targetRect[2], targetRect[3]);
                     }
                     return true;

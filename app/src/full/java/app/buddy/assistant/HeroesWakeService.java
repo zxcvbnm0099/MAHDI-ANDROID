@@ -38,8 +38,8 @@ public final class HeroesWakeService extends Service {
     private static final long COOLDOWN_MS = 2800L;
 
     private static final String[] WAKE_WORDS = {
-            "هيروس", "هيروز", "هيرو", "يا هيروس", "يا هيروز", "هاي هيروس", "هي هيروس",
-            "heroes", "hero", "hey heroes", "hi heroes", "ok heroes"
+            "هيروس", "هيروز", "هيرو", "هيروش", "يا هيروس", "يا هيروز", "هاي هيروس", "هي هيروس",
+            "heroes", "hero", "hey heroes", "hi heroes", "ok heroes", "hiros", "heros"
     };
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -270,46 +270,73 @@ public final class HeroesWakeService extends Service {
                                 | PowerManager.ACQUIRE_CAUSES_WAKEUP
                                 | PowerManager.ON_AFTER_RELEASE,
                         "mahdi:heroes_screen");
-                screenLock.acquire(8_000L);
+                screenLock.acquire(10_000L);
             }
         } catch (Exception ignored) {
         }
-        // 2. Show over lock screen (lets the user unlock if PIN/fingerprint is set; dismisses keyguard otherwise)
+        // 2. Wake over lock screen (respecting PIN/pattern/biometric security)
         try {
             Intent wake = new Intent(this, WakeActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                            | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
             startActivity(wake);
         } catch (Exception ignored) {
         }
-        // 3. Dispatch voice command directly OR open floating bubble and start listening
-        main.postDelayed(() -> {
+        // 3. Open the floating bubble IMMEDIATELY (zero lag), and retry once at 250ms if service was connecting
+        if (!dispatchWakeAction(trailingCommand)) {
+            main.postDelayed(() -> dispatchWakeAction(trailingCommand), 250L);
+        }
+    }
+
+    private boolean dispatchWakeAction(String trailingCommand) {
+        try {
+            if (trailingCommand != null && !trailingCommand.isEmpty()) {
+                ChatHub hub = ChatHub.get(this);
+                String agent = Prefs.backend(this);
+                Sessions.Session ses = hub.sessions.current;
+                if (ses == null) ses = hub.create(agent, true, Prefs.devMode(this));
+                hub.sendFromUser(ses, trailingCommand, null, null, null);
+                ScreenLayer screen = BuddyCore.get().screen();
+                if (screen != null) screen.expand();
+                return true;
+            }
+            ScreenLayer screen = BuddyCore.get().localScreen();
+            if (screen != null) {
+                screen.expand();
+                screen.assist(false);
+                return true;
+            }
+            Intent chat = new Intent(this, ChatActivity.class)
+                    .putExtra(ChatActivity.LISTEN, ChatActivity.TALK)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            Sessions.Session s = ChatHub.get(this).sessions.current;
+            if (s == null) s = ChatHub.get(this).create(Prefs.backend(this), true, Prefs.devMode(this));
+            chat.putExtra("id", s.id);
+            startActivity(chat);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        super.onTaskRemoved(rootIntent);
+        // Keep always-on wake listening alive when the user swipes the app away from Recents
+        if (Prefs.heroesWakeEnabled(this) && hasMicPermission(this)) {
             try {
-                if (trailingCommand != null && !trailingCommand.isEmpty()) {
-                    ChatHub hub = ChatHub.get(this);
-                    String agent = Prefs.backend(this);
-                    Sessions.Session ses = hub.sessions.current;
-                    if (ses == null) ses = hub.create(agent, true, Prefs.devMode(this));
-                    hub.sendFromUser(ses, trailingCommand, null, null, null);
-                    ScreenLayer screen = BuddyCore.get().screen();
-                    if (screen != null) screen.expand();
-                    return;
-                }
-                ScreenLayer screen = BuddyCore.get().localScreen();
-                if (screen != null) {
-                    screen.expand();
-                    screen.assist(false);
-                } else {
-                    Intent chat = new Intent(this, ChatActivity.class)
-                            .putExtra(ChatActivity.LISTEN, ChatActivity.TALK)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                    Sessions.Session s = ChatHub.get(this).sessions.current;
-                    if (s == null) s = ChatHub.get(this).create(Prefs.backend(this), true, Prefs.devMode(this));
-                    chat.putExtra("id", s.id);
-                    startActivity(chat);
+                Intent restart = new Intent(getApplicationContext(), HeroesWakeService.class);
+                android.app.PendingIntent pi = android.app.PendingIntent.getService(
+                        getApplicationContext(), 4209, restart,
+                        android.app.PendingIntent.FLAG_ONE_SHOT | android.app.PendingIntent.FLAG_IMMUTABLE);
+                android.app.AlarmManager am = getSystemService(android.app.AlarmManager.class);
+                if (am != null) {
+                    am.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                            android.os.SystemClock.elapsedRealtime() + 1500L, pi);
                 }
             } catch (Exception ignored) {
             }
-        }, 450L);
+        }
     }
 
     private void scheduleRestart(long delayMs) {

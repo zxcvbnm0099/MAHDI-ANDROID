@@ -558,14 +558,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             boolean now = !Prefs.thinkingEnabled(this);
             Prefs.setThinkingEnabled(this, now);
             Prefs.setThinkingOpen(this, now);
-            if (ses != null) {
-                String[][] effs = Models.efforts(ses);
-                if (!now && effs != null && effs.length > 0) {
-                    hub.pickEffort(ses, effs[0][0]);
-                } else if (now) {
-                    hub.pickEffort(ses, "");
-                }
-            }
+            hub.onThinkingToggled(ses);
             thinkBtn.setText(getString(now ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short));
             thinkBtn.setTextColor(now ? ACCENT_TEXT : MUTED);
             thinkBtn.setBackground(rounded(this, now ? ACCENT_SOFT : CARD2, 12));

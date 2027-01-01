@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.2.3] - MAHDI-ANDROID (2027-01-01)
+
+### Fixed & Improved
+- **Real Thinking Mode ON/OFF (`ChatHub.java`, `EngineUi.java`, `ChatActivity.java`, `Bubble.java`)**:
+  - Fixed `"جارِ التفكير…"` (`hub_thinking`) still appearing when `Thinking` is toggled OFF — now immediately switches to `"جارِ التنفيذ السريع…"` (`mahdi_fast_working`) across all 8 status sites in `ChatHub` and `EngineUi`.
+  - When **Thinking OFF**: sends the lowest supported reasoning effort + `[MODE: FAST]` prompt directive so the agent responds immediately, directly, and with fewer unnecessary questions/steps.
+  - When **Thinking ON**: sends the highest supported reasoning effort + `[MODE: DEEP THINKING]` prompt directive instructing the agent to act like a careful team leader (plan every step, verify preconditions/screen state, anticipate edge cases, check outcomes before replying).
+  - Automatically reminds agents (when Linux tools are active and chat is not incognito) to consult persistent memory (`/root/.buddy/work/buddy-memory/main.md`).
+- **4-Corner-Only Ultra-Smooth Bubble Panel Resize (`Bubble.java`)**:
+  - Removed flat side-edge bars completely so **only the 4 corners** (top-left, top-right, bottom-left, bottom-right) handle resizing with crisp L-shaped accent brackets.
+  - Enabled temporary GPU hardware layer caching (`LAYER_TYPE_HARDWARE`) during drags + `Choreographer` frame sync for silky 60–120 FPS resizing with zero text-reflow stutter.
+- **Instant Hands-Free "هيروس / HEROES" Wake Word (`HeroesWakeService.java`)**:
+  - Opens the floating bubble **immediately** (zero 450 ms delay, with 250 ms fallback retry if service was connecting).
+  - Added `onTaskRemoved()` `AlarmManager` restart so swiping the app from Recents does not stop listening when enabled.
+  - Expanded Arabic/English phonetic wake triggers (`هيروش`, `hiros`, `heros`, etc.).
+
 ## [4.2.2] - MAHDI-ANDROID (2027-01-01)
 
 ### Changed (Full Brand Rename: Buddy → Mahdi)

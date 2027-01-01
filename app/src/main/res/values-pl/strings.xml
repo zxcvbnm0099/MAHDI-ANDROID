@@ -3251,4 +3251,7 @@
     <string name="mahdi_heroes_stop">Stop</string>
     <string name="mahdi_heroes_enabled_toast">HEROES wake word enabled. Say "هيروس" or "HEROES" anytime.</string>
     <string name="mahdi_heroes_disabled_toast">HEROES wake word stopped.</string>
+
+    <!-- MAHDI-ANDROID v4.2.3 fast mode label -->
+    <string name="mahdi_fast_working">Working fast…</string>
 </resources>

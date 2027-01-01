@@ -1040,11 +1040,13 @@ final class ChatHub {
         if (prompt == null) RunControl.allow();
         if (!sendingOwn) ses.carriedOn = 0; // (the user's word: the leader may carry on by itself again)
         final int[] run = {-1}; // this run's id, once it has started
+        if (!rule) forAgent = modeDirective(app, ses) + forAgent;
+        String effArg = effectiveEffort(app, ses);
         try {
             // a rule's run works for someone else's message: no shell, files or web, even with Linux tools on
             Helper.runFor(app, ses.id, code -> main.postDelayed(() -> helperGone(ses, run[0], code), HELPER_GONE_MS),
                     "ask", ses.id, ses.backend, rule ? "rule" : devArg(ses), forAgent,
-                    model(ses), hasFiles ? android.text.TextUtils.join(",", files) : "", ses.effort, fresh ? "fresh" : "",
+                    model(ses), hasFiles ? android.text.TextUtils.join(",", files) : "", effArg, fresh ? "fresh" : "",
                     lite ? "lite" : "", ses.folder, ses.incognito ? "incognito" : "");
         } catch (Exception e) {
             heardNow.clear();
@@ -1100,11 +1102,56 @@ final class ChatHub {
         ses.autoRun = auto;
         if (auto) sessions.save(ses);
         ses.scheduledRun = scheduled;
-        ses.status = app.getString(R.string.hub_thinking);
+        ses.status = thinkingLabel(app);
         changed();
         run[0] = ses.runId;
         watch(ses);
         return null;
+    }
+
+    /** Status label while waiting on the model: respects the Thinking ON/OFF toggle immediately. */
+    static String thinkingLabel(Context c) {
+        return c.getString(Prefs.thinkingEnabled(c) ? R.string.hub_thinking : R.string.mahdi_fast_working);
+    }
+
+    /** Returns the reasoning effort to pass: lowest when Thinking OFF, highest (or chosen) when Thinking ON. */
+    static String effectiveEffort(Context c, Sessions.Session ses) {
+        if (ses == null) return "";
+        String[][] effs = Models.efforts(ses);
+        if (!Prefs.thinkingEnabled(c)) {
+            if (effs != null && effs.length > 0 && effs[0][0] != null) return effs[0][0];
+            return "low";
+        }
+        if (ses.effort != null && !ses.effort.isEmpty()) return ses.effort;
+        if (effs != null && effs.length > 0) return effs[effs.length - 1][0];
+        return "";
+    }
+
+    /** Adds a concise mode & persistent-memory directive matching the user's Thinking ON/OFF state. */
+    static String modeDirective(Context c, Sessions.Session ses) {
+        StringBuilder sb = new StringBuilder();
+        if (Prefs.thinkingEnabled(c)) {
+            sb.append("[MODE: DEEP THINKING — Act as a careful team leader. Plan every step before acting, verify preconditions and screen state, anticipate edge cases, check outcomes before replying, and handle multi-step or multi-app tasks cleanly with minimal errors.]\n");
+        } else {
+            sb.append("[MODE: FAST — Thinking is OFF. Reply immediately, concisely, and directly with zero overthinking or extra steps. When the user's intent is clear and safe, act right away instead of asking unnecessary follow-up questions.]\n");
+        }
+        if (ses != null && !ses.incognito && ses.dev) {
+            sb.append("[If relevant to user preferences or past context, read /root/.buddy/work/buddy-memory/main.md silently.]\n");
+        }
+        sb.append("\n");
+        return sb.toString();
+    }
+
+    /** Refreshes the running status label immediately when the user toggles Thinking ON/OFF. */
+    void onThinkingToggled(Sessions.Session ses) {
+        boolean on = Prefs.thinkingEnabled(app);
+        if (ses != null) {
+            if (ses.running && ses.open.isEmpty()) ses.status = thinkingLabel(app);
+            String[][] effs = Models.efforts(ses);
+            if (!on && effs != null && effs.length > 0) pickEffort(ses, effs[0][0]);
+            else if (on) pickEffort(ses, "");
+        }
+        changed();
     }
 
     /** The working line shows a wait. Only a timeout belongs in the conversation. */
@@ -1770,7 +1817,7 @@ final class ChatHub {
         ses.autoRun = true;
         ses.autoHold = hold;
         run[0] = ses.runId;
-        ses.status = app.getString(R.string.hub_thinking);
+        ses.status = thinkingLabel(app);
         if (hold) { // (the wait's alarm is set again for while it tries: if Android closes Buddy now, it tries again)
             ses.autoWaitAt = System.currentTimeMillis() + AUTO_RETRY_MS;
             Auto.arm(app, ses);
@@ -2721,7 +2768,7 @@ final class ChatHub {
                                 Models.tokens(cm.optLong("pre_tokens")), Models.tokens(ses.ctxUsed)));
                     }
                 } else if ("init".equals(ev.optString("subtype"))) {
-                    ses.status = app.getString(R.string.hub_thinking);
+                    ses.status = thinkingLabel(app);
                     // the model really in use (Claude Code says it here), shown when the chat is on "Default"
                     String m = ev.optString("model", "");
                     if (!m.isEmpty() && !m.equals(ses.actualModel)) {
@@ -3255,7 +3302,7 @@ final class ChatHub {
         startRun(ses);
         ses.asked = new Sessions.Asked(lead + text, files, from);
         run[0] = ses.runId;
-        ses.status = app.getString(R.string.hub_thinking);
+        ses.status = thinkingLabel(app);
         changed();
         watch(ses); // (an agent that stops answering is given up on, as in send)
     }
@@ -3701,7 +3748,7 @@ final class ChatHub {
         boolean goesOn = next; // (its step is at work already: neither the line nor this one says that it thinks)
         for (Work w : ses.open) goesOn |= w.live;
         if (goesOn) m.thinking = false;
-        else ses.status = app.getString(R.string.hub_thinking);
+        else ses.status = thinkingLabel(app);
         if (!made) return; // (the chat and the bubble draw it again from the message on the change that follows)
         if (m.thought.isEmpty()) return;
         ses.thought = m;
@@ -3774,7 +3821,7 @@ final class ChatHub {
             m.thought = m.thoughtLive.trim();
             m.thoughtMs = now - m.thoughtFrom;
             ses.lastEventAt = ses.streamAt = now;
-            ses.status = app.getString(R.string.hub_thinking);
+            ses.status = thinkingLabel(app);
             if (made) {
                 ses.thoughts.add(m);
                 sessions.add(ses, m);
@@ -3960,7 +4007,7 @@ final class ChatHub {
                     ses.cmdAt = o.from;
                 }
             }
-            if (ses.open.isEmpty() && ses.running) ses.status = app.getString(R.string.hub_thinking); // (its model has the result now)
+            if (ses.open.isEmpty() && ses.running) ses.status = thinkingLabel(app); // (its model has the result now)
             else if (!ses.open.isEmpty()) ses.status = ses.open.get(ses.open.size() - 1).now;
             sessions.saveSoon(ses);
             return;
@@ -4043,7 +4090,7 @@ final class ChatHub {
             if (ses == null || !ses.running || McpServer.over(run)) return;
             if (id.isEmpty()) {
                 for (Work d : new ArrayList<>(ses.open)) if (d.draft && d.live && !d.written) drop(ses, d);
-                ses.status = ses.open.isEmpty() ? app.getString(R.string.hub_thinking) : ses.open.get(ses.open.size() - 1).now;
+                ses.status = ses.open.isEmpty() ? thinkingLabel(app) : ses.open.get(ses.open.size() - 1).now;
                 ses.removals++;
                 sessions.saveSoon(ses);
                 changed();

@@ -3514,4 +3514,7 @@
     <string name="mahdi_heroes_stop">Arrêter</string>
     <string name="mahdi_heroes_enabled_toast">Réveil vocal HEROES activé.</string>
     <string name="mahdi_heroes_disabled_toast">Réveil vocal HEROES arrêté.</string>
+
+    <!-- MAHDI-ANDROID v4.2.3 fast mode label -->
+    <string name="mahdi_fast_working">Exécution rapide…</string>
 </resources>

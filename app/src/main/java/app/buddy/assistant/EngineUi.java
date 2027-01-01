@@ -484,7 +484,7 @@ final class EngineUi {
 
         /** What the model writes now: its thoughts, a file, a command, else its answer. */
         static String writes(Context c, Sessions.Session ses) {
-            if (ses.answer != null && ses.answer.mind != null && ses.answer.mind.thinking) return c.getString(R.string.hub_thinking);
+            if (ses.answer != null && ses.answer.mind != null && ses.answer.mind.thinking) return ChatHub.thinkingLabel(c);
             String command = c.getString(R.string.work_writing_command);
             if (command.equals(ses.status)) return command;
             for (int i = ses.open.size() - 1; i >= 0; i--) if (ses.open.get(i).draft && !ses.open.get(i).written) return ses.open.get(i).now;
