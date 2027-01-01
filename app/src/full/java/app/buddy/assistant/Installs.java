@@ -69,7 +69,7 @@ final class Installs {
         if (fdroid) return "This Buddy is from F-Droid, which updates it: the user checks for updates in their F-Droid app.";
         return "This is Buddy's F-Droid build, but no F-Droid app installed it (" + (by == null ? "installed from a file" : "installed by " + by)
                 + "), so nothing updates it. Tell the user: install the latest buddy.apk from "
-                + "https://github.com/ghorbelhamdi/buddy-android/releases/latest over it (chats and settings stay, and that one "
+                + "https://github.com/m777m44/MAHDI-ANDROID/releases/latest over it (chats and settings stay, and that one "
                 + "updates itself), or get Buddy from F-Droid.";
     }
 
@@ -107,7 +107,9 @@ final class Installs {
         boolean recent = System.currentTimeMillis() - Updates.installerOpenedAt < 10 * 60_000;
         unreadable &= recent;
         // on the user's real screen, where installers always open (Background.startOnUserScreen)
-        for (AccessibilityWindowInfo w : screen().getWindows()) {
+        List<AccessibilityWindowInfo> wins = screen().getWindows();
+        if (wins == null) return false;
+        for (AccessibilityWindowInfo w : wins) {
             AccessibilityNodeInfo r = w.getRoot();
             // an app window in front that can't be read: the installer was one (its update screen for Buddy itself
             // hid its content), and wait_for_install gave up on it after 12 s while the user was about to tap Update

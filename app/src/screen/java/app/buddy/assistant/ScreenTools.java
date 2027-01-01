@@ -580,7 +580,15 @@ final class ScreenTools implements ToolProvider {
     /** The windows this call reads and touches: the real screen's, or those on the chat's display. */
     List<AccessibilityWindowInfo> windows() {
         int d = Tools.display();
-        List<AccessibilityWindowInfo> l = d == Display.DEFAULT_DISPLAY ? screen().getWindows() : screen().getWindowsOnAllDisplays().get(d);
+        List<AccessibilityWindowInfo> l;
+        if (d == Display.DEFAULT_DISPLAY) {
+            l = screen().getWindows();
+        } else if (android.os.Build.VERSION.SDK_INT >= 30) {
+            android.util.SparseArray<List<AccessibilityWindowInfo>> all = screen().getWindowsOnAllDisplays();
+            l = all == null ? null : all.get(d);
+        } else {
+            l = null;
+        }
         if (l == null) return new ArrayList<>();
         // everything an agent reads or touches is looked up here: with such an app there, it gets nothing of the screen
         Set<String> kept = host.keptOut();
@@ -595,8 +603,9 @@ final class ScreenTools implements ToolProvider {
     /** This call's hidden screen has no app on it yet (or doesn't exist yet). */
     private boolean ownScreenEmpty(ScreenCall c) {
         int d = hiddenDisplay(c);
-        if (d == Display.DEFAULT_DISPLAY) return true;
-        List<AccessibilityWindowInfo> l = screen().getWindowsOnAllDisplays().get(d);
+        if (d == Display.DEFAULT_DISPLAY || android.os.Build.VERSION.SDK_INT < 30) return true;
+        android.util.SparseArray<List<AccessibilityWindowInfo>> all = screen().getWindowsOnAllDisplays();
+        List<AccessibilityWindowInfo> l = all == null ? null : all.get(d);
         if (l == null) return true;
         for (AccessibilityWindowInfo w : l) {
             AccessibilityNodeInfo r = w.getRoot();

@@ -352,7 +352,15 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
     @Override
     public Set<String> appsOn(int display) {
         Set<String> l = new HashSet<>();
-        List<AccessibilityWindowInfo> ws = display == Display.DEFAULT_DISPLAY ? getWindows() : getWindowsOnAllDisplays().get(display);
+        List<AccessibilityWindowInfo> ws;
+        if (display == Display.DEFAULT_DISPLAY) {
+            ws = getWindows();
+        } else if (android.os.Build.VERSION.SDK_INT >= 30) {
+            android.util.SparseArray<List<AccessibilityWindowInfo>> all = getWindowsOnAllDisplays();
+            ws = all == null ? null : all.get(display);
+        } else {
+            ws = null;
+        }
         if (ws != null) for (AccessibilityWindowInfo w : ws) {
             String pkg = w.isInPictureInPictureMode() ? null : appOf(w);
             if (pkg != null) l.add(pkg);
@@ -488,7 +496,11 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
         if (display == Display.DEFAULT_DISPLAY) {
             root = getRootInActiveWindow();
         } else {
-            List<AccessibilityWindowInfo> ws = getWindowsOnAllDisplays().get(display);
+            List<AccessibilityWindowInfo> ws = null;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.util.SparseArray<List<AccessibilityWindowInfo>> all = getWindowsOnAllDisplays();
+                if (all != null) ws = all.get(display);
+            }
             AccessibilityWindowInfo top = null;
             if (ws != null) for (AccessibilityWindowInfo w : ws)
                 if (w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION && (top == null || w.getLayer() > top.getLayer())) top = w;

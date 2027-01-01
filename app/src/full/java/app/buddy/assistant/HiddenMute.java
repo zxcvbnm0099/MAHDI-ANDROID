@@ -126,7 +126,13 @@ final class HiddenMute {
     private static Set<String> onRealScreen(BuddyService svc) {
         Set<String> out = new HashSet<>();
         try {
-            List<AccessibilityWindowInfo> ws = svc.getWindowsOnAllDisplays().get(Display.DEFAULT_DISPLAY);
+            List<AccessibilityWindowInfo> ws;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.util.SparseArray<List<AccessibilityWindowInfo>> all = svc.getWindowsOnAllDisplays();
+                ws = all == null ? null : all.get(Display.DEFAULT_DISPLAY);
+            } else {
+                ws = svc.getWindows();
+            }
             if (ws != null) for (AccessibilityWindowInfo w : ws) {
                 if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
                 AccessibilityNodeInfo r = w.getRoot();

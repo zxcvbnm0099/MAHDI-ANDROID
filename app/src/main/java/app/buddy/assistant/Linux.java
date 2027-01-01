@@ -45,6 +45,28 @@ final class Linux {
      * Installed unless its marker is known to be missing: a marker that can't be looked at (a read error, storage
      * under pressure) is not a missing one, and "not installed" offers Install over a Linux that is there (issue #179).
      */
+    /** Returns the device Linux kernel release string (e.g. "4.14.186-..."), or "" if unavailable. */
+    static String kernelVersion() {
+        try {
+            String rel = Os.uname().release;
+            return rel == null ? "" : rel.trim();
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
+    /** True on Linux 4.14.x kernels where older proot builds can hit fork hangs (termux/proot#417). */
+    static boolean isKernel414() {
+        String k = kernelVersion();
+        return k.equals("4.14") || k.startsWith("4.14.");
+    }
+
+    /** Optional user-facing warning if running on a 4.14 kernel, or null otherwise. */
+    static String kernel414Warning(Context c) {
+        if (!isKernel414()) return null;
+        return c.getString(R.string.check_kernel_414_warn, kernelVersion());
+    }
+
     static boolean installed(Context c) {
         return !java.nio.file.Files.notExists(new File(root(c), "etc/alpine-release").toPath());
     }

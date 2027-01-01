@@ -182,7 +182,9 @@ final class Background {
 
     private static boolean hasAppNow(BuddyService svc, int d) {
         try {
-            java.util.List<android.view.accessibility.AccessibilityWindowInfo> l = svc.getWindowsOnAllDisplays().get(d);
+            if (android.os.Build.VERSION.SDK_INT < 30) return false;
+            android.util.SparseArray<java.util.List<android.view.accessibility.AccessibilityWindowInfo>> all = svc.getWindowsOnAllDisplays();
+            java.util.List<android.view.accessibility.AccessibilityWindowInfo> l = all == null ? null : all.get(d);
             if (l != null) for (android.view.accessibility.AccessibilityWindowInfo w : l) {
                 android.view.accessibility.AccessibilityNodeInfo r = w.getRoot();
                 if (w.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && r != null

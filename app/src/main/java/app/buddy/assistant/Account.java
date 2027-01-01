@@ -1061,12 +1061,20 @@ final class Account {
 
     /** allow: a flag for the install alone (an install that only lists what it would fetch refuses it). */
     private static String npm(String spec, String allow) {
-        return " /root/bin/buddy-progress npm " + spec + " 2>/dev/null </dev/null & w=$!; npm install -g " + allow + " " + spec
-                + " >/tmp/npm.log 2>&1; kill $w 2>/dev/null; wait $w; echo BUDDY_PROGRESS install 0 0; tail -5 /tmp/npm.log; ";
+        return " avail=$(df -Pm /usr/local 2>/dev/null | awk 'NR==2 {print $4}');"
+                + " case \"$avail\" in ''|*[!0-9]*) ;; *) [ \"$avail\" -ge 512 ] || { echo \"Not enough free disk space (${avail} MB available, 512 MB required).\"; exit 1; } ;; esac;"
+                + " /root/bin/buddy-progress npm " + spec + " 2>/dev/null </dev/null & w=$!;"
+                + " ok=0; delay=2; for try in 1 2 3; do"
+                + "   if npm install -g " + allow + " " + spec + " >/tmp/npm.log 2>&1; then ok=1; break; fi;"
+                + "   echo \"npm install attempt $try failed; retrying in ${delay}s...\";"
+                + "   [ \"$try\" -lt 3 ] && sleep \"$delay\"; delay=$((delay * 2));"
+                + " done;"
+                + " kill $w 2>/dev/null; wait $w; echo BUDDY_PROGRESS install 0 0; tail -5 /tmp/npm.log;"
+                + " [ \"$ok\" = 1 ] || exit 1; ";
     }
 
     private static String answers(String program) {
-        return "echo BUDDY_STEP check && " + program + " --version && echo AGENT_OK";
+        return "echo BUDDY_STEP check && (command -v " + program.replaceAll(".*\\s+", "") + " >/dev/null 2>&1 || [ -x " + program.replaceAll(".*\\s+", "") + " ] || { echo \"Binary not found after install: " + program + "\"; exit 1; }) && " + program + " --version && echo AGENT_OK";
     }
 
     /** What a command read by runUpdate printed, without the lines that only say how far it was. */

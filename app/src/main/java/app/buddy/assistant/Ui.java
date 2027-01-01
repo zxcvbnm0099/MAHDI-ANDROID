@@ -517,6 +517,10 @@ final class Ui {
         try {
             android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
             if (!(c instanceof android.app.Activity)) i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (i.resolveActivity(c.getPackageManager()) == null) {
+                android.widget.Toast.makeText(c, R.string.ui_no_app_for_link, android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
             c.startActivity(i);
         } catch (Exception e) {
             android.widget.Toast.makeText(c, R.string.ui_no_app_for_link, android.widget.Toast.LENGTH_LONG).show();
@@ -2082,12 +2086,7 @@ final class Ui {
                         .putExtra(FilesActivity.EXTRA_PATH, p).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
                 return;
             }
-            try {
-                v.getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
-                        android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
-            } catch (Exception e) {
-                android.widget.Toast.makeText(v.getContext(), R.string.ui_no_app_for_link, android.widget.Toast.LENGTH_SHORT).show();
-            }
+            Ui.openLink(v.getContext(), url);
         }
     }
 

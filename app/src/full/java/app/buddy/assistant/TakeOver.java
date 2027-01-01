@@ -401,7 +401,9 @@ final class TakeOver {
      */
     private static void look(BuddyService svc) throws Exception {
         if (taken.isEmpty() && Background.hiddenChats().isEmpty()) return; // (nothing to watch: no window lists asked for)
+        if (android.os.Build.VERSION.SDK_INT < 30) return;
         android.util.SparseArray<List<AccessibilityWindowInfo>> all = svc.getWindowsOnAllDisplays();
+        if (all == null) return;
         ChatHub hub = ChatHub.get(svc);
         long now = SystemClock.elapsedRealtime();
         java.util.List<int[]> list = null; // (the task list: read at most once a round, and only when needed)

@@ -717,11 +717,7 @@ final class TermView extends View {
                     case 4: {
                         String u = selectedLink();
                         clearSelection();
-                        try {
-                            getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse(u)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
-                        } catch (Exception ignored) {
-                        }
+                        Ui.openLink(getContext(), u);
                         return true;
                     }
                     case 5: {

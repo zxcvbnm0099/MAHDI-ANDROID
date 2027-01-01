@@ -98,6 +98,16 @@
             android:name=".Updates"
             android:exported="false" />
 
+        <!-- Restores phone control accessibility service after reboot or app update if still enabled by the user. -->
+        <receiver
+            android:name=".AccessRestartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Where background mode's helper fetches its key: only Android's shell user is answered (HelperKeys). The
              permission is one the shell user has and no app can get. -->
         <provider
