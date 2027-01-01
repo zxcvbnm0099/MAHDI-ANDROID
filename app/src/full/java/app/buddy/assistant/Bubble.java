@@ -697,6 +697,33 @@ final class Bubble extends Cards implements ChatHub.Listener {
         // While the mic is held, "‹ Slide to cancel" shows here, by the thumb
         heldBox = chipBox;
         inputRow.addView(chipBox, cbp);
+        // One-tap Thinking mode ON/OFF toggle button inside the floating bubble panel
+        boolean thinkOn = Prefs.thinkingEnabled(svc);
+        TextView thinkBtn = Ui.monoText(svc, svc.getString(thinkOn ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short),
+                11, thinkOn ? Ui.ACCENT_TEXT : Ui.MUTED);
+        thinkBtn.setGravity(Gravity.CENTER);
+        thinkBtn.setBackground(rounded(thinkOn ? Ui.ACCENT_SOFT : Ui.CARD2, 12, 0, 0));
+        thinkBtn.setPaddingRelative(dp(8), dp(4), dp(8), dp(4));
+        thinkBtn.setOnClickListener(v -> {
+            boolean now = !Prefs.thinkingEnabled(svc);
+            Prefs.setThinkingEnabled(svc, now);
+            Prefs.setThinkingOpen(svc, now);
+            Sessions.Session cur = sessions.current;
+            if (cur != null) {
+                String[][] effs = Models.efforts(cur);
+                if (!now && effs != null && effs.length > 0) hub.pickEffort(cur, effs[0][0]);
+                else if (now) hub.pickEffort(cur, "");
+            }
+            thinkBtn.setText(svc.getString(now ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short));
+            thinkBtn.setTextColor(now ? Ui.ACCENT_TEXT : Ui.MUTED);
+            thinkBtn.setBackground(rounded(now ? Ui.ACCENT_SOFT : Ui.CARD2, 12, 0, 0));
+            renderCurrent();
+        });
+        LinearLayout.LayoutParams thp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(28));
+        thp.gravity = Gravity.CENTER_VERTICAL;
+        thp.setMarginEnd(dp(4));
+        inputRow.addView(thinkBtn, thp);
         inputRow.addView(attach, new LinearLayout.LayoutParams(dp(40), dp(40))); // Right of the chip
         attachButton = attach;
         ManualMic.animateRow(inputRow); // (Send comes and goes smoothly)

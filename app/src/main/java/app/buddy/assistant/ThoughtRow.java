@@ -79,6 +79,11 @@ final class ThoughtRow {
 
     /** Draws it as its message is now: still growing, folded or open. */
     void sync() {
+        if (!Prefs.thinkingEnabled(c)) {
+            view.setVisibility(View.GONE);
+            return;
+        }
+        view.setVisibility(View.VISIBLE);
         String t = msg.thought == null ? "" : msg.thought;
         int state = msg.thinking ? 0 : open ? 2 : 1;
         if (state == drawn && (state == 1 || t.equals(drawnText))) return;

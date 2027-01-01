@@ -547,6 +547,36 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         heldBox = chipBox;
         modelChipView = chip;
         bar.addView(chipBox, cbp);
+        // One-tap Thinking mode ON/OFF toggle button right beside the model chip
+        boolean thinkOn = Prefs.thinkingEnabled(this);
+        TextView thinkBtn = monoText(this, getString(thinkOn ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short),
+                11, thinkOn ? ACCENT_TEXT : MUTED);
+        thinkBtn.setGravity(Gravity.CENTER);
+        thinkBtn.setBackground(rounded(this, thinkOn ? ACCENT_SOFT : CARD2, 12));
+        thinkBtn.setPaddingRelative(dp(this, 8), dp(this, 4), dp(this, 8), dp(this, 4));
+        thinkBtn.setOnClickListener(v -> {
+            boolean now = !Prefs.thinkingEnabled(this);
+            Prefs.setThinkingEnabled(this, now);
+            Prefs.setThinkingOpen(this, now);
+            if (ses != null) {
+                String[][] effs = Models.efforts(ses);
+                if (!now && effs != null && effs.length > 0) {
+                    hub.pickEffort(ses, effs[0][0]);
+                } else if (now) {
+                    hub.pickEffort(ses, "");
+                }
+            }
+            thinkBtn.setText(getString(now ? R.string.mahdi_thinking_on_short : R.string.mahdi_thinking_off_short));
+            thinkBtn.setTextColor(now ? ACCENT_TEXT : MUTED);
+            thinkBtn.setBackground(rounded(this, now ? ACCENT_SOFT : CARD2, 12));
+            Toast.makeText(this, now ? R.string.mahdi_thinking_enabled_toast : R.string.mahdi_thinking_disabled_toast,
+                    Toast.LENGTH_SHORT).show();
+        });
+        LinearLayout.LayoutParams thp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(this, 30));
+        thp.gravity = Gravity.CENTER_VERTICAL;
+        thp.setMarginEnd(dp(this, 4));
+        bar.addView(thinkBtn, thp);
         bar.addView(attach); // Right of the model chip
         attachButton = attach;
         ManualMic.animateRow(bar); // (Send comes and goes smoothly)

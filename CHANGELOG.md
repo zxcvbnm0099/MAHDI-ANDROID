@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.2.0] - MAHDI-ANDROID (2027-01-01)
+
+### Added
+- **One-Tap Thinking Mode ON/OFF Toggle (`ChatActivity.java`, `Bubble.java`, `ThoughtRow.java`, `Prefs.java`, `SetupActivity.java`)**:
+  - Dedicated `Thinking ON/OFF` toggle pill right beside the model chip in **both** the full chat screen and the floating bubble panel, plus a master switch in **Settings → MAHDI-ANDROID Power Hub**.
+  - Turning Thinking OFF hides reasoning rows cleanly and switches reasoning effort to the lowest supported option; turning it ON restores full reasoning effort and display.
+- **"هيروس" / "HEROES" Always-Ready Wake Word (`HeroesWakeService.java`, `AccessRestartReceiver.java`, `Edition.java`, `WakeActivity.java`, `app/src/full/AndroidManifest.xml`)**:
+  - Foreground microphone listener that stays active even when the phone screen is off or the app is closed (optional switch in Power Hub; off until enabled by user).
+  - Recognizes Arabic and English triggers (`هيروس`, `هيروز`, `يا هيروس`, `HEROES`, `Hey Heroes`, etc.).
+  - Wakes the screen via `WakeActivity` (respecting Android lock-screen PIN/pattern/biometric security), opens the floating bubble panel, listens for your voice command — or dispatches trailing spoken commands directly to the active agent to control the phone!
+- **MAHDI-ANDROID Branding & Rights Notice (`NOTICE`, `SetupActivity.java`, `WakeActivity.java`)**:
+  - Added `NOTICE` file declaring `Copyright (c) 2027 MAHDI-ANDROID` (preserving Apache-2.0 upstream attribution), updated Settings footer to `© 2027 MAHDI-ANDROID · v4.2.0 · app.mahdi.android`, and localized `WakeActivity` with `AppLocale.wrap()`.
+
 ## [4.1.0] - MAHDI-ANDROID (2027-01-01)
 
 ### Added & Improved

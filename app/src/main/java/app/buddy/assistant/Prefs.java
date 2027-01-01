@@ -645,6 +645,24 @@ final class Prefs {
         sp(c).edit().putBoolean("thinking_open", on).apply();
     }
 
+    /** Master switch for Thinking mode: when false, hides thinking output and prefers minimal/fast effort. */
+    static boolean thinkingEnabled(Context c) {
+        return sp(c).getBoolean("thinking_enabled", true);
+    }
+
+    static void setThinkingEnabled(Context c, boolean on) {
+        sp(c).edit().putBoolean("thinking_enabled", on).apply();
+    }
+
+    /** Continuous wake-word listener ("هيروس" / "HEROES") active even while locked or closed. */
+    static boolean heroesWakeEnabled(Context c) {
+        return sp(c).getBoolean("heroes_wake_enabled", false);
+    }
+
+    static void setHeroesWakeEnabled(Context c, boolean on) {
+        sp(c).edit().putBoolean("heroes_wake_enabled", on).apply();
+    }
+
     /**
      * What a tap on the bubble does: "panel" (open the chat panel), "talk" (start the microphone when no task runs)
      * or "app" (open the chat in the app). Before this was a choice, a switch turned "talk" on.

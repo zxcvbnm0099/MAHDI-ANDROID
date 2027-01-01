@@ -20,5 +20,8 @@ public final class AccessRestartReceiver extends BroadcastReceiver {
         if (Prefs.accessWanted(context) && !Aside.active()) {
             BuddyService.restoreAccess(context.getApplicationContext());
         }
+        if (Prefs.heroesWakeEnabled(context)) {
+            HeroesWakeService.sync(context.getApplicationContext());
+        }
     }
 }

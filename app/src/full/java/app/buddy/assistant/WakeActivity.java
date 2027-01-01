@@ -23,6 +23,11 @@ public class WakeActivity extends Activity {
     private static WakeActivity shown;
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(AppLocale.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setShowWhenLocked(true);
@@ -60,7 +65,7 @@ public class WakeActivity extends Activity {
         c.setGravity(Gravity.CENTER);
         c.setBackgroundColor(BG);
         c.setPaddingRelative(dp(this, 32), 0, dp(this, 32), 0);
-        TextView t = title(this, getString(R.string.schedule_screen_title), 20);
+        TextView t = title(this, getString(R.string.app_name) + "\n" + getString(R.string.schedule_screen_title), 20);
         t.setGravity(Gravity.CENTER);
         c.addView(t);
         // the phone's own unlock (PIN, pattern, fingerprint): only the user gets past it. The button says so, and a tap

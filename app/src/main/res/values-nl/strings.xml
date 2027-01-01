@@ -3155,4 +3155,20 @@
     <string name="mahdi_export_sub">Share the active conversation as Markdown.</string>
     <string name="mahdi_export_empty">No messages to export yet.</string>
     <string name="mahdi_save">Save</string>
+
+    <!-- MAHDI-ANDROID v4.2.0 Thinking toggle & HEROES wake word -->
+    <string name="mahdi_thinking_on_short">Think ON</string>
+    <string name="mahdi_thinking_off_short">Think OFF</string>
+    <string name="mahdi_thinking_title">Thinking mode</string>
+    <string name="mahdi_thinking_sub">Show reasoning steps and use normal effort. Turn off for faster replies.</string>
+    <string name="mahdi_thinking_enabled_toast">Thinking mode enabled.</string>
+    <string name="mahdi_thinking_disabled_toast">Thinking mode disabled (fast replies).</string>
+    <string name="mahdi_heroes_title">HEROES voice wake ("هيروس")</string>
+    <string name="mahdi_heroes_sub">Keep listening even when locked or closed. Say "هيروس" or "HEROES" to wake, open the bubble, and control your phone by voice.</string>
+    <string name="mahdi_heroes_channel">HEROES Voice Wake</string>
+    <string name="mahdi_heroes_notice_title">MAHDI-ANDROID · HEROES Ready</string>
+    <string name="mahdi_heroes_notice_text">Say "هيروس" or "HEROES" to wake and give a voice command.</string>
+    <string name="mahdi_heroes_stop">Stop</string>
+    <string name="mahdi_heroes_enabled_toast">HEROES wake word enabled. Say "هيروس" or "HEROES" anytime.</string>
+    <string name="mahdi_heroes_disabled_toast">HEROES wake word stopped.</string>
 </resources>

@@ -344,6 +344,28 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
     /** Dedicated MAHDI-ANDROID power hub: Profiles, Persistent Memory, Biometric Lock, Export, and Updates. */
     private void mahdiPowerCard() {
         LinearLayout g = section(getString(R.string.mahdi_power_title), 16);
+        g.addView(switchRow(this, getString(R.string.mahdi_thinking_title),
+                getString(R.string.mahdi_thinking_sub),
+                Prefs.thinkingEnabled(this), on -> {
+                    Prefs.setThinkingEnabled(this, on);
+                    Prefs.setThinkingOpen(this, on);
+                }), full());
+        FullFeatures full = Edition.full();
+        if (full != null) {
+            g.addView(switchRow(this, getString(R.string.mahdi_heroes_title),
+                    getString(R.string.mahdi_heroes_sub),
+                    Prefs.heroesWakeEnabled(this), on -> {
+                        if (on && !Voice.micAllowed(this)) {
+                            Prefs.setHeroesWakeEnabled(this, true);
+                            Voice.askMic(this, 420);
+                            return;
+                        }
+                        Prefs.setHeroesWakeEnabled(this, on);
+                        full.syncHeroesWake(this);
+                        Toast.makeText(this, on ? R.string.mahdi_heroes_enabled_toast : R.string.mahdi_heroes_disabled_toast,
+                                Toast.LENGTH_LONG).show();
+                    }), full());
+        }
         AgentProfiles.Profile active = AgentProfiles.active(this);
         g.addView(linkRow(this, getString(R.string.mahdi_profiles_title),
                 active == null ? getString(R.string.mahdi_profiles_sub) : active.name + " · " + Account.nameOf(active.agent),
@@ -1815,11 +1837,28 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         LinearLayout legal = section(null, 16);
         legal.addView(linkRow(this, getString(R.string.setup_licences), null, null, v -> licences()));
         legal.addView(linkRow(this, getString(R.string.setup_privacy_policy), null, null, v -> openUrl(Edition.PRIVACY_URL)));
-        TextView ver = monoText(this, "MAHDI-ANDROID " + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
+        TextView ver = monoText(this, "© 2027 MAHDI-ANDROID · v" + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
         ver.setGravity(Gravity.CENTER);
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);
         list.addView(ver, full());
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 420) {
+            FullFeatures full = Edition.full();
+            if (Voice.micAllowed(this)) {
+                Prefs.setHeroesWakeEnabled(this, true);
+                if (full != null) full.syncHeroesWake(this);
+                Toast.makeText(this, R.string.mahdi_heroes_enabled_toast, Toast.LENGTH_LONG).show();
+            } else {
+                Prefs.setHeroesWakeEnabled(this, false);
+                if (full != null) full.syncHeroesWake(this);
+                render();
+            }
+        }
     }
 
     // ------------------------------------------------------------- setup card

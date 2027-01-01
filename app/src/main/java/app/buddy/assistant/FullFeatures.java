@@ -237,6 +237,10 @@ interface FullFeatures {
     /** That task's run ended, or the user unlocked: what woke the phone goes, if it's still there (main thread). */
     void wakeOver();
 
+    /** Starts or stops the continuous "هيروس" / "HEROES" wake-word listener in the full app. */
+    default void syncHeroesWake(Context c) {
+    }
+
     // ------------------------------------------------------------------ Check Buddy and the web page
 
     /**

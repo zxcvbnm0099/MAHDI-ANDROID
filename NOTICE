@@ -1,0 +1,9 @@
+MAHDI-ANDROID
+Copyright (c) 2027 MAHDI-ANDROID. All rights reserved for original MAHDI-ANDROID modifications and branding.
+
+This project is built as a derivative work under the Apache License, Version 2.0 (see LICENSE),
+and retains upstream attribution for open-source components including:
+- buddy-android (Apache-2.0)
+- JLaTeXMath / jlatexmath-android
+- PRoot / talloc / libandroid-shmem
+- Geist Fonts (OFL)
