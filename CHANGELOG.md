@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.2.4] - MAHDI-ANDROID (2027-01-01)
+
+### Fixed (Real OpenCode/Claude/Codex Thinking OFF & Silent Background Wake)
+- **Root cause found in screen recording**: `linux/buddy-run` (`run_opencode`) was **hardcoding `--thinking`** on OpenCode 2.3+ regardless of the user's `Thinking ON/OFF` toggle, and forwarding every `reasoning` and `<think>…</think>` block to the chat even when `التفكير ✕` was OFF!
+- **`linux/buddy-run` (bumped `HELPER_VERSION` `80 → 81` so phones auto-sync on update)**:
+  - OpenCode: omits `--thinking` and drops `reasoning` + `<think>…</think>` blocks when `EFFORT` is `off` or `none`.
+  - Claude Code: sets `showThinkingSummaries:false` and `--effort low` when `EFFORT` is `off` or `none`.
+  - Codex: maps `off`/`none` to `model_reasoning_effort="low"`.
+- **`ChatHub.java`**: Passes explicit `"off"` effort when Thinking is OFF, immediately clears active `ses.thought.thinking`, and strengthens `[MODE: FAST]` prompt (understand intent on first try, fewer extra checks/questions, no reasoning chatter).
+- **`HeroesWakeService.java`**: Keeps background notification completely silent (`IMPORTANCE_LOW`, no badge/sound/vibration, `VISIBILITY_SECRET`, `setOnlyAlertOnce(true)`), adds `EXTRA_PREFER_OFFLINE` and longer silence window for faster/quieter continuous wake listening.
+
 ## [4.2.3] - MAHDI-ANDROID (2027-01-01)
 
 ### Fixed & Improved

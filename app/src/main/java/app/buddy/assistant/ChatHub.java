@@ -1114,15 +1114,12 @@ final class ChatHub {
         return c.getString(Prefs.thinkingEnabled(c) ? R.string.hub_thinking : R.string.mahdi_fast_working);
     }
 
-    /** Returns the reasoning effort to pass: lowest when Thinking OFF, highest (or chosen) when Thinking ON. */
+    /** Returns the reasoning effort to pass: explicit "off" when Thinking OFF, highest (or chosen) when Thinking ON. */
     static String effectiveEffort(Context c, Sessions.Session ses) {
+        if (!Prefs.thinkingEnabled(c)) return "off";
         if (ses == null) return "";
-        String[][] effs = Models.efforts(ses);
-        if (!Prefs.thinkingEnabled(c)) {
-            if (effs != null && effs.length > 0 && effs[0][0] != null) return effs[0][0];
-            return "low";
-        }
         if (ses.effort != null && !ses.effort.isEmpty()) return ses.effort;
+        String[][] effs = Models.efforts(ses);
         if (effs != null && effs.length > 0) return effs[effs.length - 1][0];
         return "";
     }
@@ -1133,10 +1130,10 @@ final class ChatHub {
         if (Prefs.thinkingEnabled(c)) {
             sb.append("[MODE: DEEP THINKING — Act as a careful team leader. Plan every step before acting, verify preconditions and screen state, anticipate edge cases, check outcomes before replying, and handle multi-step or multi-app tasks cleanly with minimal errors.]\n");
         } else {
-            sb.append("[MODE: FAST — Thinking is OFF. Reply immediately, concisely, and directly with zero overthinking or extra steps. When the user's intent is clear and safe, act right away instead of asking unnecessary follow-up questions.]\n");
+            sb.append("[MODE: FAST — Thinking is OFF. Do NOT emit reasoning/thought steps or extra chatter. Reply immediately, concisely, and directly. Understand the user's intent on the first try, avoid unnecessary screen re-checks or extra questions, and execute obvious safe steps right away.]\n");
         }
         if (ses != null && !ses.incognito && ses.dev) {
-            sb.append("[If relevant to user preferences or past context, read /root/.buddy/work/buddy-memory/main.md silently.]\n");
+            sb.append("[Persistent memory: if relevant to user preferences or past context, silently check /root/.buddy/work/buddy-memory/main.md.]\n");
         }
         sb.append("\n");
         return sb.toString();
@@ -1147,9 +1144,10 @@ final class ChatHub {
         boolean on = Prefs.thinkingEnabled(app);
         if (ses != null) {
             if (ses.running && ses.open.isEmpty()) ses.status = thinkingLabel(app);
+            if (!on && ses.thought != null) ses.thought.thinking = false;
             String[][] effs = Models.efforts(ses);
-            if (!on && effs != null && effs.length > 0) pickEffort(ses, effs[0][0]);
-            else if (on) pickEffort(ses, "");
+            if (!on) pickEffort(ses, "off");
+            else if (effs != null && effs.length > 0) pickEffort(ses, "");
         }
         changed();
     }

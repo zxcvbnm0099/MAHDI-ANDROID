@@ -104,6 +104,8 @@ public final class HeroesWakeService extends Service {
                     NotificationManager.IMPORTANCE_LOW);
             ch.setSound(null, null);
             ch.enableVibration(false);
+            ch.setShowBadge(false);
+            ch.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
             nm.createNotificationChannel(ch);
         }
         PendingIntent open = PendingIntent.getActivity(this, 4201,
@@ -117,6 +119,9 @@ public final class HeroesWakeService extends Service {
                 .setContentTitle(getString(R.string.mahdi_heroes_notice_title))
                 .setContentText(getString(R.string.mahdi_heroes_notice_text))
                 .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setShowWhen(false)
+                .setCategory(Notification.CATEGORY_SERVICE)
                 .setContentIntent(open)
                 .addAction(new Notification.Action.Builder(null, getString(R.string.mahdi_heroes_stop), stop).build())
                 .build();
@@ -203,6 +208,9 @@ public final class HeroesWakeService extends Service {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
             intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+            intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L);
             String lang = AppLocale.isArabic(this) ? "ar-SA" : Locale.getDefault().toLanguageTag();
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
             recognizer.startListening(intent);
