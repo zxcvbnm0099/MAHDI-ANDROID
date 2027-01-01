@@ -80,7 +80,7 @@ hold() {
 # limited per address). Nothing when it can't be found.
 wanted() {
   local want=$1
-  [ -n "$want" ] || want=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$REPO/releases/latest" | sed -n 's#.*/tag/##p')
+  [ -n "$want" ] || want=$(curl -fsSLI --retry 4 --retry-delay 2 --retry-all-errors --connect-timeout 20 -o /dev/null -w '%{url_effective}' "$REPO/releases/latest" | sed -n 's#.*/tag/##p')
   case "$want" in ''|*[!A-Za-z0-9._-]*) return 1 ;; esac
   echo "$want"
 }

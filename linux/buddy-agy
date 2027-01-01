@@ -34,7 +34,7 @@ say() { printf '%s\n' "$*" >&2; }
 tell() { [ -z "$telling" ] || echo "$*"; }
 fail() { say "$1"; exit 1; }
 # (a connection that stands still for a minute is given up)
-get() { curl -fsSL --connect-timeout 20 --speed-limit 1 --speed-time 60 "$@"; }
+get() { curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors --connect-timeout 20 --speed-limit 1 --speed-time 60 "$@"; }
 
 # One at a time: two chats can start at once, and an update can run beside them. Kept until this script ends.
 lock() {
@@ -88,7 +88,12 @@ deb() { # deb <its path at Debian's> <SHA-256> <SHA-1>: its libraries into $WORK
 put_glibc() {
   [ "$(uname -m)" = aarch64 ] || { say "Buddy has glibc for arm64 phones only."; return 1; }
   if ! command -v bsdtar >/dev/null; then
-    out=$(apk --wait 120 add -q libarchive-tools 2>&1) || { say "Couldn't install libarchive-tools: $out"; return 1; }
+    out=""
+    for i in 1 2 3; do
+      out=$(apk --wait 120 add -q libarchive-tools 2>&1) && break
+      [ "$i" -lt 3 ] && sleep $((i * 2))
+    done
+    command -v bsdtar >/dev/null || { say "Couldn't install libarchive-tools: $out"; return 1; }
   fi
   rm -rf "$WORK/glibc" && mkdir -p "$WORK/glibc" "$LIBS" || return 1
   deb "$LIBC_PATH" "$LIBC_SHA256" "$LIBC_SHA1" && deb "$LIBGCC_PATH" "$LIBGCC_SHA256" "$LIBGCC_SHA1" || return 1

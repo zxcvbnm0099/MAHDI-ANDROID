@@ -76,7 +76,7 @@ final class Linux {
         if (installed(c)) return;
         File root = root(c); // (what is there stays until the new one is unpacked: a failed download loses nothing)
         File tgz = new File(c.getCacheDir(), "alpine.tar.gz");
-        download(Mirrors.alpine(c) + ALPINE_PATH, tgz);
+        downloadAlpine(c, tgz);
         String sum = sha256(tgz);
         if (!ALPINE_SHA256.equals(sum)) {
             tgz.delete();
@@ -294,6 +294,24 @@ final class Linux {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /** Downloads Alpine minirootfs, trying configured mirror first then fallback mirrors if DNS/network fails. */
+    private static void downloadAlpine(Context c, File to) throws IOException {
+        java.util.LinkedHashSet<String> bases = new java.util.LinkedHashSet<>();
+        bases.add(Mirrors.alpine(c));
+        bases.addAll(Arrays.asList(Mirrors.FALLBACK_ALPINE));
+        IOException last = null;
+        for (String base : bases) {
+            try {
+                to.delete();
+                download(base + ALPINE_PATH, to);
+                return;
+            } catch (IOException e) {
+                last = e;
+            }
+        }
+        throw last != null ? last : new IOException("Failed to download Alpine rootfs");
+    }
 
     private static void download(String url, File to) throws IOException {
         HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();

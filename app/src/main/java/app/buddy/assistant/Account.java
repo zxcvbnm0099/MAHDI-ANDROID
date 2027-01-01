@@ -989,13 +989,12 @@ final class Account {
                     new java.io.File(Linux.root(app), "tmp/buddy-update-" + agent + ".gate").delete(); // (see runUpdate)
                     progress.tools(android.os.SystemClock.elapsedRealtime());
                     set(Step.INSTALLING, app.getString(step = R.string.account_installing_tools));
-                    String o = runUpdate(app, Linux.apk(240) + "update -q && /root/bin/buddy-progress " + Linux.apk(240)
-                            + "add -q bash curl jq libgcc libstdc++ ripgrep git ca-certificates procps coreutils findutils"
+                    String pkgs = "bash curl jq libgcc libstdc++ ripgrep git ca-certificates procps coreutils findutils"
                             + (claude() || agy() || grok() || vibe() || muse() || hermes() ? "" : " nodejs npm")
                             + (agy() ? " util-linux-misc" : "") // script: Antigravity's sign-in needs a terminal
                             + (Edition.PYTHON || vibe() || hermes() ? " python3" : "") // (Vibe and Hermes are written in it)
-                            + (vibe() ? " zstd" : "") // for the glibc it runs on
-                            + " && echo TOOLS_OK", 1200);
+                            + (vibe() ? " zstd" : ""); // for the glibc it runs on
+                    String o = runUpdate(app, toolsCommand(pkgs), 1200);
                     if (!o.contains("TOOLS_OK")) throw new IOException(Linux.lockNote(app, tail(words(o))));
                 }
                 progress.start(android.os.SystemClock.elapsedRealtime());
@@ -1016,12 +1015,46 @@ final class Account {
     }
 
     /**
+     * Installs required Alpine packages for any agent with automatic DNS rotation (max 3 nameservers per musl limit)
+     * and Alpine mirror fallback whenever DNS/transient network errors occur. Stops immediately if apk DB is locked.
+     */
+    private static String toolsCommand(String pkgs) {
+        String apk = Linux.apk(240);
+        return "apk_ok=0; last_out=''; "
+                + "orig_repos=$(cat /etc/apk/repositories 2>/dev/null || true); "
+                + "orig_dns=$(cat /etc/resolv.conf 2>/dev/null || true); "
+                + "dns1=\"${orig_dns}\"; "
+                + "dns2=$(printf '# mahdi-dns\\noptions timeout:2 attempts:2\\nnameserver 8.8.8.8\\nnameserver 1.1.1.1\\nnameserver 9.9.9.9\\n'); "
+                + "dns3=$(printf '# mahdi-dns\\noptions timeout:2 attempts:2\\nnameserver 223.5.5.5\\nnameserver 119.29.29.29\\nnameserver 77.88.8.8\\n'); "
+                + "dns4=$(printf '# mahdi-dns\\noptions timeout:2 attempts:2\\nnameserver 1.1.1.1\\nnameserver 9.9.9.9\\nnameserver 223.5.5.5\\n'); "
+                + "mirrors=\"KEEP https://mirrors.edge.kernel.org/alpine https://mirrors.ustc.edu.cn/alpine https://mirrors.aliyun.com/alpine https://mirror.yandex.ru/mirrors/alpine\"; "
+                + "n=0; for m in $mirrors; do n=$((n+1)); "
+                + "  case $n in 1) [ -n \"$dns1\" ] && printf '%s\\n' \"$dns1\" >/etc/resolv.conf || printf '%s\\n' \"$dns2\" >/etc/resolv.conf ;; 2) printf '%s\\n' \"$dns2\" >/etc/resolv.conf ;; "
+                + "    3) printf '%s\\n' \"$dns3\" >/etc/resolv.conf ;; *) printf '%s\\n' \"$dns4\" >/etc/resolv.conf ;; esac; "
+                + "  if [ \"$m\" != KEEP ]; then "
+                + "    printf '%s/v3.24/main\\n%s/v3.24/community\\n' \"$m\" \"$m\" >/etc/apk/repositories; "
+                + "  fi; "
+                + "  out=$(" + apk + "update -q 2>&1 && /root/bin/buddy-progress " + apk + "add -q " + pkgs + " 2>&1); rc=$?; "
+                + "  if [ \"$rc\" -eq 0 ]; then apk_ok=1; echo TOOLS_OK; break; fi; "
+                + "  last_out=\"$out\"; echo \"$out\"; "
+                + "  case \"$out\" in *'Unable to lock database'*) break ;; esac; "
+                + "  sleep 2; "
+                + "done; "
+                + "if [ \"$apk_ok\" -ne 1 ]; then "
+                + "  [ -n \"$orig_repos\" ] && printf '%s\\n' \"$orig_repos\" >/etc/apk/repositories; "
+                + "  [ -n \"$orig_dns\" ] && printf '%s\\n' \"$orig_dns\" >/etc/resolv.conf; "
+                + "  printf '%s\\n' \"$last_out\"; exit 1; "
+                + "fi";
+    }
+
+    /**
      * What installs this agent in Buddy's Linux, its tools being there. It says how far it is as an update does
      * (linux/buddy-progress), and AGENT_OK once the agent answers.
      */
     private String installCommand() {
         String run = "/root/bin/buddy-progress run ";
-        if (claude()) return "curl -fsSL https://claude.ai/install.sh -o /tmp/install.sh && " + run + "installer bash /tmp/install.sh && "
+        String curl = "curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors --connect-timeout 20 ";
+        if (claude()) return curl + "https://claude.ai/install.sh -o /tmp/install.sh && " + run + "installer bash /tmp/install.sh && "
                 + answers("/root/.local/bin/claude");
         // Buddy's script (linux/buddy-agy): Google's build is for glibc, and its installer refuses Alpine
         if (agy()) return "/root/bin/buddy-agy --buddy-update && " + answers(AGY_BIN);
@@ -1029,7 +1062,7 @@ final class Account {
         // in ~/.local/bin, but only when that folder exists already; otherwise it links in /usr/local/bin.
         // With Grok as the first agent nothing had made ~/.local/bin yet (Claude Code's installer does), so
         // Buddy makes it first, and links the binary there itself should the installer not have.
-        if (grok()) return "mkdir -p /root/.local/bin && curl -fsSL https://x.ai/cli/install.sh -o /tmp/grok-install.sh && { "
+        if (grok()) return "mkdir -p /root/.local/bin && " + curl + "https://x.ai/cli/install.sh -o /tmp/grok-install.sh && { "
                 + run + "installer bash /tmp/grok-install.sh; [ -x " + GROK_BIN + " ] || ln -sf /root/.grok/bin/grok " + GROK_BIN + "; "
                 + answers(GROK_BIN) + "; }";
         // as Pi's own guide says for npm: it needs no install scripts
@@ -1044,7 +1077,7 @@ final class Account {
         // Meta's installer puts its launcher and the binary it downloads (static, so it runs on Alpine as it
         // is) in one folder: a folder of its own here (the Storage page measures it), its launcher linked in
         // ~/.local/bin (it finds its folder through the link); the shell profiles stay as they are
-        if (muse()) return "mkdir -p /root/.local/bin " + MUSE_DIR + " && curl -fsSL https://dev.meta.ai/install.sh -o /tmp/muse-install.sh"
+        if (muse()) return "mkdir -p /root/.local/bin " + MUSE_DIR + " && " + curl + "https://dev.meta.ai/install.sh -o /tmp/muse-install.sh"
                 + " && { MUSE_INSTALL_DIR=" + MUSE_DIR + " MUSE_NO_MODIFY_PATH=1 " + run + "muse bash /tmp/muse-install.sh; ln -sf "
                 + MUSE_DIR + "/muse " + MUSE_BIN + "; " + answers("MUSE_NO_AUTO_UPDATE=1 " + MUSE_BIN) + "; }";
         // npm @github/copilot, always a fresh install (COPILOT_REMOVE), then unpacked (COPILOT_UNPACK)
@@ -1064,8 +1097,10 @@ final class Account {
         return " avail=$(df -Pm /usr/local 2>/dev/null | awk 'NR==2 {print $4}');"
                 + " case \"$avail\" in ''|*[!0-9]*) ;; *) [ \"$avail\" -ge 512 ] || { echo \"Not enough free disk space (${avail} MB available, 512 MB required).\"; exit 1; } ;; esac;"
                 + " /root/bin/buddy-progress npm " + spec + " 2>/dev/null </dev/null & w=$!;"
-                + " ok=0; delay=2; for try in 1 2 3; do"
-                + "   if npm install -g " + allow + " " + spec + " >/tmp/npm.log 2>&1; then ok=1; break; fi;"
+                + " ok=0; delay=2; reg=''; for try in 1 2 3; do"
+                + "   if [ \"$try\" -eq 2 ]; then printf '# mahdi-dns\\noptions timeout:2 attempts:2\\nnameserver 8.8.8.8\\nnameserver 1.1.1.1\\nnameserver 9.9.9.9\\n' >/etc/resolv.conf; fi;"
+                + "   if [ \"$try\" -eq 3 ]; then printf '# mahdi-dns\\noptions timeout:2 attempts:2\\nnameserver 223.5.5.5\\nnameserver 119.29.29.29\\nnameserver 77.88.8.8\\n' >/etc/resolv.conf; reg='--registry=https://registry.npmmirror.com/'; fi;"
+                + "   if npm install -g --fetch-retries=4 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 $reg " + allow + " " + spec + " >/tmp/npm.log 2>&1; then ok=1; break; fi;"
                 + "   echo \"npm install attempt $try failed; retrying in ${delay}s...\";"
                 + "   [ \"$try\" -lt 3 ] && sleep \"$delay\"; delay=$((delay * 2));"
                 + " done;"

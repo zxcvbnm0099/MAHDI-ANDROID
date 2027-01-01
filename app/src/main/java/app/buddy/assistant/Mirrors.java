@@ -28,6 +28,15 @@ import java.nio.charset.StandardCharsets;
  */
 final class Mirrors {
     static final String DEFAULT = "https://dl-cdn.alpinelinux.org/alpine", CUSTOM = "custom";
+    static final String DNS_MARKER = "# mahdi-dns\n";
+    /** Public Alpine mirrors tried in order when the configured server fails DNS or network checks. */
+    static final String[] FALLBACK_ALPINE = {
+            DEFAULT,
+            "https://mirrors.edge.kernel.org/alpine",
+            "https://mirrors.ustc.edu.cn/alpine",
+            "https://mirrors.aliyun.com/alpine",
+            "https://mirror.yandex.ru/mirrors/alpine",
+    };
     private static final String NPM_CN = "https://registry.npmmirror.com/", DNS_CN = "223.5.5.5 119.29.29.29";
 
     /** One server: region is a string resource (0: none), npm a registry address ("": npm's own), dns extra servers. */
@@ -133,37 +142,61 @@ final class Mirrors {
                 LinuxPath.write(root, npmrc, rc, 0600); // (it can hold a sign-in)
                 Prefs.setMirrorNpm(c, line);
             }
-            // the DNS servers: only a list Buddy wrote itself is replaced (the user's own, set in a terminal, stays)
+            // the DNS servers: always prepend the phone's own live IPv4 DNS servers (even on default mirror!),
+            // capping at 3 nameservers because musl ignores any entries beyond the 3rd. Keep user-edited files untouched.
             String resolv = LinuxPath.followed(root, "etc/resolv.conf"), has = read(root, resolv), mine = Prefs.mirrorDns(c);
-            String dns = Linux.DNS;
-            if (!m.id.isEmpty()) {
-                StringBuilder b = new StringBuilder(phoneDns(c));
-                for (String s : m.dns.split(" ")) if (!s.isEmpty()) b.append("nameserver ").append(s).append('\n');
-                dns = b + Linux.DNS;
-            }
-            if ((has.isEmpty() || has.equals(Linux.DNS) || has.equals(mine)) && !dns.equals(has)) {
+            String dns = buildDns(c, m);
+            boolean oursResolv = has.isEmpty() || has.equals(Linux.DNS) || has.equals(mine) || has.startsWith(DNS_MARKER);
+            if (oursResolv && !dns.equals(has)) {
                 LinuxPath.write(root, resolv, dns, 0644);
-                Prefs.setMirrorDns(c, m.id.isEmpty() ? "" : dns);
+                Prefs.setMirrorDns(c, dns);
             }
         } catch (Exception e) {
             android.util.Log.w("Buddy", "download server not applied", e);
         }
     }
 
-    /** The network's own DNS servers as resolv.conf lines (IPv4: musl's resolver in proot has no use for scoped IPv6). */
-    private static String phoneDns(Context c) {
-        StringBuilder b = new StringBuilder();
+    /** Builds a musl-safe resolv.conf (max 3 nameservers): phone DNS first, then mirror DNS, then public fallbacks. */
+    static String buildDns(Context c, M m) {
+        java.util.LinkedHashSet<String> servers = new java.util.LinkedHashSet<>();
+        addPhoneDns(c, servers);
+        if (m != null && m.dns != null) {
+            for (String s : m.dns.split(" ")) {
+                if (!s.isEmpty() && servers.size() < 3) servers.add(s);
+            }
+        }
+        for (String s : new String[]{"8.8.8.8", "1.1.1.1", "9.9.9.9"}) {
+            if (servers.size() < 3) servers.add(s);
+        }
+        StringBuilder b = new StringBuilder(DNS_MARKER).append("options timeout:2 attempts:2\n");
+        for (String s : servers) b.append("nameserver ").append(s).append('\n');
+        return b.toString();
+    }
+
+    /** Adds the network's own IPv4 DNS servers (checks active network, then all connected networks on VPN/dual-SIM). */
+    private static void addPhoneDns(Context c, java.util.LinkedHashSet<String> into) {
         try {
             ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
-            LinkProperties lp = cm.getLinkProperties(cm.getActiveNetwork());
-            if (lp != null) {
-                for (InetAddress a : lp.getDnsServers()) {
-                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) b.append("nameserver ").append(a.getHostAddress()).append('\n');
+            if (cm == null) return;
+            android.net.Network active = cm.getActiveNetwork();
+            if (active != null) collectDns(cm.getLinkProperties(active), into);
+            if (into.isEmpty()) {
+                for (android.net.Network net : cm.getAllNetworks()) {
+                    collectDns(cm.getLinkProperties(net), into);
+                    if (into.size() >= 3) break;
                 }
             }
-        } catch (Exception ignored) { // no network right now: the public ones
+        } catch (Exception ignored) { // no network right now: fall back to public DNS
         }
-        return b.toString();
+    }
+
+    private static void collectDns(LinkProperties lp, java.util.LinkedHashSet<String> into) {
+        if (lp == null) return;
+        for (InetAddress a : lp.getDnsServers()) {
+            if (a instanceof Inet4Address && !a.isLoopbackAddress() && into.size() < 3) {
+                into.add(a.getHostAddress());
+            }
+        }
     }
 
     /** The file's text, "" when there is none. */

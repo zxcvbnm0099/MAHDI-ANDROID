@@ -175,7 +175,8 @@ check_disk_space() {
   fi
 }
 
-v=${BUDDY_UPDATE_VERSION:-$(retry_cmd npm view "$pkg" version 2>>"$LOG" | num)}
+v=${BUDDY_UPDATE_VERSION:-$(retry_cmd npm view --fetch-retries=4 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 "$pkg" version 2>>"$LOG" | num)}
+[ -n "$v" ] || v=$(npm view --registry=https://registry.npmmirror.com/ --fetch-retries=3 "$pkg" version 2>>"$LOG" | num)
 [ -n "$v" ] || { tail -n 3 "$LOG"; fail find "Couldn't find $pkg's newest version on npm."; }
 echo "BUDDY_TO $v"
 have=$(version_in "$BIN") || have=
@@ -193,7 +194,8 @@ if [ -z "${BUDDY_UPDATE_SPEC:-}" ] && [ -f "${0%/*}/buddy-progress" ]; then
   sh "${0%/*}/buddy-progress" npm "$pkg@$v" $flags 2>/dev/null </dev/null 9>&- &
   looks=$!
 fi
-retry_cmd npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
+retry_cmd npm install -g --fetch-retries=4 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
+  || npm install -g --registry=https://registry.npmmirror.com/ --fetch-retries=3 --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
   || fail install "npm couldn't install $pkg $v."
 [ -z "$looks" ] || kill "$looks" 2>/dev/null
 looks=""

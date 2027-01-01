@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.0.1] - MAHDI-ANDROID (2027-01-01)
+
+### Fixed (All 10 Agents — DNS & Mirror Resilience)
+- **Root cause of `DNS: transient error (try again later)` `[exit 2]`**:
+  - **`Mirrors.java`**: Previously, the default server skipped the Android device's live DNS servers and wrote only static `8.8.8.8` / `1.1.1.1`. Now `Mirrors.buildDns()` **always** prepends the phone's live IPv4 DNS servers (checking active network and falling back to all connected networks for VPN/dual-SIM), adds `options timeout:2 attempts:2`, caps at **3 nameservers** (musl libc `MAXNS=3` limit), and uses `# mahdi-dns` so future network changes refresh cleanly.
+  - **`Account.java`**: Added `toolsCommand()` around `apk update && apk add` (shared by **all 10 agents**: Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Vibe, Muse, Hermes) with automatic **DNS triad rotation** + **Alpine mirror fallback** (`dl-cdn.alpinelinux.org`, `mirrors.edge.kernel.org`, `mirrors.ustc.edu.cn`, `mirrors.aliyun.com`, `mirror.yandex.ru`). Immediately stops if `Unable to lock database`.
+  - **`Account.java`**: Hardened `npm()` (OpenCode, Codex, Pi, Copilot) with `--fetch-retries=4`, DNS triad rotation, and automatic fallback to `https://registry.npmmirror.com/` on repeated failures; hardened `curl` installers (Claude Code, Grok, Muse) with `--retry 4 --retry-delay 2 --retry-all-errors --connect-timeout 20`.
+  - **`Linux.java`**: Added multi-mirror fallback with SHA-256 verification to `downloadAlpine()`.
+  - **`linux/buddy-agy`, `linux/buddy-vibe`, `linux/buddy-hermes`, `linux/buddy-update`**: Added `curl --retry 4 --retry-all-errors`, `apk` retry loops, and `npmmirror` fallback for npm updates.
+
 ## [4.0.0] - MAHDI-ANDROID (2027-01-01)
 
 ### Rebrand & Side-by-Side Installation
