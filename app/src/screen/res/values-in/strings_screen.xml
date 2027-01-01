@@ -3,10 +3,10 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Lanjutkan</string>
-    <string name="control_title">Buddy sedang menggunakan ponsel Anda</string>
+    <string name="control_title">Mahdi sedang menggunakan ponsel Anda</string>
     <!-- "Stop" is the notification's button (control_stop): use the same word. -->
     <string name="control_text">Jangan sentuh layar sampai selesai, atau ketuk Hentikan untuk mengambil alih.</string>
-    <string name="pause_call_ended_title">Panggilan berakhir · Buddy dijeda</string>
+    <string name="pause_call_ended_title">Panggilan berakhir · Mahdi dijeda</string>
     <string name="pause_call_ended_text">Ketuk untuk melanjutkan tugas</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -80,7 +80,7 @@
     <string name="routines_step_wait">Tunggu</string>
     <string name="routines_blanks_info">Apa yang harus diketik kali ini?</string>
     <string name="routines_blanks_need">Isi setiap isian.</string>
-    <string name="routines_need_access">Layanan aksesibilitas Buddy mati, jadi ia tidak bisa memakai layar.</string>
+    <string name="routines_need_access">Layanan aksesibilitas Mahdi mati, jadi ia tidak bisa memakai layar.</string>
     <string name="routines_done_title">“%1$s” selesai</string>
     <string name="routines_done_text">Semua langkah berhasil.</string>
     <string name="routines_stopped_title">“%1$s” berhenti</string>

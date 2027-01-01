@@ -3,9 +3,9 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Fortsetzen</string>
-    <string name="control_title">Buddy bedient dein Smartphone</string>
-    <string name="control_text">Berühre den Bildschirm nicht, bis Buddy fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
-    <string name="pause_call_ended_title">Anruf beendet · Buddy ist pausiert</string>
+    <string name="control_title">Mahdi bedient dein Smartphone</string>
+    <string name="control_text">Berühre den Bildschirm nicht, bis Mahdi fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
+    <string name="pause_call_ended_title">Anruf beendet · Mahdi ist pausiert</string>
     <string name="pause_call_ended_text">Tippe, um die Aufgabe fortzusetzen</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -78,7 +78,7 @@
     <string name="routines_step_wait">Warten</string>
     <string name="routines_blanks_info">Was soll sie diesmal eingeben?</string>
     <string name="routines_blanks_need">Fülle jedes Feld aus.</string>
-    <string name="routines_need_access">Buddys Bedienungshilfe ist aus, daher kann er den Bildschirm nicht nutzen.</string>
+    <string name="routines_need_access">Mahdis Bedienungshilfe ist aus, daher kann er den Bildschirm nicht nutzen.</string>
     <string name="routines_done_title">„%1$s“ ist fertig</string>
     <string name="routines_done_text">Alle Schritte sind durchgelaufen.</string>
     <string name="routines_stopped_title">„%1$s“ hat angehalten</string>

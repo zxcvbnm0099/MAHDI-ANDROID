@@ -3,10 +3,10 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Reprendre</string>
-    <string name="control_title">Buddy utilise votre téléphone</string>
+    <string name="control_title">Mahdi utilise votre téléphone</string>
     <!-- "Stop" is the notification's button (control_stop): use the same word. -->
     <string name="control_text">Ne touchez pas l\'écran avant la fin, ou appuyez sur Arrêter pour reprendre la main.</string>
-    <string name="pause_call_ended_title">Appel terminé · Buddy est en pause</string>
+    <string name="pause_call_ended_title">Appel terminé · Mahdi est en pause</string>
     <string name="pause_call_ended_text">Appuyez pour reprendre la tâche</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -80,7 +80,7 @@
     <string name="routines_step_wait">Attendre</string>
     <string name="routines_blanks_info">Que doit-elle saisir cette fois ?</string>
     <string name="routines_blanks_need">Remplis chaque champ.</string>
-    <string name="routines_need_access">Le service d’accessibilité de Buddy est désactivé, il ne peut donc pas utiliser l’écran.</string>
+    <string name="routines_need_access">Le service d’accessibilité de Mahdi est désactivé, il ne peut donc pas utiliser l’écran.</string>
     <string name="routines_done_title">« %1$s » est terminée</string>
     <string name="routines_done_text">Toutes les étapes sont passées.</string>
     <string name="routines_stopped_title">« %1$s » s’est arrêtée</string>

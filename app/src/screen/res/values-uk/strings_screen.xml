@@ -3,10 +3,10 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Продовжити</string>
-    <string name="control_title">Buddy керує вашим телефоном</string>
+    <string name="control_title">Mahdi керує вашим телефоном</string>
     <!-- "Stop" is the notification's button (control_stop): use the same word. -->
     <string name="control_text">Не торкайтеся екрана, доки все не завершиться, або натисніть «Зупинити», щоб узяти керування на себе.</string>
-    <string name="pause_call_ended_title">Дзвінок завершено · Buddy на паузі</string>
+    <string name="pause_call_ended_title">Дзвінок завершено · Mahdi на паузі</string>
     <string name="pause_call_ended_text">Торкніться, щоб продовжити завдання</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -80,7 +80,7 @@
     <string name="routines_step_wait">Зачекати</string>
     <string name="routines_blanks_info">Що ввести цього разу?</string>
     <string name="routines_blanks_need">Заповніть усі поля.</string>
-    <string name="routines_need_access">Службу спеціальних можливостей Buddy вимкнено, тому він не може працювати з екраном.</string>
+    <string name="routines_need_access">Службу спеціальних можливостей Mahdi вимкнено, тому він не може працювати з екраном.</string>
     <string name="routines_done_title">«%1$s» виконано</string>
     <string name="routines_done_text">Усі кроки пройшли.</string>
     <string name="routines_stopped_title">«%1$s» зупинився</string>

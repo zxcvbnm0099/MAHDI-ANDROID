@@ -3,9 +3,9 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">再開</string>
-    <string name="control_title">Buddy がスマートフォンを操作中</string>
+    <string name="control_title">Mahdi がスマートフォンを操作中</string>
     <string name="control_text">完了するまで画面に触れないでください。自分で操作する場合は「停止」をタップしてください。</string>
-    <string name="pause_call_ended_title">通話終了 · Buddy は一時停止中</string>
+    <string name="pause_call_ended_title">通話終了 · Mahdi は一時停止中</string>
     <string name="pause_call_ended_text">タップしてタスクを再開</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -78,7 +78,7 @@
     <string name="routines_step_wait">待つ</string>
     <string name="routines_blanks_info">今回は何を入力しますか？</string>
     <string name="routines_blanks_need">すべての空欄を埋めてください。</string>
-    <string name="routines_need_access">Buddy のユーザー補助サービスがオフのため、画面を使えません。</string>
+    <string name="routines_need_access">Mahdi のユーザー補助サービスがオフのため、画面を使えません。</string>
     <string name="routines_done_title">「%1$s」が完了しました</string>
     <string name="routines_done_text">すべての手順が成功しました。</string>
     <string name="routines_stopped_title">「%1$s」が止まりました</string>

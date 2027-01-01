@@ -3,9 +3,9 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Devam et</string>
-    <string name="control_title">Buddy telefonunuzu kullanıyor</string>
+    <string name="control_title">Mahdi telefonunuzu kullanıyor</string>
     <string name="control_text">İşlem bitene kadar ekrana dokunmayın ya da kontrolü almak için Durdur düğmesine dokunun.</string>
-    <string name="pause_call_ended_title">Arama bitti · Buddy duraklatıldı</string>
+    <string name="pause_call_ended_title">Arama bitti · Mahdi duraklatıldı</string>
     <string name="pause_call_ended_text">Göreve devam etmek için dokunun</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -78,7 +78,7 @@
     <string name="routines_step_wait">Bekle</string>
     <string name="routines_blanks_info">Bu sefer ne yazsın?</string>
     <string name="routines_blanks_need">Her boşluğu doldur.</string>
-    <string name="routines_need_access">Buddy’nin erişilebilirlik hizmeti kapalı, bu yüzden ekranı kullanamıyor.</string>
+    <string name="routines_need_access">Mahdi’nin erişilebilirlik hizmeti kapalı, bu yüzden ekranı kullanamıyor.</string>
     <string name="routines_done_title">“%1$s” tamamlandı</string>
     <string name="routines_done_text">Tüm adımlar başarılı oldu.</string>
     <string name="routines_stopped_title">“%1$s” durdu</string>

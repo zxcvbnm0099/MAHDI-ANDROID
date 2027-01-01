@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.2] - MAHDI-ANDROID (2027-01-01)
+
+### Changed (Full Brand Rename: Buddy → Mahdi)
+- Replaced every user-facing `Buddy` name with `Mahdi` across all **60** localization files (`app/src/main/res/values*/strings.xml`, `app/src/full/res/values*/strings_full.xml`, `app/src/screen/res/values*/strings_screen.xml`), including English, Arabic (RTL), French, Spanish, and all other 16 locales.
+- Updated `ssh buddy` → `ssh mahdi` (matching `Edition.SSH_HOST = "mahdi"`) and `buddy.apk` → `MAHDI-ANDROID.apk` in user-facing strings.
+- Updated `app/src/main/assets/web/index.html` and UI literals in `CheckActivity.java`, `Bubble.java`, `ThoughtRow.java`, and `ChatActivity.java`.
+- Preserved internal package/class identifiers, `.buddy/` Linux paths, `buddy-run`, and `MSG_MARK` for 100% compatibility with existing sessions and updates.
+
 ## [4.2.1] - MAHDI-ANDROID (2027-01-01)
 
 ### Fixed

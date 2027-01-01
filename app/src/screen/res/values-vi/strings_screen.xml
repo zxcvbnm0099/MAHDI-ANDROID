@@ -3,10 +3,10 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Tiếp tục</string>
-    <string name="control_title">Buddy đang dùng điện thoại của bạn</string>
+    <string name="control_title">Mahdi đang dùng điện thoại của bạn</string>
     <!-- "Stop" is the notification's button (control_stop): use the same word. -->
     <string name="control_text">Đừng chạm vào màn hình cho đến khi xong, hoặc nhấn Dừng để tự làm.</string>
-    <string name="pause_call_ended_title">Cuộc gọi đã kết thúc · Buddy đang tạm dừng</string>
+    <string name="pause_call_ended_title">Cuộc gọi đã kết thúc · Mahdi đang tạm dừng</string>
     <string name="pause_call_ended_text">Nhấn để tiếp tục việc đang làm</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -80,7 +80,7 @@
     <string name="routines_step_wait">Chờ</string>
     <string name="routines_blanks_info">Lần này nó nên gõ gì?</string>
     <string name="routines_blanks_need">Hãy điền mọi ô trống.</string>
-    <string name="routines_need_access">Dịch vụ hỗ trợ tiếp cận của Buddy đang tắt nên nó không dùng được màn hình.</string>
+    <string name="routines_need_access">Dịch vụ hỗ trợ tiếp cận của Mahdi đang tắt nên nó không dùng được màn hình.</string>
     <string name="routines_done_title">“%1$s” đã xong</string>
     <string name="routines_done_text">Mọi bước đều thành công.</string>
     <string name="routines_stopped_title">“%1$s” đã dừng</string>

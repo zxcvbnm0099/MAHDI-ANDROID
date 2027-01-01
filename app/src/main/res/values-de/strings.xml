@@ -15,14 +15,14 @@
     <string name="onboarding_stuck">Hängst du fest?</string>
 
     <!-- Guide, welcome screen. -->
-    <string name="onboarding_welcome_title">Das ist Buddy</string>
+    <string name="onboarding_welcome_title">Das ist Mahdi</string>
     <string name="onboarding_welcome_text">Agenten, die dein Smartphone für dich bedienen.</string>
     <string name="onboarding_welcome_ask_title">Frag ganz normal</string>
     <string name="onboarding_welcome_ask_text">„Antworte Sam, dass ich mich verspäte“</string>
     <string name="onboarding_welcome_plan_title">Nutze das Abo, das du schon hast</string>
     <string name="onboarding_welcome_plan_text">Claude, ChatGPT, Google und mehr, oder kostenlos starten</string>
     <string name="onboarding_welcome_control_title">Du behältst die Kontrolle</string>
-    <string name="onboarding_welcome_control_text">Buddy fragt, bevor es etwas sendet, postet, kauft oder löscht</string>
+    <string name="onboarding_welcome_control_text">Mahdi fragt, bevor es etwas sendet, postet, kauft oder löscht</string>
     <string name="onboarding_welcome_time">Dauert etwa 5 Minuten</string>
     <string name="onboarding_get_started">Loslegen</string>
 
@@ -51,7 +51,7 @@
     <string name="onboarding_agents_done_title">Bereit</string>
     <string name="onboarding_agents_done">%1$s ist installiert und angemeldet.</string>
     <string name="onboarding_agents_done_both">Claude Code und Codex sind installiert und angemeldet.</string>
-    <string name="onboarding_agents_text">Buddy installiert %1$s direkt in der App, dann meldest du dich einmal an. Termux ist nicht nötig.</string>
+    <string name="onboarding_agents_text">Mahdi installiert %1$s direkt in der App, dann meldest du dich einmal an. Termux ist nicht nötig.</string>
     <string name="onboarding_agent_names_both">Claude Code und Codex</string>
     <!-- Agent card status lines: small lowercase mono text, one line. -->
     <string name="onboarding_agent_ready">bereit · %1$s</string>
@@ -61,16 +61,16 @@
     <string name="onboarding_agent_installing">wird installiert…</string>
     <string name="onboarding_agent_installed">installiert · nicht angemeldet</string>
     <string name="onboarding_agent_not_installed">nicht installiert</string>
-    <string name="onboarding_agent_sign_in_claude">Melde dich mit deinem Claude-Konto an. Dein Browser öffnet sich; tippe auf „Autorisieren“ und Buddy kommt von selbst zurück.</string>
+    <string name="onboarding_agent_sign_in_claude">Melde dich mit deinem Claude-Konto an. Dein Browser öffnet sich; tippe auf „Autorisieren“ und Mahdi kommt von selbst zurück.</string>
     <string name="onboarding_agent_checking_opencode">OpenCode wird geprüft…</string>
     <string name="onboarding_agent_sign_in_codex">Melde dich im Browser mit deinem ChatGPT-Konto an und komm dann zurück.</string>
-    <string name="onboarding_agent_sign_in_agy">Melde dich mit deinem Google-Konto an. Dein Browser öffnet sich; melde dich dort an und Buddy übernimmt den Code von selbst.</string>
-    <string name="onboarding_agent_sign_in_grok">Melde dich mit deinem Grok-Konto an. Dein Browser öffnet sich; bestätige dort den Code und Buddy kommt von selbst zurück.</string>
-    <string name="onboarding_agent_download_claude">Lädt einmalig etwa 370 MB herunter (Buddys Linux und Claude Code von Anthropic).</string>
-    <string name="onboarding_agent_download_opencode">Lädt einmalig etwa 300 MB herunter (Buddys Linux, Node.js und OpenCode). Kein Konto nötig.</string>
-    <string name="onboarding_agent_download_codex">Lädt einmalig etwa 210 MB herunter (Buddys Linux, Node.js und Codex von OpenAI).</string>
-    <string name="onboarding_agent_download_agy">Lädt einmalig etwa 150 MB herunter (Buddys Linux und die Antigravity CLI von Google).</string>
-    <string name="onboarding_agent_download_grok">Lädt einmalig etwa 110 MB herunter (Buddys Linux und Grok Build von xAI).</string>
+    <string name="onboarding_agent_sign_in_agy">Melde dich mit deinem Google-Konto an. Dein Browser öffnet sich; melde dich dort an und Mahdi übernimmt den Code von selbst.</string>
+    <string name="onboarding_agent_sign_in_grok">Melde dich mit deinem Grok-Konto an. Dein Browser öffnet sich; bestätige dort den Code und Mahdi kommt von selbst zurück.</string>
+    <string name="onboarding_agent_download_claude">Lädt einmalig etwa 370 MB herunter (Mahdis Linux und Claude Code von Anthropic).</string>
+    <string name="onboarding_agent_download_opencode">Lädt einmalig etwa 300 MB herunter (Mahdis Linux, Node.js und OpenCode). Kein Konto nötig.</string>
+    <string name="onboarding_agent_download_codex">Lädt einmalig etwa 210 MB herunter (Mahdis Linux, Node.js und Codex von OpenAI).</string>
+    <string name="onboarding_agent_download_agy">Lädt einmalig etwa 150 MB herunter (Mahdis Linux und die Antigravity CLI von Google).</string>
+    <string name="onboarding_agent_download_grok">Lädt einmalig etwa 110 MB herunter (Mahdis Linux und Grok Build von xAI).</string>
     <string name="onboarding_sign_in_claude">Mit Claude anmelden</string>
     <string name="onboarding_sign_in_chatgpt">Mit ChatGPT anmelden</string>
     <string name="onboarding_sign_in_google">Mit Google anmelden</string>
@@ -78,14 +78,14 @@
     <string name="onboarding_install_agent">%1$s installieren</string>
     <string name="onboarding_agents_wifi">Nutze am besten WLAN. Du kannst diesen Bildschirm während der Installation verlassen.</string>
     <string name="onboarding_stuck_sign_in_q">Nach der Anmeldung nicht zurückgekommen?</string>
-    <string name="onboarding_stuck_sign_in_a">Claude: Tippe auf der Claude-Seite auf „Code kopieren“ und komm dann zurück zu Buddy; Buddy übernimmt den Code aus der Zwischenablage.</string>
+    <string name="onboarding_stuck_sign_in_a">Claude: Tippe auf der Claude-Seite auf „Code kopieren“ und komm dann zurück zu Mahdi; Mahdi übernimmt den Code aus der Zwischenablage.</string>
     <string name="onboarding_stuck_install_q">Installation fehlgeschlagen?</string>
     <string name="onboarding_stuck_install_a">Prüfe deine Verbindung und starte die Installation noch einmal; sie macht dort weiter, wo sie aufgehört hat.</string>
 
     <!-- Guide, step: let Buddy run in the background (Android's battery optimization). -->
     <string name="onboarding_background_title">Weiterlaufen lassen</string>
-    <string name="onboarding_background_done">Buddy darf im Hintergrund laufen.</string>
-    <string name="onboarding_background_text">Damit dein Smartphone Buddy nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
+    <string name="onboarding_background_done">Mahdi darf im Hintergrund laufen.</string>
+    <string name="onboarding_background_text">Damit dein Smartphone Mahdi nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
     <string name="onboarding_allow">Zulassen</string>
     <string name="onboarding_skip_for_now">Vorerst überspringen</string>
 
@@ -107,7 +107,7 @@
     <string name="main_card_answer">Antworten</string>
     <string name="main_empty_title">Noch keine Chats</string>
     <string name="main_empty_text">Tippe auf „Neuer Chat“ und sag, was erledigt werden soll, zum Beispiel: Plane ein Wochenende in Lissabon.</string>
-    <string name="main_empty_lead">Sag Buddy in deinen eigenen Worten, was du brauchst.</string>
+    <string name="main_empty_lead">Sag Mahdi in deinen eigenen Worten, was du brauchst.</string>
     <string name="main_empty_try">Probier etwas davon</string>
     <string name="main_try_calendar">Was steht morgen in meinem Kalender?</string>
     <string name="main_try_quiet">Schalte „Bitte nicht stören“ bis 8 Uhr ein</string>
@@ -178,7 +178,7 @@
     <string name="card_label_from">%1$s · VON %2$s</string>
     <string name="outside_terminal">Terminal dieses Handys</string>
     <string name="outside_computer">Ein Computer</string>
-    <string name="monitor_outside">Außerhalb von Buddy</string>
+    <string name="monitor_outside">Außerhalb von Mahdi</string>
     <string name="monitor_outside_stopped">Gestoppt. Seine Handy-Tools werden eine Minute lang abgelehnt, und seine wartenden Karten wurden abgelehnt.</string>
     <string name="card_deny">Ablehnen</string>
     <string name="card_approve">Erlauben</string>
@@ -190,13 +190,13 @@
     <string name="card_note_denied">✗ Abgelehnt</string>
     <string name="card_note_skipped">Frage übersprungen</string>
 
-    <string name="work_channel_name">Buddy bei der Arbeit</string>
+    <string name="work_channel_name">Mahdi bei der Arbeit</string>
     <string name="work_channel_description">Wird angezeigt, während ein Agent für dich arbeitet und wenn er fertig ist.</string>
     <!-- Notification while an agent operates the phone; on Android 16 also a chip in the status bar. -->
-    <string name="control_channel_name">Buddy bedient dein Smartphone</string>
+    <string name="control_channel_name">Mahdi bedient dein Smartphone</string>
     <string name="control_channel_description">Wird in der Statusleiste angezeigt, während ein Agent das Smartphone bedient.</string>
     <string name="control_stop">Stoppen</string>
-    <string name="work_title">Buddy arbeitet im Hintergrund</string>
+    <string name="work_title">Mahdi arbeitet im Hintergrund</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
 
@@ -208,7 +208,7 @@
 
     <!-- Chat screen: Linux tools, the chip beside the model chip (also in the bubble's panel and the New chat sheets) -->
     <string name="chat_linux_tools">Linux-Tools</string>
-    <string name="chat_linux_tools_info">Befehle, Dateien und App-Builds in Buddys Linux</string>
+    <string name="chat_linux_tools_info">Befehle, Dateien und App-Builds in Mahdis Linux</string>
     <string name="chat_linux_tools_title">Linux-Tools aktivieren?</string>
     <string name="chat_linux_tools_what">Der Agent kann dann Befehle ausführen, Pakete installieren und Dateien in ~/.buddy/work bearbeiten, also Apps bauen.</string>
     <string name="chat_linux_tools_when">Nur in diesem Chat, ab deiner nächsten Nachricht.</string>
@@ -218,7 +218,7 @@
     <string name="chat_options">Chat-Optionen</string>
     <string name="chat_keep_awake">Bildschirm anlassen, während es arbeitet</string>
     <string name="chat_keep_awake_line">Für lange Aufgaben; eine Benachrichtigung sagt, wie es lief</string>
-    <string name="chat_keep_awake_bg_info">Für lange Aufgaben: Der Bildschirm bleibt an, solange dieser Chat arbeitet, und eine Benachrichtigung sagt, wie es lief. Auf diesem Telefon schläft der versteckte Bildschirm mit dem des Telefons, deshalb schaltet Buddy den Bildschirm auch bei gesperrtem Telefon ein, wenn der Chat ihn braucht. Das Telefon bleibt gesperrt, und der Bildschirm bleibt bis zu 30 Minuten an.</string>
+    <string name="chat_keep_awake_bg_info">Für lange Aufgaben: Der Bildschirm bleibt an, solange dieser Chat arbeitet, und eine Benachrichtigung sagt, wie es lief. Auf diesem Telefon schläft der versteckte Bildschirm mit dem des Telefons, deshalb schaltet Mahdi den Bildschirm auch bei gesperrtem Telefon ein, wenn der Chat ihn braucht. Das Telefon bleibt gesperrt, und der Bildschirm bleibt bis zu 30 Minuten an.</string>
     <string name="chat_allowed">Ohne Nachfrage erlaubt</string>
     <string name="chat_approvals">Freigaben</string>
     <string name="chat_approvals_ask">Je nach App</string>
@@ -249,7 +249,7 @@
         <item>Einstellungen</item>
         <item>App-Stores</item>
     </string-array>
-    <string name="chat_approvals_strict_sum">Auch in Apps auf %1$s fragt Buddy vor diesen Schritten.</string>
+    <string name="chat_approvals_strict_sum">Auch in Apps auf %1$s fragt Mahdi vor diesen Schritten.</string>
     <string name="chat_approvals_strict_goes">Andere Schritte, je nach Einstellung der App</string>
     <string-array name="chat_approvals_strict_asks">
         <item>Senden</item>
@@ -273,14 +273,14 @@
     <string name="notice_reply_kept">Sie steht im Nachrichtenfeld des Chats.</string>
     <string name="notice_reply_gone">Diesen Chat gibt es nicht mehr.</string>
     <string name="notice_reply_off">„Aus Benachrichtigungen antworten“ ist aus.</string>
-    <string name="notice_reply_background">Android hat Buddy nicht im Hintergrund starten lassen. Öffne den Chat, um sie zu senden.</string>
+    <string name="notice_reply_background">Android hat Mahdi nicht im Hintergrund starten lassen. Öffne den Chat, um sie zu senden.</string>
     <string name="notice_reply_channel">Antworten auf deine Nachrichten</string>
     <string name="notice_reply_channel_description">Vibriert, wenn ein Chat auf das antwortet, was du aus einer Benachrichtigung oder von einer Uhr geschrieben hast.</string>
     <string name="schedule_title">Zeitplan</string>
     <string name="schedule_set">Zeitplan festlegen</string>
     <string name="schedule_set_info">Schick diesem Chat zu festen Zeiten von selbst eine Nachricht, z. B. jeden Tag um 14:00.</string>
-    <string name="schedule_info">Zur festgelegten Zeit schickt Buddy diese Nachricht in den Chat, als hättest du sie getippt, mit dem Agenten und den Optionen dieses Chats. Freigabekarten warten weiterhin auf dich. Braucht es den Bildschirm, während das Handy gesperrt ist, bittet es dich zu entsperren.</string>
-    <string name="schedule_short">Buddy schickt diese Nachricht für dich in diesen Chat. Freigabekarten warten weiterhin auf dich.</string>
+    <string name="schedule_info">Zur festgelegten Zeit schickt Mahdi diese Nachricht in den Chat, als hättest du sie getippt, mit dem Agenten und den Optionen dieses Chats. Freigabekarten warten weiterhin auf dich. Braucht es den Bildschirm, während das Handy gesperrt ist, bittet es dich zu entsperren.</string>
+    <string name="schedule_short">Mahdi schickt diese Nachricht für dich in diesen Chat. Freigabekarten warten weiterhin auf dich.</string>
     <string name="schedule_time">Uhrzeit</string>
     <string name="schedule_add_time">Uhrzeit hinzufügen</string>
     <string name="schedule_remove_time">%1$s entfernen</string>
@@ -291,7 +291,7 @@
     <string name="schedule_message_hint">Was gesendet wird, z. B. Öffne die App und mach den heutigen Check-in</string>
     <string name="schedule_wake">Handy für diese Aufgabe wecken</string>
     <string name="schedule_wake_info">Wenn es den Bildschirm braucht, geht er an (und ein Sperrbildschirm ohne PIN, Muster oder Fingerabdruck öffnet sich, außer wenn der Chat im Hintergrund arbeitet). Solange es läuft, kann jeder in der Nähe den Bildschirm sehen.</string>
-    <string name="schedule_inexact">Genaue Wecker sind für Buddy aus, daher kann es ein paar Minuten später starten.</string>
+    <string name="schedule_inexact">Genaue Wecker sind für Mahdi aus, daher kann es ein paar Minuten später starten.</string>
     <string name="schedule_allow_exact">Genaue Wecker erlauben</string>
     <string name="schedule_save">Speichern</string>
     <string name="schedule_remove">Entfernen</string>
@@ -363,7 +363,7 @@
     <string name="live_ended">Live-Stimme beendet.</string>
     <string name="live_ended_why">Live-Stimme beendet: %1$s</string>
     <string name="live_ended_screen_off">der Bildschirm ging aus</string>
-    <string name="live_ended_paused">Buddy wurde pausiert</string>
+    <string name="live_ended_paused">Mahdi wurde pausiert</string>
     <string name="live_ended_idle">5 Minuten lang wurde nichts gesagt</string>
     <string name="live_notification_title">Live-Stimme mit %1$s</string>
     <string name="live_mic_busy">Die Live-Stimme nutzt das Mikrofon. Beende sie zuerst.</string>
@@ -434,7 +434,7 @@
     <string name="setup_voice_pause">Endet nach einer Pause von</string>
     <string name="setup_voice_auto">Auto</string>
     <string name="setup_voice_pause_off">Aus</string>
-    <string name="setup_voice_pause_info">Buddy hört auf und sendet, wenn sich die gehörten Wörter so lange nicht geändert haben, auch mit Musik oder Verkehr im Hintergrund. Auto: Die Sprach-Engine entscheidet, wann du fertig bist. Aus: Buddy hört zu, bis du tippst. Das Mikrofon neben dem Textfeld endet nicht bei einer Pause: Es nimmt auf, bis du es stoppst.</string>
+    <string name="setup_voice_pause_info">Mahdi hört auf und sendet, wenn sich die gehörten Wörter so lange nicht geändert haben, auch mit Musik oder Verkehr im Hintergrund. Auto: Die Sprach-Engine entscheidet, wann du fertig bist. Aus: Mahdi hört zu, bis du tippst. Das Mikrofon neben dem Textfeld endet nicht bei einer Pause: Es nimmt auf, bis du es stoppst.</string>
     <string name="setup_voice_max">Längste Aufnahme</string>
     <string name="setup_voice_no_limit">Kein Limit</string>
     <string name="chat_copy_whole_reply">Ganze Antwort kopieren</string>
@@ -447,18 +447,18 @@
     <string name="hub_continuing">Eine frühere Sitzung von %1$s wird fortgesetzt. Wenn sie noch in einem Terminal offen ist, schließe sie dort zuerst.</string>
     <string name="hub_still_working_attachments">In diesem Chat läuft noch eine Aufgabe. Sende Anhänge, wenn sie fertig ist.</string>
     <string name="hub_service_off">%1$s ist ausgeschaltet (Einstellungen → Agenten und Modelle). Schalte den Dienst ein oder wähle ein anderes Modell für diesen Chat.</string>
-    <string name="voice_mic_while_using">Wähle „Während der App-Nutzung“: Bei „Nur dieses Mal“ beendet Android Buddy eine Minute, nachdem du es verlassen hast, auch mitten in einer Aufgabe.</string>
+    <string name="voice_mic_while_using">Wähle „Während der App-Nutzung“: Bei „Nur dieses Mal“ beendet Android Mahdi eine Minute, nachdem du es verlassen hast, auch mitten in einer Aufgabe.</string>
     <string name="hub_thinking">Denkt nach…</string>
     <string name="hub_still_waiting">Wartet noch auf die Antwort des Modells…</string>
     <string name="hub_still_reading_local">Liest noch… Ein Modell auf deinem eigenen Computer kann ein paar Minuten brauchen, vor allem für die erste Antwort.</string>
     <string name="hub_model_silent">Das Modell hat nicht geantwortet. Vielleicht ist es ausgelastet: Versuche es noch einmal oder wähle für diesen Chat ein anderes Modell.</string>
-    <string name="hub_helper_gone">Dieser Lauf wurde abgebrochen: Der Helfer, der den Agenten in Buddys Linux ausführt, wurde beendet. Sende deine Nachricht noch einmal.</string>
+    <string name="hub_helper_gone">Dieser Lauf wurde abgebrochen: Der Helfer, der den Agenten in Mahdis Linux ausführt, wurde beendet. Sende deine Nachricht noch einmal.</string>
     <string name="hub_helper_killed">Android hat die Prozesse des Agenten beendet. Manche Telefone beenden Hintergrundprozesse einer App, wenn es viele sind, zum Beispiel mit mehreren Sub-Agenten. Damit sie weiterlaufen: Entwickleroptionen → Beschränkungen für untergeordnete Prozesse deaktivieren.</string>
     <string name="hub_stopping">Wird gestoppt…</string>
     <string name="hub_stopped">Gestoppt.</string>
-    <string name="hub_interrupted">Android hat Buddy geschlossen, während der Agent arbeitete, daher hat er aufgehört.</string>
+    <string name="hub_interrupted">Android hat Mahdi geschlossen, während der Agent arbeitete, daher hat er aufgehört.</string>
     <string name="hub_resume_message">Mach dort weiter, wo du aufgehört hast</string>
-    <string name="chat_interrupted_note">Android hat Buddy geschlossen, während %1$s daran arbeitete. Der Agent kann prüfen, was erledigt ist, und dort weitermachen.</string>
+    <string name="chat_interrupted_note">Android hat Mahdi geschlossen, während %1$s daran arbeitete. Der Agent kann prüfen, was erledigt ist, und dort weitermachen.</string>
     <string name="chat_interrupted_continue">Weiter</string>
     <string name="chat_interrupted_dismiss">Schließen</string>
     <string name="hub_agent_stopped">%1$s wurde beendet.</string>
@@ -549,7 +549,7 @@
 
     <!-- Transcript of an earlier agent session that isn't a Buddy chat (read-only) -->
     <string name="transcript_loading">Wird geladen…</string>
-    <string name="transcript_continue">In Buddy fortsetzen</string>
+    <string name="transcript_continue">In Mahdi fortsetzen</string>
     <string name="transcript_open_title">Noch in ChatGPT offen?</string>
     <string name="transcript_open_text">Die Sitzung mit Codex ist an, daher kann diese Unterhaltung noch in der ChatGPT-App offen sein. Setzt du sie auch hier fort, schreiben beide hinein, und die Nachrichten können durcheinandergeraten.</string>
     <string name="transcript_empty">Keine lesbaren Nachrichten in dieser Sitzung.</string>
@@ -572,12 +572,12 @@
     <string name="ui_nav_settings">Einstellungen</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
-    <string name="service_pause_expired">Nach 5 Minuten Pause hat Buddy die Aufgabe beendet.</string>
+    <string name="service_pause_expired">Nach 5 Minuten Pause hat Mahdi die Aufgabe beendet.</string>
     <string name="service_stopped_toast">Gestoppt. Dein Smartphone gehört wieder dir.</string>
     <string name="service_resumed_note">Fortgesetzt</string>
 
     <!-- Voice input and output -->
-    <string name="voice_mic_needed">Buddy braucht das Mikrofon. Öffne die Buddy-App und tippe einmal auf 🎙, um den Zugriff zu erlauben.</string>
+    <string name="voice_mic_needed">Mahdi braucht das Mikrofon. Öffne die Mahdi-App und tippe einmal auf 🎙, um den Zugriff zu erlauben.</string>
     <string name="voice_no_recognizer">Auf diesem Smartphone gibt es keinen Spracherkennungsdienst.</string>
     <string name="voice_starting">Startet…</string>
     <string name="voice_finishing">Gleich fertig…</string>
@@ -595,16 +595,16 @@
 
     <!-- Sign-in screen: the agent isn't installed yet. -->
     <string name="signin_install">%1$s installieren</string>
-    <string name="signin_install_sub_claude">Führt Claude Code in Buddy aus – mit deinem Claude-Abo.</string>
-    <string name="signin_install_sub_opencode">Führt OpenCode in Buddy aus. Die kostenlosen Modelle funktionieren sofort, ohne Konto; eigene Anbieter (Anthropic, OpenAI, GitHub Copilot …) kannst du jederzeit verbinden.</string>
-    <string name="signin_install_sub_codex">Führt Codex in Buddy aus – mit deinem ChatGPT-Abo.</string>
-    <string name="signin_install_sub_agy">Führt Googles Antigravity CLI in Buddy aus – mit deinem Google-Konto: im kostenlosen Tarif oder mit Google AI Pro bzw. Ultra.</string>
-    <string name="signin_install_sub_grok">Führt Grok Build von xAI in Buddy aus – mit deinem Grok-Konto (Anmeldung mit Google oder X geht auch).</string>
-    <string name="signin_install_size_claude">Lädt einmalig etwa 370 MB herunter: Buddys Linux und Claude Code von Anthropic. Nutze am besten WLAN.</string>
-    <string name="signin_install_size_opencode">Lädt einmalig etwa 300 MB herunter: Buddys Linux, Node.js und OpenCode. Nutze am besten WLAN.</string>
-    <string name="signin_install_size_codex">Lädt einmalig etwa 210 MB herunter: Buddys Linux, Node.js und Codex von OpenAI. Nutze am besten WLAN.</string>
-    <string name="signin_install_size_agy">Lädt einmalig etwa 150 MB herunter: Buddys Linux und die Antigravity CLI von Google. Nutze am besten WLAN.</string>
-    <string name="signin_install_size_grok">Lädt einmalig etwa 110 MB herunter: Buddys Linux und Grok Build von xAI. Nutze am besten WLAN.</string>
+    <string name="signin_install_sub_claude">Führt Claude Code in Mahdi aus – mit deinem Claude-Abo.</string>
+    <string name="signin_install_sub_opencode">Führt OpenCode in Mahdi aus. Die kostenlosen Modelle funktionieren sofort, ohne Konto; eigene Anbieter (Anthropic, OpenAI, GitHub Copilot …) kannst du jederzeit verbinden.</string>
+    <string name="signin_install_sub_codex">Führt Codex in Mahdi aus – mit deinem ChatGPT-Abo.</string>
+    <string name="signin_install_sub_agy">Führt Googles Antigravity CLI in Mahdi aus – mit deinem Google-Konto: im kostenlosen Tarif oder mit Google AI Pro bzw. Ultra.</string>
+    <string name="signin_install_sub_grok">Führt Grok Build von xAI in Mahdi aus – mit deinem Grok-Konto (Anmeldung mit Google oder X geht auch).</string>
+    <string name="signin_install_size_claude">Lädt einmalig etwa 370 MB herunter: Mahdis Linux und Claude Code von Anthropic. Nutze am besten WLAN.</string>
+    <string name="signin_install_size_opencode">Lädt einmalig etwa 300 MB herunter: Mahdis Linux, Node.js und OpenCode. Nutze am besten WLAN.</string>
+    <string name="signin_install_size_codex">Lädt einmalig etwa 210 MB herunter: Mahdis Linux, Node.js und Codex von OpenAI. Nutze am besten WLAN.</string>
+    <string name="signin_install_size_agy">Lädt einmalig etwa 150 MB herunter: Mahdis Linux und die Antigravity CLI von Google. Nutze am besten WLAN.</string>
+    <string name="signin_install_size_grok">Lädt einmalig etwa 110 MB herunter: Mahdis Linux und Grok Build von xAI. Nutze am besten WLAN.</string>
 
     <!-- Sign-in screen: install or update in progress (screen titles). -->
     <string name="signin_installing">Wird installiert</string>
@@ -616,10 +616,10 @@
     <string name="signin_title_chatgpt">Bei ChatGPT anmelden</string>
     <string name="signin_title_google">Bei Google anmelden</string>
     <string name="signin_title_grok">Bei Grok anmelden</string>
-    <string name="signin_sub_claude">Nutze dein Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Buddy kommt von selbst zurück.</string>
-    <string name="signin_sub_chatgpt">Nutze dein ChatGPT-Konto (Plus, Pro oder Business). Dein Browser öffnet sich; bestätige dort und Buddy kommt von selbst zurück.</string>
-    <string name="signin_sub_agy">Nutze dein Google-Konto. Dein Browser öffnet sich; melde dich dort an und Buddy übernimmt den Code von selbst. Antigravity wartet etwa eine Minute.</string>
-    <string name="signin_sub_grok">Nutze dein Grok-Konto; die Anmeldung mit Google oder X geht auch. Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Buddy kommt von selbst zurück.</string>
+    <string name="signin_sub_claude">Nutze dein Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Mahdi kommt von selbst zurück.</string>
+    <string name="signin_sub_chatgpt">Nutze dein ChatGPT-Konto (Plus, Pro oder Business). Dein Browser öffnet sich; bestätige dort und Mahdi kommt von selbst zurück.</string>
+    <string name="signin_sub_agy">Nutze dein Google-Konto. Dein Browser öffnet sich; melde dich dort an und Mahdi übernimmt den Code von selbst. Antigravity wartet etwa eine Minute.</string>
+    <string name="signin_sub_grok">Nutze dein Grok-Konto; die Anmeldung mit Google oder X geht auch. Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Mahdi kommt von selbst zurück.</string>
     <string name="signin_with_claude">Mit Claude anmelden</string>
     <string name="signin_with_chatgpt">Mit ChatGPT anmelden</string>
     <string name="signin_with_google">Mit Google anmelden</string>
@@ -636,10 +636,10 @@
     <string name="signin_sign_in">Anmelden</string>
     <string name="signin_starting">Anmeldung wird gestartet…</string>
     <string name="signin_approve_title">Im Browser bestätigen</string>
-    <string name="signin_approve_claude">Tippe auf der Claude-Seite auf „Autorisieren“. Buddy übernimmt den Code und kommt von selbst zurück.</string>
-    <string name="signin_approve_codex">Melde dich an und erlaube Codex den Zugriff. Komm dann zurück zu Buddy; der Rest geht automatisch.</string>
-    <string name="signin_approve_agy">Melde dich an und erlaube Antigravity den Zugriff. Buddy übernimmt den Code, den die Seite anzeigt, und kommt von selbst zurück. Dauert es länger als eine Minute, starte die Anmeldung neu.</string>
-    <string name="signin_approve_grok">Prüfe, ob die Seite %1$s anzeigt, dann bestätige und melde dich an. Buddy kommt von selbst zurück.</string>
+    <string name="signin_approve_claude">Tippe auf der Claude-Seite auf „Autorisieren“. Mahdi übernimmt den Code und kommt von selbst zurück.</string>
+    <string name="signin_approve_codex">Melde dich an und erlaube Codex den Zugriff. Komm dann zurück zu Mahdi; der Rest geht automatisch.</string>
+    <string name="signin_approve_agy">Melde dich an und erlaube Antigravity den Zugriff. Mahdi übernimmt den Code, den die Seite anzeigt, und kommt von selbst zurück. Dauert es länger als eine Minute, starte die Anmeldung neu.</string>
+    <string name="signin_approve_grok">Prüfe, ob die Seite %1$s anzeigt, dann bestätige und melde dich an. Mahdi kommt von selbst zurück.</string>
     <string name="signin_open_again">Anmeldeseite noch einmal öffnen</string>
     <string name="signin_signing_in">Anmeldung läuft</string>
     <string name="signin_finishing">Anmeldung wird abgeschlossen…</string>
@@ -648,9 +648,9 @@
     <!-- Sign-in screen: signing in from another device. -->
     <string name="signin_remote_claude">Öffne diesen Link auf einem beliebigen Gerät und bestätige. Kopiere dann den Code, den die Seite anzeigt, und füge ihn unten ein.</string>
     <string name="signin_enter_code">Gib diesen Code ein</string>
-    <string name="signin_remote_codex">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei ChatGPT an und gib den Code ein. Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_remote_codex">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei ChatGPT an und gib den Code ein. Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_remote_agy">Öffne diesen Link auf einem beliebigen Gerät und melde dich an. Kopiere dann den Code, den die Seite anzeigt, und füge ihn innerhalb von etwa einer Minute unten ein.</string>
-    <string name="signin_remote_grok">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei Grok an und bestätige den Code. Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_remote_grok">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei Grok an und bestätige den Code. Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_copy_code">Code kopieren</string>
     <string name="signin_code_copied">Code kopiert</string>
     <string name="signin_code_expiry">Der Code ist 15 Minuten lang gültig.</string>
@@ -665,8 +665,8 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Code manuell einfügen</string>
     <string name="signin_paste_then">Füge den Code dann hier ein</string>
-    <string name="signin_paste_help">Falls Buddy nicht von selbst zurückkommt: Tippe auf der Claude-Seite auf „Code kopieren“ und füge den Code hier ein.</string>
-    <string name="signin_paste_help_agy">Falls Buddy nicht von selbst zurückkommt: Tippe auf der Antigravity-Seite auf „Copy to Clipboard“ und füge den Code hier ein.</string>
+    <string name="signin_paste_help">Falls Mahdi nicht von selbst zurückkommt: Tippe auf der Claude-Seite auf „Code kopieren“ und füge den Code hier ein.</string>
+    <string name="signin_paste_help_agy">Falls Mahdi nicht von selbst zurückkommt: Tippe auf der Antigravity-Seite auf „Copy to Clipboard“ und füge den Code hier ein.</string>
     <string name="signin_code_hint">Code</string>
     <string name="signin_use_code">Nutzen</string>
     <string name="signin_start_again">Starte die Anmeldung zuerst neu.</string>
@@ -677,16 +677,16 @@
     <string name="signin_done">Fertig</string>
     <string name="signin_sign_out">Abmelden</string>
     <string name="signin_sign_out_title">Bei %1$s abmelden?</string>
-    <string name="signin_sign_out_text">%1$s funktioniert in Buddy erst wieder, wenn du dich erneut anmeldest.</string>
+    <string name="signin_sign_out_text">%1$s funktioniert in Mahdi erst wieder, wenn du dich erneut anmeldest.</string>
     <string name="signin_remove">%1$s entfernen</string>
     <string name="signin_remove_title">%1$s entfernen?</string>
-    <string name="signin_remove_text">Das entfernt das Programm und die Anmeldung von %1$s aus Buddy und gibt Speicher frei. Deine Chats bleiben, und du kannst es jederzeit wieder installieren.</string>
+    <string name="signin_remove_text">Das entfernt das Programm und die Anmeldung von %1$s aus Mahdi und gibt Speicher frei. Deine Chats bleiben, und du kannst es jederzeit wieder installieren.</string>
     <string name="signin_remove_default">Neue Chats nutzen dann %1$s.</string>
     <string name="signin_remove_later">%1$s kann gerade nicht entfernt werden. Versuch es noch einmal, wenn nichts läuft oder aktualisiert wird.</string>
     <string name="signin_opencode_ready">OpenCode ist bereit</string>
     <string name="signin_opencode_free">Nutzt die kostenlosen Modelle von OpenCode. Wähle in jedem Chat oben ein Modell aus oder verbinde einen eigenen Anbieter.</string>
     <string name="signin_opencode_connected">Verbunden: %1$s. Die kostenlosen Modelle von OpenCode bleiben ebenfalls verfügbar.</string>
-    <string name="signin_opencode_connect_short">Andere Anbieter werden in Buddys Terminal verbunden.</string>
+    <string name="signin_opencode_connect_short">Andere Anbieter werden in Mahdis Terminal verbunden.</string>
     <string name="signin_opencode_remove">Um einen zu entfernen, führe dort %1$s aus.</string>
     <string name="signin_connect_provider">Anbieter verbinden</string>
     <string name="signin_version">%1$s %2$s.</string>
@@ -705,13 +705,13 @@
     <string name="account_tagline_agy">Nutzt dein Google-Konto</string>
     <string name="account_tagline_grok">Nutzt dein Grok-Konto</string>
     <string name="agent_tag_free">kostenlos · begrenzt</string>
-    <string name="account_setting_up_linux">Buddys Linux wird eingerichtet…</string>
+    <string name="account_setting_up_linux">Mahdis Linux wird eingerichtet…</string>
     <string name="account_installing_tools">Tools werden installiert…</string>
     <string name="account_downloading">%1$s wird heruntergeladen…</string>
     <string name="account_check_failed">%1$s konnte nicht geprüft werden: %2$s</string>
     <string name="account_install_failed">Installation fehlgeschlagen: %1$s</string>
     <string name="account_install_no_space">Auf dem Telefon ist nicht genug Speicher frei. Gib etwa 1 GB frei und versuche es erneut.</string>
-    <string name="account_install_network">Buddy hat den Download-Server nicht erreicht. Prüfe WLAN oder mobile Daten (oder ein VPN bzw. privates DNS, das ihn blockiert) und versuche es erneut.</string>
+    <string name="account_install_network">Mahdi hat den Download-Server nicht erreicht. Prüfe WLAN oder mobile Daten (oder ein VPN bzw. privates DNS, das ihn blockiert) und versuche es erneut.</string>
     <string name="account_install_refused">Der Download-Server hat die Anfrage abgelehnt oder um eine Pause gebeten. Versuche es in ein paar Minuten erneut.</string>
     <string name="account_install_space_needed">Nur %1$s frei. Ein Agent braucht zum Installieren etwa 1 GB: Gib Speicher frei und versuche es erneut.</string>
     <string name="account_removing">%1$s wird entfernt…</string>
@@ -760,65 +760,65 @@
     <string name="remote_start_failed">Start fehlgeschlagen: %1$s</string>
     <string name="remote_keeps_stopping">Die Sitzung bricht immer wieder ab. Schalte sie aus und wieder ein oder prüfe die Anmeldung bei Claude Code.</string>
     <string name="codex_pair_getting">Code wird geholt…</string>
-    <string name="codex_pair_text">Gib diesen Code in ChatGPT ein: auf einem Smartphone in Codex, auf einem Computer unter Einstellungen → Verbindungen → Andere Geräte steuern. Er funktioniert einmal, bis %1$s. Buddy erscheint dort als „localhost“.</string>
+    <string name="codex_pair_text">Gib diesen Code in ChatGPT ein: auf einem Smartphone in Codex, auf einem Computer unter Einstellungen → Verbindungen → Andere Geräte steuern. Er funktioniert einmal, bis %1$s. Mahdi erscheint dort als „localhost“.</string>
     <string name="codex_pair_failed">Kopplungscode nicht erhalten: %1$s</string>
     <string name="codex_keeps_stopping">Die Sitzung mit Codex bricht immer wieder ab: %1$s</string>
     <string name="ssh_keeps_stopping">Der SSH-Server stoppt immer wieder: %1$s</string>
-    <string name="ssh_key_added">Fertig. Um Buddys Linux aus Termux zu öffnen, gib ssh buddy ein.</string>
-    <string name="ssh_code_expired">Dieser Befehl wurde schon benutzt oder ist älter als 10 Minuten. Kopiere ihn erneut in Buddys Einstellungen.</string>
+    <string name="ssh_key_added">Fertig. Um Mahdis Linux aus Termux zu öffnen, gib ssh mahdi ein.</string>
+    <string name="ssh_code_expired">Dieser Befehl wurde schon benutzt oder ist älter als 10 Minuten. Kopiere ihn erneut in Mahdis Einstellungen.</string>
 
     <!-- ===== Settings, the built-in Linux, terminal and sessions (SetupActivity, Linux, Terminal*, MonitorActivity) ===== -->
 
     <!-- Settings screen: header. -->
     <string name="setup_settings_title">Einstellungen</string>
     <string name="settings_group_agents">Agenten</string>
-    <string name="settings_group_how">So arbeitet Buddy</string>
+    <string name="settings_group_how">So arbeitet Mahdi</string>
     <string name="settings_servers_on">Server: %1$d</string>
     <string name="settings_rules_on">Aktive Regeln: %1$d</string>
-    <string name="setup_settings_subtitle">Agenten, Sprache, Sicherheit und Buddys Aussehen.</string>
+    <string name="setup_settings_subtitle">Agenten, Sprache, Sicherheit und Mahdis Aussehen.</string>
     <string name="settings_agents">Agenten und Modelle</string>
     <string name="settings_agents_sub">Was neue Chats nutzen, was verbunden ist, Abo, Schlüssel oder Modell hinzufügen, GitHub, Download-Server</string>
     <string name="settings_bubble">Bubble und Chat</string>
     <string name="settings_bubble_sub">Bubble anzeigen, was ein Tipp darauf tut, Größe des Panels</string>
     <string name="settings_voice_sub">Spracheingabe und -ausgabe, Sprachen, Live-Stimme, Antworten vorlesen</string>
     <string name="settings_safety">Sicherheit und Freigaben</string>
-    <string name="settings_safety_sub">App-Berechtigungen, Benachrichtigungsregeln, Linux-Tools, Buddys eigene Bildschirme</string>
+    <string name="settings_safety_sub">App-Berechtigungen, Benachrichtigungsregeln, Linux-Tools, Mahdis eigene Bildschirme</string>
     <string name="settings_background">Hintergrund und Automatisierung</string>
     <string name="settings_background_sub">Hintergrundmodus, geplante Aufgaben, Hintergrund-Browser</string>
     <string name="settings_tools">Tools und Verbindungen</string>
     <string name="settings_tools_sub">MCP-Server, Skills, Telefon-Tools für andere Terminals, Remote Control, SSH</string>
-    <string name="settings_appearance_sub">Hell oder dunkel, Akzentfarbe, Oberfläche, Buddys Aussehen</string>
+    <string name="settings_appearance_sub">Hell oder dunkel, Akzentfarbe, Oberfläche, Mahdis Aussehen</string>
     <string name="settings_about">Backup und Info</string>
-    <string name="settings_about_sub">Backup und Umzug, Speicher, Updates, Anleitung, Buddy prüfen</string>
+    <string name="settings_about_sub">Backup und Umzug, Speicher, Updates, Anleitung, Mahdi prüfen</string>
 
     <!-- Settings screen: the setup checklist card (5 steps). -->
     <string name="setup_card_title">Einrichtung</string>
     <string name="setup_open_guide">Schritt-für-Schritt-Anleitung öffnen</string>
-    <string name="setup_all_set">Alles eingerichtet. Buddy ist bereit.</string>
+    <string name="setup_all_set">Alles eingerichtet. Mahdi ist bereit.</string>
     <string name="setup_next_step">Als Nächstes: %1$s</string>
     <string name="setup_app_info">App-Info</string>
     <string name="setup_step_install_title">%1$s installieren</string>
-    <string name="setup_step_install_done">%1$s ist in Buddy installiert.</string>
-    <string name="setup_step_install_claude">Buddy lädt sein eigenes kleines Linux und %1$s von Anthropic herunter (etwa 370 MB).</string>
-    <string name="setup_step_install_opencode">Buddy lädt sein eigenes kleines Linux und %1$s herunter (etwa 300 MB mit Node.js).</string>
-    <string name="setup_step_install_codex">Buddy lädt sein eigenes kleines Linux und %1$s von OpenAI herunter (etwa 210 MB).</string>
-    <string name="setup_step_install_grok">Buddy lädt sein eigenes kleines Linux und %1$s von xAI herunter (etwa 110 MB).</string>
+    <string name="setup_step_install_done">%1$s ist in Mahdi installiert.</string>
+    <string name="setup_step_install_claude">Mahdi lädt sein eigenes kleines Linux und %1$s von Anthropic herunter (etwa 370 MB).</string>
+    <string name="setup_step_install_opencode">Mahdi lädt sein eigenes kleines Linux und %1$s herunter (etwa 300 MB mit Node.js).</string>
+    <string name="setup_step_install_codex">Mahdi lädt sein eigenes kleines Linux und %1$s von OpenAI herunter (etwa 210 MB).</string>
+    <string name="setup_step_install_grok">Mahdi lädt sein eigenes kleines Linux und %1$s von xAI herunter (etwa 110 MB).</string>
     <string name="setup_install">Installieren</string>
     <string name="setup_step_signin_title">Anmelden</string>
     <string name="setup_step_signin_opencode_done">Keine Anmeldung nötig: Die kostenlosen Modelle von OpenCode funktionieren sofort. Eigene Anbieter kannst du jederzeit verbinden.</string>
     <string name="setup_step_signin_opencode">Für die kostenlosen Modelle von OpenCode ist keine Anmeldung nötig.</string>
     <string name="setup_step_signin_done">Angemeldet.</string>
     <string name="setup_step_signin_done_email">Angemeldet als %1$s.</string>
-    <string name="setup_step_signin_claude">Mit deinem Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Buddy kommt von selbst zurück.</string>
-    <string name="setup_step_signin_codex">Mit deinem ChatGPT-Konto. Dein Browser öffnet sich; bestätige dort und Buddy kommt von selbst zurück.</string>
-    <string name="setup_step_signin_grok">Mit deinem Grok-Konto. Dein Browser öffnet sich; bestätige dort den Code und Buddy kommt von selbst zurück.</string>
+    <string name="setup_step_signin_claude">Mit deinem Claude-Konto (Pro oder Max). Dein Browser öffnet sich; bestätige dort und Mahdi kommt von selbst zurück.</string>
+    <string name="setup_step_signin_codex">Mit deinem ChatGPT-Konto. Dein Browser öffnet sich; bestätige dort und Mahdi kommt von selbst zurück.</string>
+    <string name="setup_step_signin_grok">Mit deinem Grok-Konto. Dein Browser öffnet sich; bestätige dort den Code und Mahdi kommt von selbst zurück.</string>
     <string name="setup_sign_in">Anmelden</string>
-    <string name="setup_step_background_title">Buddy im Hintergrund laufen lassen</string>
+    <string name="setup_step_background_title">Mahdi im Hintergrund laufen lassen</string>
     <string name="setup_step_background_done">Zugelassen.</string>
-    <string name="setup_step_background_body">Damit dein Smartphone Buddy nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
+    <string name="setup_step_background_body">Damit dein Smartphone Mahdi nicht zum Akkusparen beendet, während der Agent arbeitet.</string>
     <string name="setup_allow">Zulassen</string>
     <string name="setup_step_try_title">Ausprobieren</string>
-    <string name="setup_step_try_done">Buddy hat dir geantwortet. Tippe jederzeit auf die Bubble, um mehr zu fragen.</string>
+    <string name="setup_step_try_done">Mahdi hat dir geantwortet. Tippe jederzeit auf die Bubble, um mehr zu fragen.</string>
     <string name="setup_step_try_body">Tippe auf die Bubble am Bildschirmrand und frag etwas wie „Öffne Messenger“ oder starte hier einen Chat.</string>
     <string name="setup_step_try_wait">Schließe zuerst die Schritte oben ab.</string>
     <!-- Short names of the setup steps, shown after "Next:" in the Chats header. -->
@@ -830,11 +830,11 @@
     <string name="setup_theme_mode">Modus</string>
     <string name="setup_accent">Akzentfarbe</string>
     <string name="setup_surface">Hintergrund</string>
-    <string name="setup_surface_note">Warm ist der ursprüngliche Farbton von Buddy. Schwarz (echtes Schwarz) gilt nur im dunklen Modus.</string>
-    <string name="setup_face">Buddys Aussehen</string>
+    <string name="setup_surface_note">Warm ist der ursprüngliche Farbton von Mahdi. Schwarz (echtes Schwarz) gilt nur im dunklen Modus.</string>
+    <string name="setup_face">Mahdis Aussehen</string>
     <string name="setup_face_buddy">Original</string>
     <string name="setup_face_picture">Eigenes Bild</string>
-    <string name="setup_face_note">Am besten passt ein PNG oder WebP mit transparentem Hintergrund. Es erscheint auf der Bubble und neben Buddys Antworten.</string>
+    <string name="setup_face_note">Am besten passt ein PNG oder WebP mit transparentem Hintergrund. Es erscheint auf der Bubble und neben Mahdis Antworten.</string>
     <string name="setup_face_change">Anderes Bild wählen</string>
     <string name="setup_face_unreadable">Das Bild konnte nicht gelesen werden. Versuche ein PNG oder WebP.</string>
     <string name="setup_custom_colour">Eigene Farbe</string>
@@ -842,7 +842,7 @@
     <string name="setup_thinking_open_info">Zeigt alle Gedanken des Agenten statt nur der ersten Zeilen. Tippe darauf, um sie einzuklappen.</string>
     <string name="setup_mirror">Download-Server</string>
     <string name="setup_mirror_default">Standard</string>
-    <string name="setup_mirror_info">Woher Buddys Linux, seine Pakete und die mit npm installierten Agenten (Codex, OpenCode) geladen werden. Lass es auf Standard, außer Installationen schlagen bei dir fehl oder sind sehr langsam. Mit einem anderen Server fragt Buddys Linux auch die DNS-Server deines Netzwerks.</string>
+    <string name="setup_mirror_info">Woher Mahdis Linux, seine Pakete und die mit npm installierten Agenten (Codex, OpenCode) geladen werden. Lass es auf Standard, außer Installationen schlagen bei dir fehl oder sind sehr langsam. Mit einem anderen Server fragt Mahdis Linux auch die DNS-Server deines Netzwerks.</string>
     <string name="setup_mirror_models">Mit USTC, TUNA oder Aliyun kommen die Modelle für dieses Telefon von ModelScope, wenn es dort dieselben Dateien gibt, sonst von Hugging Face.</string>
     <string name="setup_mirror_default_sub">Die eigenen Server von Alpine und npm</string>
     <string name="setup_mirror_china">Festlandchina</string>
@@ -870,11 +870,11 @@
 
     <!-- Settings screen: Phone tools in your own sessions (MCP server). -->
     <string name="setup_phone_tools">Smartphone-Tools in deinen eigenen Sitzungen</string>
-    <string name="setup_phone_tools_info">Buddys Smartphone-Tools sind ein normaler MCP-Server auf diesem Smartphone. Führe diesen Befehl einmal in einem Terminal auf dem Smartphone aus (zum Beispiel in Termux), dann bekommt der Agent dort die Smartphone-Tools in jeder Sitzung, auch ohne die Bubble.</string>
+    <string name="setup_phone_tools_info">Mahdis Smartphone-Tools sind ein normaler MCP-Server auf diesem Smartphone. Führe diesen Befehl einmal in einem Terminal auf dem Smartphone aus (zum Beispiel in Termux), dann bekommt der Agent dort die Smartphone-Tools in jeder Sitzung, auch ohne die Bubble.</string>
     <string name="setup_copy_command">Befehl kopieren</string>
     <string name="setup_new_key">Neuer Schlüssel</string>
     <string name="setup_new_key_ask">Neuen Schlüssel erstellen?</string>
-    <string name="setup_new_key_info">Der alte Schlüssel funktioniert sofort nicht mehr. Agenten, die du außerhalb von Buddy eingerichtet hast, brauchen den neuen Befehl. Chats und gekoppelte Computer laufen weiter wie bisher.</string>
+    <string name="setup_new_key_info">Der alte Schlüssel funktioniert sofort nicht mehr. Agenten, die du außerhalb von Mahdi eingerichtet hast, brauchen den neuen Befehl. Chats und gekoppelte Computer laufen weiter wie bisher.</string>
     <string name="setup_show_command">Befehl anzeigen</string>
     <string name="setup_command_copied">Kopiert. Füge ihn in dein Terminal ein.</string>
     <string name="setup_tailnet">Telefon-Tools über Tailscale</string>
@@ -887,52 +887,52 @@
     <string name="setup_tailnet_others">Andere Apps</string>
     <string name="setup_tailnet_others_info">Eine andere MCP-App, mit Node.js 18 oder neuer: ihr Befehl und ihre Umgebungsvariable.</string>
     <string name="setup_tailnet_remove_text">Er verliert die Telefon-Tools. Um ihn wieder zu nutzen, kopple ihn von diesem Computer aus neu.</string>
-    <string name="tools_card_pair">Den Computer „%1$s“ (Tailscale %2$s) koppeln? Er bekommt Buddys Telefon-Tools mit einem eigenen Schlüssel, den du in den Einstellungen entfernen kannst.</string>
+    <string name="tools_card_pair">Den Computer „%1$s“ (Tailscale %2$s) koppeln? Er bekommt Mahdis Telefon-Tools mit einem eigenen Schlüssel, den du in den Einstellungen entfernen kannst.</string>
 
     <!-- Settings screen: Voice. -->
     <string name="setup_voice">Stimme</string>
     <string name="voice_you_speak">Wenn du sprichst</string>
-    <string name="voice_buddy_speaks">Wenn Buddy spricht</string>
+    <string name="voice_buddy_speaks">Wenn Mahdi spricht</string>
     <string name="voice_power">Ein/Aus-Taste</string>
     <string name="voice_input_phone_short">Text erscheint, während du sprichst</string>
     <string name="voice_input_parakeet_short">Läuft auf diesem Handy</string>
     <string name="voice_output_phone_short">In der Sprache der Antwort</string>
     <string name="voice_chatgpt_voice">ChatGPT-Stimme</string>
-    <string name="setup_assist">Wenn Buddy der Assistent des Handys ist</string>
-    <string name="setup_assist_info">Wähle Buddy in Androids Einstellungen → Apps → Standard-Apps → App für digitalen Assistenten. Langes Drücken der Ein-/Aus-Taste startet dann Buddy: Sprechen schickt eine Anfrage, Live-Stimme startet ein gesprochenes Gespräch (braucht ein angemeldetes Codex, sonst Sprechen).</string>
+    <string name="setup_assist">Wenn Mahdi der Assistent des Handys ist</string>
+    <string name="setup_assist_info">Wähle Mahdi in Androids Einstellungen → Apps → Standard-Apps → App für digitalen Assistenten. Langes Drücken der Ein-/Aus-Taste startet dann Mahdi: Sprechen schickt eine Anfrage, Live-Stimme startet ein gesprochenes Gespräch (braucht ein angemeldetes Codex, sonst Sprechen).</string>
     <string name="setup_assist_unlocked">Nur bei entsperrtem Handy</string>
     <string name="setup_assist_unlocked_info">Langes Drücken der Ein/Aus-Taste bewirkt auf dem Sperrbildschirm und im Standby nichts, die Sprachtaste eines Headsets oder Autos ebenso. Schalte dies aus, um sie bei gesperrtem Handy zu nutzen.</string>
     <string name="setup_assist_unlocked_short">Auf dem Sperrbildschirm und im Standby startet nichts</string>
     <string name="setup_voice_input">Spracherkennung</string>
     <string name="setup_voice_phone">Gerät</string>
-    <string name="setup_voice_input_claude">Die Diktierfunktion von Claude Code über dein Claude-Abo: sehr genau. Unterstützt Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Russisch, Japanisch und mehr, aber kein Arabisch: Dafür nutzt Buddy die Spracherkennung des Smartphones. Der Text erscheint, sobald du eine Pause machst.</string>
+    <string name="setup_voice_input_claude">Die Diktierfunktion von Claude Code über dein Claude-Abo: sehr genau. Unterstützt Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Türkisch, Russisch, Japanisch und mehr, aber kein Arabisch: Dafür nutzt Mahdi die Spracherkennung des Smartphones. Der Text erscheint, sobald du eine Pause machst.</string>
     <string name="setup_voice_input_chatgpt">Die Stimme von ChatGPT über Codex, mit deinem ChatGPT-Abo. Versteht jede Sprache, sogar gemischt in einem Satz. Nur deine Worte werden genutzt: Die gesprochenen Antworten von ChatGPT sind stummgeschaltet und es kann nichts ausführen.</string>
     <string name="setup_voice_input_phone">Die Spracherkennung deines Smartphones (auf den meisten Geräten von Google). Live-Text beim Sprechen; erkennt, welche deiner Sprachen du sprichst.</string>
-    <string name="setup_voice_input_parakeet">NVIDIAs Sprachmodell Parakeet, direkt auf diesem Smartphone: kostenlos, und was du sagst, verlässt das Smartphone nie. Sehr genau auf Englisch und in 24 weiteren europäischen Sprachen, die es selbst auseinanderhält. Für andere Sprachen, etwa Arabisch, Türkisch oder Japanisch, nutzt Buddy die Spracherkennung des Smartphones. Der Text erscheint, sobald du aufhörst zu sprechen.</string>
+    <string name="setup_voice_input_parakeet">NVIDIAs Sprachmodell Parakeet, direkt auf diesem Smartphone: kostenlos, und was du sagst, verlässt das Smartphone nie. Sehr genau auf Englisch und in 24 weiteren europäischen Sprachen, die es selbst auseinanderhält. Für andere Sprachen, etwa Arabisch, Türkisch oder Japanisch, nutzt Mahdi die Spracherkennung des Smartphones. Der Text erscheint, sobald du aufhörst zu sprechen.</string>
     <string name="parakeet_low_memory">Dieses Smartphone hat %1$s Arbeitsspeicher. Parakeet braucht davon etwa 1,2 GB, solange es geladen ist: ab dem Öffnen eines Chats oder der Bubble bis 5 Minuten nach der letzten Nutzung. Daher kann Android es schließen.</string>
-    <string name="parakeet_source">Von NVIDIA (CC BY 4.0), über Hugging Face. Buddy prüft den Download vor der Verwendung.</string>
+    <string name="parakeet_source">Von NVIDIA (CC BY 4.0), über Hugging Face. Mahdi prüft den Download vor der Verwendung.</string>
     <string name="setup_voice_output">Sprachausgabe</string>
     <string name="setup_voice_output_chatgpt">Antworten werden mit der natürlichen Stimme von ChatGPT vorgelesen (dein ChatGPT-Abo, über Codex). Das zählt zu deiner ChatGPT-Sprachnutzung; ist die ChatGPT-Stimme nicht verfügbar, liest stattdessen die Stimme des Smartphones vor.</string>
     <string name="setup_voice_output_phone">Die Stimmen der Sprachausgabe deines Smartphones, in der Sprache der Antwort.</string>
     <string name="setup_voice_output_elevenlabs">Antworten werden mit einer ElevenLabs-Stimme vorgelesen, über dein eigenes ElevenLabs-Konto (der kostenlose Tarif enthält ein monatliches Kontingent). Claudes eigene Stimme steht anderen Apps nicht zur Verfügung. Kann ElevenLabs eine Antwort nicht vorlesen, erscheint sein Fehler und die Stimme des Telefons liest stattdessen.</string>
     <string name="setup_voice_server">Dein Server</string>
-    <string name="setup_voice_output_server">Antworten liest dein eigener Sprachserver vor oder ein beliebiger Dienst mit dem Sprachformat von OpenAI. Was Buddy vorliest, wird an diese Adresse gesendet. Kann er eine Antwort nicht vorlesen, erscheint sein Fehler und die Stimme des Telefons liest stattdessen.</string>
+    <string name="setup_voice_output_server">Antworten liest dein eigener Sprachserver vor oder ein beliebiger Dienst mit dem Sprachformat von OpenAI. Was Mahdi vorliest, wird an diese Adresse gesendet. Kann er eine Antwort nicht vorlesen, erscheint sein Fehler und die Stimme des Telefons liest stattdessen.</string>
     <string name="setup_tts_engine">Sprachausgabe-Engine</string>
     <string name="setup_tts_system_default">Systemstandard</string>
-    <string name="setup_tts_engine_info">Die Engine auf dem Telefon, mit der Buddy Antworten vorliest. „Systemstandard“ richtet sich nach der Auswahl in den Telefoneinstellungen; wählst du hier eine Engine, bleibt Buddy dabei.</string>
+    <string name="setup_tts_engine_info">Die Engine auf dem Telefon, mit der Mahdi Antworten vorliest. „Systemstandard“ richtet sich nach der Auswahl in den Telefoneinstellungen; wählst du hier eine Engine, bleibt Mahdi dabei.</string>
     <string name="voice_elevenlabs_sign_in">Bei ElevenLabs anmelden</string>
     <string name="voice_elevenlabs_signed_in">Bei ElevenLabs angemeldet</string>
     <string name="voice_elevenlabs_cancel">Anmeldung abbrechen</string>
-    <string name="voice_elevenlabs_signing_in">Die Seite von ElevenLabs öffnet sich: dort bestätigen, dann zurückkommen. Der erstellte Schlüssel bleibt in Buddys verschlüsseltem Speicher.</string>
+    <string name="voice_elevenlabs_signing_in">Die Seite von ElevenLabs öffnet sich: dort bestätigen, dann zurückkommen. Der erstellte Schlüssel bleibt in Mahdis verschlüsseltem Speicher.</string>
     <string name="voice_elevenlabs_not_signed_in">Nicht bei ElevenLabs angemeldet</string>
     <string name="voice_elevenlabs_paste_key">Stattdessen Schlüssel einfügen</string>
-    <string name="voice_elevenlabs_paste_info">Ein API-Schlüssel von elevenlabs.io → Developers → API keys. Buddy bewahrt ihn verschlüsselt auf, außer Reichweite der Agenten.</string>
+    <string name="voice_elevenlabs_paste_info">Ein API-Schlüssel von elevenlabs.io → Developers → API keys. Mahdi bewahrt ihn verschlüsselt auf, außer Reichweite der Agenten.</string>
     <string name="voice_elevenlabs_save_key">Schlüssel speichern</string>
     <string name="voice_elevenlabs_voice">ElevenLabs-Stimme</string>
     <string name="voice_elevenlabs_pick">Stimme wählen</string>
     <string name="voice_elevenlabs_sign_out">Von ElevenLabs abmelden</string>
     <string name="voice_elevenlabs_sign_out_title">Von ElevenLabs abmelden?</string>
-    <string name="voice_elevenlabs_sign_out_info">Buddy vergisst den Schlüssel. Der Schlüssel selbst bleibt in deinem ElevenLabs-Konto, bis du ihn dort löschst.</string>
+    <string name="voice_elevenlabs_sign_out_info">Mahdi vergisst den Schlüssel. Der Schlüssel selbst bleibt in deinem ElevenLabs-Konto, bis du ihn dort löschst.</string>
     <string name="voice_elevenlabs_failed">ElevenLabs konnte das nicht vorlesen: %1$s</string>
     <string name="voice_server_set_up">Deinen Server einrichten</string>
     <string name="voice_server_info">Die Adresse endet auf /v1. Vorgelesene Antworten werden dorthin gesendet. Modell und Stimme sind die Namen, die dein Server verwendet.</string>
@@ -940,7 +940,7 @@
     <string name="voice_server_remove_title">Deinen Sprachserver entfernen?</string>
     <string name="voice_server_save">Speichern und anhören</string>
     <string name="voice_server_failed">Dein Sprachserver konnte das nicht vorlesen: %1$s</string>
-    <string name="setup_voice_sample">Bonjour ! Hallo, ich bin Buddy. So klinge ich.</string>
+    <string name="setup_voice_sample">Bonjour ! Hallo, ich bin Mahdi. So klinge ich.</string>
     <string name="setup_languages">Deine Sprachen</string>
     <string name="setup_languages_default">Standardsprache</string>
     <string name="setup_languages_pick">Wähle die Sprachen, die du sprichst.</string>
@@ -953,7 +953,7 @@
     <!-- Settings screen: Remote Control (a Claude Code session you continue from the Claude app). -->
     <string name="setup_remote_control">Remote Control</string>
     <string name="setup_remote_session">Sitzung mit Claude Code</string>
-    <string name="setup_remote_session_info">Eine Sitzung mit Claude Code, die mit den Smartphone-Tools in Buddy läuft. Setze sie in der Claude-App (Code) fort, auf diesem Smartphone oder auf jedem anderen Gerät.</string>
+    <string name="setup_remote_session_info">Eine Sitzung mit Claude Code, die mit den Smartphone-Tools in Mahdi läuft. Setze sie in der Claude-App (Code) fort, auf diesem Smartphone oder auf jedem anderen Gerät.</string>
     <string name="setup_remote_sign_in_first">Melde dich zuerst bei Claude Code an.</string>
     <string name="setup_remote_active">aktiv · „%1$s“ in der Claude-App</string>
     <string name="setup_remote_starting">startet…</string>
@@ -962,38 +962,38 @@
     <string name="setup_remote_open_failed">Öffnen fehlgeschlagen.</string>
     <string name="setup_codex_session">Sitzung mit Codex</string>
     <string name="setup_codex_session_short">Nutze Codex mit den Telefon-Tools aus der ChatGPT-App, hier oder auf einem Computer.</string>
-    <string name="setup_codex_session_info">Codex mit den Smartphone-Tools, in Buddy. Nutze es in der ChatGPT-App (Codex) auf diesem Smartphone oder auf einem Computer. Die Sandbox von Codex läuft hier nicht, daher fragt es mit Standardberechtigungen vor jedem Befehl.</string>
+    <string name="setup_codex_session_info">Codex mit den Smartphone-Tools, in Mahdi. Nutze es in der ChatGPT-App (Codex) auf diesem Smartphone oder auf einem Computer. Die Sandbox von Codex läuft hier nicht, daher fragt es mit Standardberechtigungen vor jedem Befehl.</string>
     <string name="setup_codex_active">läuft · „localhost“ in ChatGPT</string>
     <string name="setup_codex_ready">bereit auf dem Handy · nicht mit ChatGPT verbunden</string>
     <string name="setup_codex_pair">Gerät koppeln</string>
     <string name="setup_ssh">SSH aus Termux</string>
-    <string name="setup_ssh_info">Nutze Buddys Linux aus Termux, über SSH. Verbinden können sich nur Apps auf diesem Smartphone, und nur mit einem Schlüssel.</string>
+    <string name="setup_ssh_info">Nutze Mahdis Linux aus Termux, über SSH. Verbinden können sich nur Apps auf diesem Smartphone, und nur mit einem Schlüssel.</string>
     <string name="setup_ssh_active">läuft · Port %1$d</string>
-    <string name="setup_ssh_how">Kopiere diesen Befehl und führe ihn einmal in Termux aus, innerhalb von 10 Minuten. Danach öffnest du Buddys Linux, indem du in Termux ssh buddy eingibst.</string>
+    <string name="setup_ssh_how">Kopiere diesen Befehl und führe ihn einmal in Termux aus, innerhalb von 10 Minuten. Danach öffnest du Mahdis Linux, indem du in Termux ssh mahdi eingibst.</string>
 
     <!-- Settings screen: chats left over from when Buddy ran its agents in Termux. -->
     <string name="setup_old_chats_title">Alte Termux-Chats entfernen</string>
     <plurals name="setup_old_chats_body">
-        <item quantity="one">%1$d Chat aus der Zeit, bevor Buddy ein eigenes Linux hatte. Agenten können ihn nicht fortsetzen.</item>
-        <item quantity="other">%1$d Chats aus der Zeit, bevor Buddy ein eigenes Linux hatte. Agenten können sie nicht fortsetzen.</item>
+        <item quantity="one">%1$d Chat aus der Zeit, bevor Mahdi ein eigenes Linux hatte. Agenten können ihn nicht fortsetzen.</item>
+        <item quantity="other">%1$d Chats aus der Zeit, bevor Mahdi ein eigenes Linux hatte. Agenten können sie nicht fortsetzen.</item>
     </plurals>
     <plurals name="setup_old_chats_remove">
         <item quantity="one">%1$d alten Chat entfernen?</item>
         <item quantity="other">%1$d alte Chats entfernen?</item>
     </plurals>
-    <string name="setup_old_chats_remove_body">Entfernt sie aus Buddys Chatliste. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="setup_old_chats_remove_body">Entfernt sie aus Mahdis Chatliste. Das kann nicht rückgängig gemacht werden.</string>
     <string name="setup_remove">Entfernen</string>
     <string name="setup_removed">Entfernt.</string>
 
     <string name="setup_read_aloud">Antworten vorlesen</string>
     <string name="setup_read_aloud_info">Antworten in jedem Chat, mit der unten gewählten Stimme</string>
     <string name="setup_pause_media">Medien beim Vorlesen pausieren</string>
-    <string name="setup_pause_media_info">Laufende Musik oder ein Video wird pausiert, während Buddy eine Antwort vorliest, und läuft danach weiter. Buddy startet nur, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Benötigt „Antworten vorlesen“ und den Benachrichtigungszugriff.</string>
+    <string name="setup_pause_media_info">Laufende Musik oder ein Video wird pausiert, während Mahdi eine Antwort vorliest, und läuft danach weiter. Mahdi startet nur, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Benötigt „Antworten vorlesen“ und den Benachrichtigungszugriff.</string>
     <string name="setup_pause_listening">Medien beim Zuhören pausieren</string>
     <string name="voice_pause_short">Läuft danach weiter. Braucht Zugriff auf Benachrichtigungen</string>
-    <string name="setup_pause_listening_info">Musik oder ein Video wird pausiert, während Buddy dir zuhört, damit es deine Stimme hört und nicht das Video, und danach fortgesetzt. Ist auch „Medien beim Vorlesen pausieren“ an, bleibt es pausiert, bis die Antwort vorgelesen ist. Buddy setzt nur fort, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Braucht Benachrichtigungszugriff.</string>
+    <string name="setup_pause_listening_info">Musik oder ein Video wird pausiert, während Mahdi dir zuhört, damit es deine Stimme hört und nicht das Video, und danach fortgesetzt. Ist auch „Medien beim Vorlesen pausieren“ an, bleibt es pausiert, bis die Antwort vorgelesen ist. Mahdi setzt nur fort, was es selbst pausiert hat, und nicht, wenn du die Wiedergabe inzwischen geändert hast. Braucht Benachrichtigungszugriff.</string>
     <string name="setup_app_permissions">App-Berechtigungen</string>
-    <string name="setup_app_permissions_info">Wähle pro App: Bei „Frei“ arbeitet der Agent dort ohne Rückfragen; bei „Erst fragen“ fragt Buddy dich selbst vor Senden, Bezahlen, Löschen …</string>
+    <string name="setup_app_permissions_info">Wähle pro App: Bei „Frei“ arbeitet der Agent dort ohne Rückfragen; bei „Erst fragen“ fragt Mahdi dich selbst vor Senden, Bezahlen, Löschen …</string>
     <string name="setup_app_permissions_short">Welche Apps ein Agent allein nutzen darf und wo er fragt</string>
     <string name="safety_apps">In deinen Apps</string>
     <string name="safety_testing">Zum Testen</string>
@@ -1001,8 +1001,8 @@
     <string name="setup_dev_mode">Linux-Tools in neuen Chats</string>
     <string name="setup_dev_mode_info">Mit Linux-Tools darf der Agent Befehle ausführen, Pakete installieren und Dateien in ~/.buddy/work bearbeiten, also Apps bauen. Neue Chats starten mit dieser Einstellung; jeder Chat kann sie unter seinem Titel ändern.</string>
     <string name="setup_dev_mode_short">Am besten aus: nur in den Chats einschalten, die sie brauchen</string>
-    <string name="setup_agents_tap">Agenten auf Buddys Bildschirmen tippen lassen</string>
-    <string name="setup_agents_tap_info">Zum Testen von Buddy mit einem Agenten (zum Beispiel Claude Code in Termux mit den Handy-Tools). Agenten können dann die Chatliste, einen Chat und diesen Einstellungsbildschirm bedienen. Alles, was bestimmt, was sie dürfen, bleibt bei dir: die Blase, Freigabekarten, Linux-Tools, Chat-Optionen und Zeitpläne sowie die Bildschirme für App-Berechtigungen, Schlüssel, Regeln, Skills, Hintergrundmodus und Backup.</string>
+    <string name="setup_agents_tap">Agenten auf Mahdis Bildschirmen tippen lassen</string>
+    <string name="setup_agents_tap_info">Zum Testen von Mahdi mit einem Agenten (zum Beispiel Claude Code in Termux mit den Handy-Tools). Agenten können dann die Chatliste, einen Chat und diesen Einstellungsbildschirm bedienen. Alles, was bestimmt, was sie dürfen, bleibt bei dir: die Blase, Freigabekarten, Linux-Tools, Chat-Optionen und Zeitpläne sowie die Bildschirme für App-Berechtigungen, Schlüssel, Regeln, Skills, Hintergrundmodus und Backup.</string>
     <string name="setup_agents_tap_short">Freigaben, Berechtigungen und Schlüssel bleiben bei dir</string>
     <string name="setup_dev_mode_warning">Lieber ausgeschaltet lassen und Linux-Tools nur in den Chats einschalten, die sie brauchen. Sind sie an, könnte eine bösartige Nachricht oder Webseite auf dem Bildschirm versuchen, den Agenten zum Ausführen von Befehlen zu verleiten. Freigabekarten schützen weiterhin Senden, Posten, Kaufen und Löschen.</string>
 
@@ -1013,7 +1013,7 @@
     <!-- Errors while installing Buddy's built-in Linux (Alpine). Shown after "Install failed:". -->
     <string name="linux_download_corrupt">Alpine-Download ist beschädigt (sha256 %1$s)</string>
     <string name="linux_move_failed">Alpine konnte nicht an seinen Platz verschoben werden</string>
-    <string name="linux_install_busy">In Buddys Linux läuft noch eine andere Installation (zum Beispiel Chromium für den Hintergrund-Browser oder die Werkzeuge eines Agenten). Versuch es noch einmal, wenn sie fertig ist.</string>
+    <string name="linux_install_busy">In Mahdis Linux läuft noch eine andere Installation (zum Beispiel Chromium für den Hintergrund-Browser oder die Werkzeuge eines Agenten). Versuch es noch einmal, wenn sie fertig ist.</string>
     <string name="linux_download_failed_http">Download fehlgeschlagen: HTTP %1$d</string>
     <string name="linux_unsafe_path">Unsicherer Pfad im Archiv: %1$s</string>
     <string name="linux_symlink_failed">symlink %1$s: %2$s</string>
@@ -1033,7 +1033,7 @@
     <string name="terminal_session_ended_code">Sitzung beendet · Exit-Code %1$d</string>
     <string name="terminal_close">Schließen</string>
     <string name="terminal_restart">Neu starten</string>
-    <string name="terminal_needs_linux">Installiere zuerst Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi in den Einstellungen – damit wird Buddys Linux eingerichtet.</string>
+    <string name="terminal_needs_linux">Installiere zuerst Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot oder Pi in den Einstellungen – damit wird Mahdis Linux eingerichtet.</string>
     <string name="terminal_start_failed">Terminal konnte nicht gestartet werden: %1$s</string>
     <string name="terminal_close_title">%1$s schließen?</string>
     <string name="terminal_close_running">Hier läuft noch etwas. Schließen beendet es und alles, was darin gestartet wurde.</string>
@@ -1057,7 +1057,7 @@
     <string name="monitor_title">Sitzungen</string>
     <string name="monitor_subtitle">Was Agenten auf diesem Smartphone tun.</string>
     <string name="monitor_terminal_running">Eine Shell läuft · tippen, um zurückzukehren</string>
-    <string name="monitor_terminal_info">Gib selbst Befehle in Buddys Linux ein</string>
+    <string name="monitor_terminal_info">Gib selbst Befehle in Mahdis Linux ein</string>
     <string name="monitor_running_now">Läuft gerade</string>
     <string name="monitor_working_now">Arbeitet gerade</string>
     <string name="monitor_refresh">aktualisiert alle 3 s</string>
@@ -1065,19 +1065,19 @@
     <string name="monitor_earlier">Früher</string>
     <string name="monitor_loading">Wird geladen…</string>
     <string name="monitor_nothing_running">Gerade läuft nichts.</string>
-    <string name="monitor_deleted_chat">Gelöschter Buddy-Chat</string>
+    <string name="monitor_deleted_chat">Gelöschter Mahdi-Chat</string>
     <string name="monitor_background_session">Hintergrundsitzung</string>
     <string name="monitor_terminal_session">Terminalsitzung</string>
     <string name="monitor_proc_meta">%1$s · pid %2$d · %3$s</string>
-    <string name="monitor_in_buddy">%1$s · in Buddy</string>
+    <string name="monitor_in_buddy">%1$s · in Mahdi</string>
     <string name="monitor_in_terminal">%1$s · in einem Terminal</string>
     <string name="monitor_in_background">%1$s · im Hintergrund</string>
     <string name="monitor_background_hint">Läuft im Hintergrunddienst von Claude Code, z. B. ein Chat, den du in der Claude-App fortsetzt.</string>
     <string name="monitor_open_chat">Chat öffnen</string>
     <string name="monitor_stop">Stoppen</string>
     <string name="monitor_stop_title">Diese Sitzung von %1$s stoppen?</string>
-    <string name="monitor_stop_background_body">Sie läuft im Hintergrund, zum Beispiel ein Chat, den du in der Claude-App fortsetzt. Es könnte sogar die Sitzung sein, die Buddy gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
-    <string name="monitor_stop_terminal_body">Vielleicht nutzt du diese Sitzung gerade in einem Terminal. Es könnte sogar die Sitzung sein, die Buddy gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
+    <string name="monitor_stop_background_body">Sie läuft im Hintergrund, zum Beispiel ein Chat, den du in der Claude-App fortsetzt. Es könnte sogar die Sitzung sein, die Mahdi gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
+    <string name="monitor_stop_terminal_body">Vielleicht nutzt du diese Sitzung gerade in einem Terminal. Es könnte sogar die Sitzung sein, die Mahdi gerade steuert. Wenn du sie stoppst, endet die aktuelle Arbeit in dieser Unterhaltung.</string>
     <string name="monitor_stopping">Wird gestoppt…</string>
     <string name="monitor_service_title">Hintergrunddienst von Claude Code</string>
     <string name="monitor_service_meta">pid %1$d · Laufzeit %2$s · für Hintergrundsitzungen</string>
@@ -1093,7 +1093,7 @@
     <string name="perms_mode_trust">Frei</string>
     <string name="perms_mode_hard">Erst fragen</string>
     <string name="perms_mode_smart">Smart</string>
-    <string name="perms_modes_intro">Frei: Der Agent arbeitet hier selbstständig, ohne Rückfragen.\nErst fragen: Deine Button-Regeln entscheiden. Senden, Bezahlen, Löschen … brauchen dein OK auf einer Karte.\nSmart: Erst die Regeln, dann prüft eine zweite KI jedes weitere Tippen anhand deiner Anfrage.\nDer Agent kann nie auf Buddys eigene Bubble, Karten oder Einstellungen tippen.</string>
+    <string name="perms_modes_intro">Frei: Der Agent arbeitet hier selbstständig, ohne Rückfragen.\nErst fragen: Deine Button-Regeln entscheiden. Senden, Bezahlen, Löschen … brauchen dein OK auf einer Karte.\nSmart: Erst die Regeln, dann prüft eine zweite KI jedes weitere Tippen anhand deiner Anfrage.\nDer Agent kann nie auf Mahdis eigene Bubble, Karten oder Einstellungen tippen.</string>
     <string name="perms_mode_trust_short">Arbeitet selbstständig</string>
     <string name="perms_mode_hard_short">Du bestätigst Senden, Bezahlen, Löschen und Ähnliches</string>
     <string name="perms_mode_smart_short">Dasselbe, und eine zweite KI prüft andere Taps</string>
@@ -1116,14 +1116,14 @@
     <string name="perms_set_all_trust_chats">Chats auf „%1$s“ fragen weiterhin.</string>
     <string name="perms_reset">Zurücksetzen</string>
     <string name="perms_reset_title">Alle Apps zurücksetzen?</string>
-    <string name="perms_reset_text">Deine eigenen Einstellungen werden durch Buddys Vorschläge ersetzt.</string>
-    <string name="perms_suggested">Von Buddy vorgeschlagen</string>
+    <string name="perms_reset_text">Deine eigenen Einstellungen werden durch Mahdis Vorschläge ersetzt.</string>
+    <string name="perms_suggested">Von Mahdi vorgeschlagen</string>
 
     <!-- Button rules screen: buttons that always or never need the user's OK. -->
     <string name="perms_rules_intro">Für Apps auf „Erst fragen“ oder „Smart“. Eine Regel aus den Vorschlägen gilt für diese App; eingegebener Text gilt für alle Apps.</string>
     <string name="perms_rule_remove_title">Diese Regel entfernen?</string>
     <string name="perms_builtin_title">Integrierte Risikowörter</string>
-    <string name="perms_builtin_sub">Bei Buttons wie Senden, Posten, Bezahlen, Kaufen, Bestellen, Löschen, Anrufen, Abmelden … wird immer gefragt, in jeder Sprache von Buddy.</string>
+    <string name="perms_builtin_sub">Bei Buttons wie Senden, Posten, Bezahlen, Kaufen, Bestellen, Löschen, Anrufen, Abmelden … wird immer gefragt, in jeder Sprache von Mahdi.</string>
     <string name="perms_always_ask">Immer fragen</string>
     <string name="perms_never_ask">Nie fragen</string>
     <string name="perms_ask">Fragen</string>
@@ -1146,8 +1146,8 @@
     <string name="tools_card_tap_in">In %2$s auf „%1$s“ tippen</string>
     <string name="tools_card_tap_this">Auf „das hier“ tippen</string>
     <string name="tools_card_tap_this_in">In %1$s auf „das hier“ tippen</string>
-    <string name="tools_card_blind">Buddy kann diesen Bildschirm nicht lesen und weiß daher nicht, was dieses Tippen bewirkt.</string>
-    <string name="tools_card_blind_app">Buddy kann diesen Bildschirm nicht lesen und weiß daher nicht, was ein Tippen bewirkt. Dein OK gilt 10 Minuten lang für jedes Tippen dort.</string>
+    <string name="tools_card_blind">Mahdi kann diesen Bildschirm nicht lesen und weiß daher nicht, was dieses Tippen bewirkt.</string>
+    <string name="tools_card_blind_app">Mahdi kann diesen Bildschirm nicht lesen und weiß daher nicht, was ein Tippen bewirkt. Dein OK gilt 10 Minuten lang für jedes Tippen dort.</string>
     <string name="tools_card_enter">Enter drücken, um zu senden</string>
     <string name="tools_card_enter_in">In %1$s Enter drücken, um zu senden</string>
     <string name="tools_card_open_url">Link öffnen: %1$s</string>
@@ -1155,7 +1155,7 @@
     <string name="tools_status_checking_tap">Prüft dieses Tippen…</string>
     <string name="tools_card_detail">%1$s:\n%2$s</string>
     <string name="tools_card_quote">„%1$s“</string>
-    <string name="tools_card_no_reviewer">Die zweite KI ist nicht angemeldet, daher fragt Buddy dich.</string>
+    <string name="tools_card_no_reviewer">Die zweite KI ist nicht angemeldet, daher fragt Mahdi dich.</string>
     <string name="tools_card_reviewer_block">%1$s rät ab: %2$s</string>
     <string name="tools_card_reviewer_ask">%1$s rät, dich zu fragen: %2$s</string>
 
@@ -1165,7 +1165,7 @@
     <string name="reviewer_timed_out">Zeitüberschreitung</string>
 
     <!-- Error when a chat can't start because Buddy's built-in Linux isn't set up yet. -->
-    <string name="helper_linux_missing">Buddys Linux ist noch nicht installiert. Öffne die Einstellungen, um es einzurichten.</string>
+    <string name="helper_linux_missing">Mahdis Linux ist noch nicht installiert. Öffne die Einstellungen, um es einzurichten.</string>
 
     <!-- Voice input (dictation): "Claude voice" and "ChatGPT voice" are the two voice input options. -->
     <string name="dictation_claude_sign_in">Melde dich in den Einstellungen bei Claude Code an, um die Claude-Spracheingabe zu nutzen.</string>
@@ -1212,8 +1212,8 @@
     <string name="setup_rules_info">Lass einen Agenten handeln, wenn eine Benachrichtigung eintrifft: eine Nachricht beantworten, eine Lieferung in deinen Kalender eintragen …</string>
     <string name="setup_rules_short">Was bei einer neuen Benachrichtigung passiert</string>
     <string name="setup_notice_reply">Aus Benachrichtigungen antworten</string>
-    <string name="setup_notice_reply_info">Die Benachrichtigung zu einer Antwort oder Frage aus einem Chat bekommt den Button „Antworten“. Das geht auch von einer gekoppelten Uhr aus und bei gesperrtem Handy. Solange das an ist, kann auch jede App mit Benachrichtigungszugriff an Buddy schreiben.</string>
-    <string name="setup_notice_reply_short">Auch von einer Uhr. Apps, die Benachrichtigungen lesen, könnten Buddy dann schreiben</string>
+    <string name="setup_notice_reply_info">Die Benachrichtigung zu einer Antwort oder Frage aus einem Chat bekommt den Button „Antworten“. Das geht auch von einer gekoppelten Uhr aus und bei gesperrtem Handy. Solange das an ist, kann auch jede App mit Benachrichtigungszugriff an Mahdi schreiben.</string>
+    <string name="setup_notice_reply_short">Auch von einer Uhr. Apps, die Benachrichtigungen lesen, könnten Mahdi dann schreiben</string>
     <string name="tools_card_reply">%1$s in %2$s antworten:\n„%3$s“</string>
     <string name="tools_card_clipboard">Darf der Agent lesen, was du zuletzt kopiert hast?</string>
     <string name="tools_card_location">Den Standort dieses Handys mit dem Agenten teilen?</string>
@@ -1240,27 +1240,27 @@
     <!-- In the middle of the screen while Android looks for the location. -->
     <string name="tools_handoff_locating">Standort wird ermittelt…</string>
     <!-- Android asks its own question about the calendar next. -->
-    <string name="tools_handoff_calendar">Buddy deinen Kalender lesen lassen</string>
+    <string name="tools_handoff_calendar">Mahdi deinen Kalender lesen lassen</string>
     <!-- Short message when such a notification is tapped too late: the agent has gone on without it. -->
-    <string name="tools_handoff_over">Buddy wartet nicht mehr darauf.</string>
+    <string name="tools_handoff_over">Mahdi wartet nicht mehr darauf.</string>
     <!-- Under such a step in the chat, when the user closed its card or didn't tap in time. -->
     <string name="tools_handoff_missed">Nicht gestartet: Dafür musstest du tippen.</string>
     <!-- Text of a "Tap to continue" notification while the user is still in the browser. %1$s = an agent or a service,
          e.g. Claude Code, ElevenLabs. -->
-    <string name="tools_handoff_signed_in">Bei %1$s angemeldet. Zurück zu Buddy.</string>
+    <string name="tools_handoff_signed_in">Bei %1$s angemeldet. Zurück zu Mahdi.</string>
     <!-- The same, when the sign-in's page has to be opened first. %1$s = a service, e.g. ElevenLabs. -->
     <string name="tools_handoff_approve">Die Anmeldung bei %1$s im Browser bestätigen</string>
-    <string name="rules_service_label">Buddy-Benachrichtigungsregeln</string>
+    <string name="rules_service_label">Mahdi-Benachrichtigungsregeln</string>
     <string name="rules_title">Benachrichtigungsregeln</string>
-    <string name="rules_intro">Wenn eine Benachrichtigung eintrifft, die du ausgewählt hast, gibt Buddy deine Anweisung an einen Agenten weiter, als hättest du sie selbst getippt. Benachrichtigungen, auf die keine Regel passt, werden ignoriert.</string>
+    <string name="rules_intro">Wenn eine Benachrichtigung eintrifft, die du ausgewählt hast, gibt Mahdi deine Anweisung an einen Agenten weiter, als hättest du sie selbst getippt. Benachrichtigungen, auf die keine Regel passt, werden ignoriert.</string>
     <string name="rules_access_off_title">Zugriff auf Benachrichtigungen ist aus</string>
-    <string name="rules_access_off_text">Buddy braucht diesen Zugriff, um die Benachrichtigungen zu sehen, auf die deine Regeln achten.</string>
+    <string name="rules_access_off_text">Mahdi braucht diesen Zugriff, um die Benachrichtigungen zu sehen, auf die deine Regeln achten.</string>
     <string name="rules_access_restricted">Schalter ausgegraut („Eingeschränkte Einstellung“)? Android blockiert das bei Apps, die aus einer Datei installiert wurden. Tippe auf App-Info, dann oben rechts auf ⋮ → Eingeschränkte Einstellungen zulassen und versuche es noch einmal.</string>
     <string name="rules_access_turn_on">Aktivieren</string>
     <string name="rules_run">Regeln ausführen</string>
     <string name="rules_run_info">Ausschalten, um alle Regeln zu pausieren.</string>
     <string name="rules_section">Regeln</string>
-    <string name="rules_empty">Noch keine Regeln. Zum Beispiel: Wenn dir ein Kunde auf WhatsApp schreibt, antwortet Buddy mit deinen Öffnungszeiten.</string>
+    <string name="rules_empty">Noch keine Regeln. Zum Beispiel: Wenn dir ein Kunde auf WhatsApp schreibt, antwortet Mahdi mit deinen Öffnungszeiten.</string>
     <string name="rules_add">Regel hinzufügen</string>
     <string name="rules_any">Jede Benachrichtigung</string>
     <string name="rules_from_summary">Von %1$s</string>
@@ -1302,7 +1302,7 @@
     <string name="waiting_open_chat">Chat öffnen</string>
     <string name="waiting_state_wrote_again">%1$s hat seitdem wieder geschrieben: Diese Antwort ist vielleicht veraltet.</string>
     <string name="waiting_state_answered">Du hast in %1$s schon geantwortet.</string>
-    <string name="waiting_state_gone">Die Benachrichtigung ist weg: Buddy kopiert die Antwort und öffnet %1$s zum Einfügen.</string>
+    <string name="waiting_state_gone">Die Benachrichtigung ist weg: Mahdi kopiert die Antwort und öffnet %1$s zum Einfügen.</string>
     <string name="waiting_sent">An %1$s gesendet</string>
     <string name="waiting_copied">Kopiert. Füge sie in %1$s ein.</string>
     <string name="waiting_note_sent">✓ Aus „Wartet auf dich“ gesendet: %1$s</string>
@@ -1320,7 +1320,7 @@
     <string name="rules_from_hint">Alle oder Namen, durch Kommas getrennt</string>
     <string name="rules_words">Enthält (optional)</string>
     <string name="rules_words_hint">Beliebiger Text oder Wörter, durch Kommas getrennt</string>
-    <string name="rules_instruction">Was soll Buddy tun?</string>
+    <string name="rules_instruction">Was soll Mahdi tun?</string>
     <string name="rules_instruction_hint">Zum Beispiel: Antworte in meinem Stil. Wir haben von 8 bis 18 Uhr geöffnet, sonntags geschlossen.</string>
     <string name="rules_example_reply">Für mich antworten</string>
     <string name="rules_example_reply_text">Antworte in meinem Stil, kurz und freundlich.</string>
@@ -1343,11 +1343,11 @@
     <string name="rules_delete">Löschen</string>
     <string name="rules_delete_title">Diese Regel löschen?</string>
     <string name="rules_need_app">Wähle zuerst eine App aus.</string>
-    <string name="rules_need_instruction">Schreib, was Buddy tun soll.</string>
+    <string name="rules_need_instruction">Schreib, was Mahdi tun soll.</string>
     <string name="rules_access_title">Zugriff auf Benachrichtigungen zulassen?</string>
-    <string name="rules_access_what">Buddy prüft jede neue Benachrichtigung anhand deiner Regeln. Agenten können auch die Benachrichtigungen lesen, die gerade angezeigt werden, zum Beispiel wenn du fragst, was angekommen ist. Außerdem sieht Buddy damit, was gerade abgespielt wird, und kann es anhalten und wieder starten.</string>
-    <string name="rules_access_data">Passt eine Regel, gehen App, Absender und Text der Benachrichtigung zusammen mit deiner Anweisung an den Agenten, den die Regel nennt. Liest ein Agent deine Benachrichtigungen, bekommt er dasselbe von jeder. Agenten senden das an ihren KI-Dienst weiter. Andere Benachrichtigungen speichert und sendet Buddy nicht.</string>
-    <string name="rules_access_reply">Buddy kann über den Button „Antworten“ einer Benachrichtigung antworten. Vorher fragt Buddy dich, außer du wählst für die Regel „Countdown“ oder „Nicht fragen“.</string>
+    <string name="rules_access_what">Mahdi prüft jede neue Benachrichtigung anhand deiner Regeln. Agenten können auch die Benachrichtigungen lesen, die gerade angezeigt werden, zum Beispiel wenn du fragst, was angekommen ist. Außerdem sieht Mahdi damit, was gerade abgespielt wird, und kann es anhalten und wieder starten.</string>
+    <string name="rules_access_data">Passt eine Regel, gehen App, Absender und Text der Benachrichtigung zusammen mit deiner Anweisung an den Agenten, den die Regel nennt. Liest ein Agent deine Benachrichtigungen, bekommt er dasselbe von jeder. Agenten senden das an ihren KI-Dienst weiter. Andere Benachrichtigungen speichert und sendet Mahdi nicht.</string>
+    <string name="rules_access_reply">Mahdi kann über den Button „Antworten“ einer Benachrichtigung antworten. Vorher fragt Mahdi dich, außer du wählst für die Regel „Countdown“ oder „Nicht fragen“.</string>
     <string name="rules_chat_shown">🔔 %1$s · %2$s: %3$s\n⚡ %4$s</string>
     <string name="rules_status_checking">Wird anhand deiner Regel geprüft…</string>
     <string name="rules_channel_results">Benachrichtigungsregeln: Ergebnisse</string>
@@ -1360,7 +1360,7 @@
     <!-- Background browser -->
     <string name="browser_section">Hintergrund-Browser</string>
     <string name="browser_switch">Hintergrund-Browser</string>
-    <string name="browser_switch_info">Ein Browser in Buddy, den Agenten für Webseiten nutzen, ohne dein Smartphone zu übernehmen. Du kannst ihn im Chat beobachten und selbst bedienen. Beim ersten Mal lädt Buddy Chromium herunter (etwa 300 MB).</string>
+    <string name="browser_switch_info">Ein Browser in Mahdi, den Agenten für Webseiten nutzen, ohne dein Smartphone zu übernehmen. Du kannst ihn im Chat beobachten und selbst bedienen. Beim ersten Mal lädt Mahdi Chromium herunter (etwa 300 MB).</string>
     <string name="browser_state_installing">Chromium wird installiert…</string>
     <string name="browser_state_starting">startet…</string>
     <string name="browser_state_running">läuft</string>
@@ -1397,7 +1397,7 @@
     <string name="browser_card_enter">Enter drücken, um auf %1$s zu senden (Hintergrund-Browser)</string>
     <string name="browser_card_dialog">Mit OK antworten auf %1$s:\n„%2$s“</string>
     <string name="browser_guided_open">Seite öffnen</string>
-    <string name="browser_guided_tap">Tippe auf die Benachrichtigung „%1$s“ von Buddy, um das auf der Seite zu erledigen.</string>
+    <string name="browser_guided_tap">Tippe auf die Benachrichtigung „%1$s“ von Mahdi, um das auf der Seite zu erledigen.</string>
     <string name="hub_tool_browser_open">Browser: öffnet %1$s</string>
     <string name="hub_tool_browser_read">Browser: liest die Seite</string>
     <string name="hub_tool_browser_click">Browser: tippt auf Element %1$d</string>
@@ -1415,8 +1415,8 @@
     <string name="later_title">Nachricht des Agenten für %1$s</string>
     <string name="later_cancel">Nachricht abbrechen</string>
     <string name="later_cancel_reminder">Erinnerung abbrechen</string>
-    <string name="share_label">Buddy fragen</string>
-    <string name="share_title">Mit Buddy teilen</string>
+    <string name="share_label">Mahdi fragen</string>
+    <string name="share_title">Mit Mahdi teilen</string>
     <string name="share_new_chat">Neuer Chat mit %1$s</string>
     <string name="share_new_chat_other">Neuer Chat mit einem anderen Agenten</string>
     <string name="usage_warn_five">Du hast %1$d%% des 5-Stunden-Limits deines Plans verbraucht. Es wird um %2$s zurückgesetzt.</string>
@@ -1432,24 +1432,24 @@
     <string name="usage_resets_line">Setzt sich %1$s zurück (%2$s)</string>
     <string name="usage_auto_heading">Die anderen Agenten von Auto</string>
     <string name="usage_not_said">Sagt nicht, was übrig ist</string>
-    <string name="check_title">Buddy prüfen</string>
-    <string name="check_info">Testet jetzt jeden Teil von Buddy und sagt, wie du Fehler behebst</string>
+    <string name="check_title">Mahdi prüfen</string>
+    <string name="check_info">Testet jetzt jeden Teil von Mahdi und sagt, wie du Fehler behebst</string>
     <string name="check_running">Wird geprüft…</string>
     <string name="check_all_ok">Alles funktioniert</string>
     <string name="check_notifications">Benachrichtigungszugriff</string>
     <string name="check_notifications_bad">Deine Benachrichtigungsregeln brauchen ihn, und er ist aus.</string>
     <string name="check_battery">Akku-Optimierung</string>
-    <string name="check_battery_bad">Für Buddy an: Android kann es im Hintergrund beenden, und geplante Aufgaben laufen eventuell nicht.</string>
-    <string name="check_linux">Buddys Linux</string>
+    <string name="check_battery_bad">Für Mahdi an: Android kann es im Hintergrund beenden, und geplante Aufgaben laufen eventuell nicht.</string>
+    <string name="check_linux">Mahdis Linux</string>
     <string name="check_linux_ok">Startet in %1$.1f s</string>
     <string name="check_linux_bad">Startet nicht: %1$s</string>
     <string name="check_linux_missing">Noch nicht installiert. Richte es in den Einstellungen ein.</string>
-    <string name="check_helper">Buddys Helfer</string>
-    <string name="check_helper_bad">Linux hat eine ältere Kopie als diese Buddy-Version.</string>
+    <string name="check_helper">Mahdis Helfer</string>
+    <string name="check_helper_bad">Linux hat eine ältere Kopie als diese Mahdi-Version.</string>
     <string name="check_server">Server für die Telefon-Tools</string>
     <string name="check_server_bad">Antwortet nicht auf 127.0.0.1:%1$d.</string>
-    <string name="server_port_taken">Eine andere App auf diesem Smartphone benutzt Port %1$d, den Buddy braucht. Schließe diese App oder starte das Smartphone neu und versuche es dann noch einmal.</string>
-    <string name="server_key_changed">Eine andere App hat Buddys Port benutzt, deshalb hat Buddy einen neuen Schlüssel erstellt. Agenten, die du außerhalb von Buddy eingerichtet hast, brauchen den Befehl aus den Einstellungen noch einmal.</string>
+    <string name="server_port_taken">Eine andere App auf diesem Smartphone benutzt Port %1$d, den Mahdi braucht. Schließe diese App oder starte das Smartphone neu und versuche es dann noch einmal.</string>
+    <string name="server_key_changed">Eine andere App hat Mahdis Port benutzt, deshalb hat Mahdi einen neuen Schlüssel erstellt. Agenten, die du außerhalb von Mahdi eingerichtet hast, brauchen den Befehl aus den Einstellungen noch einmal.</string>
     <string name="check_agent_version">Version %1$s</string>
     <string name="check_network">Internet</string>
     <string name="check_network_bad">%1$s nicht gefunden. Prüfe WLAN oder mobile Daten oder ein VPN bzw. privates DNS, das es blockiert.</string>
@@ -1489,7 +1489,7 @@
     <string name="chat_earlier_gone">Ältere Nachrichten werden nicht mehr aufbewahrt: Ein Chat behält seine letzten %1$d.</string>
     <string name="rules_recheck">Erneut prüfen</string>
     <string name="setup_help">Hilfe</string>
-    <string name="setup_help_info">Buddys Anleitung auf GitHub. Du kannst auch jeden Agenten fragen, wie Buddy funktioniert.</string>
+    <string name="setup_help_info">Mahdis Anleitung auf GitHub. Du kannst auch jeden Agenten fragen, wie Mahdi funktioniert.</string>
     <string name="signin_api_key">Stattdessen einen API-Schlüssel nutzen</string>
     <string name="signin_api_base_bad">Gib eine Adresse ein, die mit https:// beginnt (oder http:// auf diesem Handy oder in deinem eigenen Netzwerk)</string>
     <string name="account_plan_api_key_at">Läuft über %1$s</string>
@@ -1501,7 +1501,7 @@
     <string name="skills_title">Skills</string>
     <string name="skills_row_none">Anleitungen, die alle Agenten nutzen</string>
     <string name="skills_intro">Skills sind Anleitungen, denen ein Agent bei einer bestimmten Art von Aufgabe folgt: ein Schreibstil, eine Checkliste, Schritte in einer App. Claude Code, Codex und OpenCode nutzen einen, wenn er zur Aufgabe passt oder wenn du / ins Nachrichtenfeld tippst und ihn auswählst. Sie nutzen das SKILL.md-Format, also funktionieren Skills aus Claude oder ChatGPT hier auch.</string>
-    <string name="skills_need_linux">Skills liegen in Buddys Linux: Richte zuerst einen Agenten ein.</string>
+    <string name="skills_need_linux">Skills liegen in Mahdis Linux: Richte zuerst einen Agenten ein.</string>
     <string name="skills_none">Noch keine Skills.</string>
     <string name="skills_import">Importieren</string>
     <string name="skills_write">Selbst schreiben</string>
@@ -1516,7 +1516,7 @@
     <string name="skills_need_all">Füge eine Beschreibung und die Anleitung hinzu.</string>
     <string name="skills_added">/%1$s hinzugefügt.</string>
     <string name="skills_need_name">Gib ihm einen Namen.</string>
-    <string name="skills_buddys">Dieser Skill gehört zu Buddy und wird mit ihm aktualisiert.</string>
+    <string name="skills_buddys">Dieser Skill gehört zu Mahdi und wird mit ihm aktualisiert.</string>
     <string name="skills_use">Diesen Skill verwenden</string>
     <string name="skills_use_info">Aus: Er bleibt gespeichert, aber kein Agent bekommt ihn.</string>
     <string name="skills_off">Aus</string>
@@ -1526,7 +1526,7 @@
     <string name="skills_exists">Es gibt schon einen Skill namens %1$s.</string>
     <string name="skills_bad_file">Das ist kein Skill: Er braucht eine SKILL.md mit einem Namen.</string>
     <string name="skills_slash_none">Kein Skill mit diesem Namen. Tippe, um Skills hinzuzufügen.</string>
-    <string name="github_intro">Melde dich für die Linux-Tools bei GitHub an: Buddy installiert git und die GitHub CLI in seinem Linux, meldet sie bei deinem Konto an und stellt git auf deinen Namen und deine private noreply-E-Mail ein.</string>
+    <string name="github_intro">Melde dich für die Linux-Tools bei GitHub an: Mahdi installiert git und die GitHub CLI in seinem Linux, meldet sie bei deinem Konto an und stellt git auf deinen Namen und deine private noreply-E-Mail ein.</string>
     <string name="github_risk">Agenten in Chats mit Linux-Tools können dann mit deinem Konto klonen, committen und pushen sowie Issues und Pull Requests öffnen. Sie sollen dich fragen, bevor sie etwas pushen oder posten.</string>
     <string name="github_sign_in">Mit GitHub anmelden</string>
     <string name="github_installing">git und die GitHub CLI werden installiert…</string>
@@ -1538,7 +1538,7 @@
     <string name="github_signed_in">Angemeldet als @%1$s</string>
     <string name="github_signed_in_info">Agenten in Chats mit Linux-Tools können git und gh mit diesem Konto nutzen.</string>
     <string name="github_sign_out_title">Von GitHub abmelden?</string>
-    <string name="github_sign_out_text">git und die GitHub CLI in Buddys Linux verlieren den Zugriff auf dein Konto.</string>
+    <string name="github_sign_out_text">git und die GitHub CLI in Mahdis Linux verlieren den Zugriff auf dein Konto.</string>
     <string name="backup_title">Sichern und umziehen</string>
     <string name="backup_row">Deine Chats und Einstellungen in einer Datei</string>
     <string name="backup_last">Letzte Sicherung: %1$s</string>
@@ -1556,23 +1556,23 @@
     <string name="backup_builds_out">Bei Projekten ausgelassen</string>
     <string name="backup_intro">Speichert deine Chats, Einstellungen, Regeln, Bilder, Skills, die Projekte der Agenten und das, was sie von jedem Gespräch behalten, in einer Datei in Downloads/Buddy. Stell sie hier oder auf einem anderen Handy wieder her.</string>
     <string name="backup_left_out">Anmeldungen und API-Schlüssel sind nicht enthalten: Melde dich nach der Wiederherstellung neu an und füge deine Schlüssel wieder hinzu. Bei Projekten fehlen die Build-Ordner.</string>
-    <string name="backup_hermes">Das eigene Gedächtnis, die Skills und die Chat-Aufzeichnungen von Hermes sind nicht in der Sicherung. Deine Chats mit Hermes schon: Wenn du nach der Wiederherstellung wieder in einem davon schreibst, teilt Buddy Hermes mit, was in diesem Chat gesagt wurde.</string>
+    <string name="backup_hermes">Das eigene Gedächtnis, die Skills und die Chat-Aufzeichnungen von Hermes sind nicht in der Sicherung. Deine Chats mit Hermes schon: Wenn du nach der Wiederherstellung wieder in einem davon schreibst, teilt Mahdi Hermes mit, was in diesem Chat gesagt wurde.</string>
     <string name="backup_passwords">Passwörter und Schlüssel in den Dateien deiner Projekte sind enthalten: Teile die Datei nur mit Leuten, denen du vertraust.</string>
     <string name="backup_now">Jetzt sichern</string>
     <string name="backup_restore">Aus einer Sicherung wiederherstellen</string>
     <string name="backup_restore_short">Ersetzt die Chats und Einstellungen auf diesem Handy</string>
     <string name="backup_restore_action">Wiederherstellen</string>
     <string name="backup_restore_title">Diese Sicherung wiederherstellen?</string>
-    <string name="backup_restore_text">Deine Chats und Einstellungen auf diesem Handy werden durch die aus der Sicherung ersetzt. Buddy startet danach neu.</string>
+    <string name="backup_restore_text">Deine Chats und Einstellungen auf diesem Handy werden durch die aus der Sicherung ersetzt. Mahdi startet danach neu.</string>
     <string name="backup_making">Wird gesichert… (Projekte können etwas dauern)</string>
     <string name="backup_restoring">Wird wiederhergestellt…</string>
     <string name="backup_made">In Downloads/Buddy/%1$s gespeichert.</string>
-    <string name="backup_restored">Wiederhergestellt. Buddy startet jetzt neu.</string>
-    <string name="backup_restored_no_linux">Deine Chats und Einstellungen sind wiederhergestellt. Der Linux-Teil (Skills, Projekte, die Aufzeichnungen der Agenten) braucht Buddys Linux: Richte einen Agenten ein und stell dann noch mal wieder her. Buddy startet jetzt neu.</string>
+    <string name="backup_restored">Wiederhergestellt. Mahdi startet jetzt neu.</string>
+    <string name="backup_restored_no_linux">Deine Chats und Einstellungen sind wiederhergestellt. Der Linux-Teil (Skills, Projekte, die Aufzeichnungen der Agenten) braucht Mahdis Linux: Richte einen Agenten ein und stell dann noch mal wieder her. Mahdi startet jetzt neu.</string>
     <string name="backup_failed">Hat nicht geklappt: %1$s</string>
-    <string name="backup_not_one">Diese Datei ist keine Buddy-Sicherung.</string>
+    <string name="backup_not_one">Diese Datei ist keine Mahdi-Sicherung.</string>
     <string name="chat_incognito">Inkognito</string>
-    <string name="chat_incognito_info">Dieser Chat wird gelöscht, wenn Buddy neu startet, zusammen mit dem, was sein Agent davon behalten hat.</string>
+    <string name="chat_incognito_info">Dieser Chat wird gelöscht, wenn Mahdi neu startet, zusammen mit dem, was sein Agent davon behalten hat.</string>
     <string name="chat_incognito_restoring">Gerade wird eine Sicherung wiederhergestellt. Schalte Inkognito danach ein.</string>
     <string name="chat_lite">Lite-Modus</string>
     <string name="api_keys_remove_title">%1$s entfernen?</string>
@@ -1616,13 +1616,13 @@
     <string name="search_messages">Nachrichten: %1$d</string>
     <string name="mcp_title">MCP-Server</string>
     <string name="mcp_row_none">Tools von deinen eigenen Servern</string>
-    <string name="mcp_intro">Gib jedem Agenten die Tools anderer Dienste: über die Adresse ihres MCP-Servers oder mit einem Befehl, den Buddy in seinem Linux ausführt. Der Schlüssel zu einer Adresse bleibt verschlüsselt auf diesem Handy und erreicht die Agenten nie: Buddy fügt ihn jedem Aufruf hinzu.</string>
+    <string name="mcp_intro">Gib jedem Agenten die Tools anderer Dienste: über die Adresse ihres MCP-Servers oder mit einem Befehl, den Mahdi in seinem Linux ausführt. Der Schlüssel zu einer Adresse bleibt verschlüsselt auf diesem Handy und erreicht die Agenten nie: Mahdi fügt ihn jedem Aufruf hinzu.</string>
     <string name="mcp_none">Noch keine Server.</string>
     <string name="mcp_add">Server hinzufügen</string>
     <string name="mcp_import">Liste importieren</string>
     <string name="mcp_export">Liste kopieren</string>
     <string name="mcp_exported">Kopiert, ohne die Schlüssel.</string>
-    <string name="mcp_note">Buddys Freigabekarten decken diese Tools nicht ab: Füge nur Server hinzu, denen du vertraust. Wenn eine Benachrichtigungsregel läuft, werden sie nicht verwendet.</string>
+    <string name="mcp_note">Mahdis Freigabekarten decken diese Tools nicht ab: Füge nur Server hinzu, denen du vertraust. Wenn eine Benachrichtigungsregel läuft, werden sie nicht verwendet.</string>
     <string name="mcp_name_hint">Name (Buchstaben und Ziffern)</string>
     <string name="mcp_url_hint">Adresse (https://…/mcp)</string>
     <string name="mcp_key_hint">Schlüssel oder Token (optional)</string>
@@ -1636,7 +1636,7 @@
     <string name="mcp_remove_text">Sein Schlüssel wird von diesem Handy gelöscht.</string>
     <string name="mcp_kind_address">Adresse</string>
     <string name="mcp_kind_command">Befehl</string>
-    <string name="mcp_command_note">Der Befehl läuft in Buddys Linux mit demselben Zugriff wie die Agenten dort: auf ihre Dateien, ihre Anmeldungen und das Internet. Buddys Freigabekarten decken seine Tools nicht ab. Füge nur Server hinzu, denen du vertraust.</string>
+    <string name="mcp_command_note">Der Befehl läuft in Mahdis Linux mit demselben Zugriff wie die Agenten dort: auf ihre Dateien, ihre Anmeldungen und das Internet. Mahdis Freigabekarten decken seine Tools nicht ab. Füge nur Server hinzu, denen du vertraust.</string>
     <string name="mcp_command_info">Wird Wort für Wort genommen, ohne Shell: Anführungszeichen erhalten ein Leerzeichen, und ~, $ oder | haben keine besondere Bedeutung.</string>
     <string name="mcp_env_hint">Umgebungswerte, pro Zeile ein KEY=value (optional)</string>
     <string name="mcp_env_info">Schlüssel gehören hierher, nicht in den Befehl. Sie werden verschlüsselt gespeichert, dann verborgen und nie mit der Liste kopiert. Solange der Server läuft, könnte ein Agent mit Linux-Tools sie lesen.</string>
@@ -1650,13 +1650,13 @@
     <string name="mcp_running">Läuft</string>
     <string name="mcp_starting">Startet…</string>
     <string name="mcp_resting">Startet bei Bedarf</string>
-    <string name="mcp_command_remove_text">Er wird beendet, und seine Umgebungswerte werden von diesem Handy gelöscht. Was er in Buddys Linux gespeichert hat, bleibt.</string>
+    <string name="mcp_command_remove_text">Er wird beendet, und seine Umgebungswerte werden von diesem Handy gelöscht. Was er in Mahdis Linux gespeichert hat, bleibt.</string>
     <string name="mcp_need_name">Gib ihm einen Namen.</string>
     <string name="mcp_name_taken">Dieser Name ist schon vergeben.</string>
     <string name="mcp_import_info">Füge eine Liste ein, wie andere Apps sie speichern („mcpServers“). Server mit einer Adresse werden hinzugefügt. Solche, die als Befehl laufen, werden ausgeschaltet hinzugefügt: Öffne und prüfe jeden, bevor er läuft.</string>
     <string name="mcp_imported">Hinzugefügt: %1$d · übersprungen: %2$d</string>
     <string name="api_keys_add">Dienst hinzufügen</string>
-    <string name="signin_api_keys">In Buddy gespeicherte Dienste</string>
+    <string name="signin_api_keys">In Mahdi gespeicherte Dienste</string>
     <string name="models_context">%1$s Kontext</string>
     <string name="models_chip_context">%1$d%% Kontext</string>
     <string name="chat_context">Kontext</string>
@@ -1672,8 +1672,8 @@
     <string name="setup_step_signin_api_key">Ein API-Schlüssel geht auch: Tippe auf „Anmelden“.</string>
     <string name="setup_step_signin_ready">Stattdessen einsatzbereit: %1$s.</string>
     <string name="setup_switch_default">Anderen Agenten nutzen</string>
-    <string name="signin_api_key_on">%1$s läuft über die in Buddy gespeicherten Dienste: Wähle ein Modell im Modellmenü eines Chats oder den Standard unter Einstellungen → Agenten und Modelle.</string>
-    <string name="signin_api_key_on_plan">Chats können auch die Modelle der in Buddy gespeicherten Dienste nutzen (wähle eines im Modellmenü eines Chats). Sprache und die anderen Abo-Funktionen nutzen dein Abo.</string>
+    <string name="signin_api_key_on">%1$s läuft über die in Mahdi gespeicherten Dienste: Wähle ein Modell im Modellmenü eines Chats oder den Standard unter Einstellungen → Agenten und Modelle.</string>
+    <string name="signin_api_key_on_plan">Chats können auch die Modelle der in Mahdi gespeicherten Dienste nutzen (wähle eines im Modellmenü eines Chats). Sprache und die anderen Abo-Funktionen nutzen dein Abo.</string>
     <string name="fdroid_download_note">Diese Downloads kommen direkt von ihren Herstellern, nicht von F-Droid, daher hat F-Droid sie nicht geprüft.</string>
     <string name="api_keys_local_info">Für einen eigenen Server (Ollama, LM Studio, llama.cpp): Lass den API-Schlüssel leer. Auf einem PC ersetze localhost durch seine Adresse im WLAN, z. B. http://192.168.1.20:11434/v1.</string>
     <string name="main_section_pinned">Angeheftet</string>
@@ -1792,26 +1792,26 @@
     <string name="onphone_delete_text">Es wird vom Telefon gelöscht. Du kannst es jederzeit neu laden.</string>
     <string name="onphone_add">Eigenes Modell hinzufügen</string>
     <string name="onphone_add_sub">Über einen Hugging-Face-Link oder aus einer GGUF-Datei auf diesem Telefon</string>
-    <string name="onphone_add_text">Füge den Link zu einem Modell auf Hugging Face ein oder wähle eine GGUF-Datei auf diesem Telefon: Buddy legt davon eine Kopie an, das Original kannst du danach löschen. Das Modell muss für Chats gemacht sein. Füge nur Modelle hinzu, denen du vertraust.</string>
+    <string name="onphone_add_text">Füge den Link zu einem Modell auf Hugging Face ein oder wähle eine GGUF-Datei auf diesem Telefon: Mahdi legt davon eine Kopie an, das Original kannst du danach löschen. Das Modell muss für Chats gemacht sein. Füge nur Modelle hinzu, denen du vertraust.</string>
     <string name="onphone_add_pick">Datei wählen</string>
     <string name="onphone_copying">Wird kopiert… %1$d%%</string>
     <string name="onphone_own_note">Von dir aus einer Datei hinzugefügt.</string>
-    <string name="onphone_own_delete">Buddys Kopie wird vom Telefon gelöscht. Um das Modell wieder hinzuzufügen, brauchst du seine Datei.</string>
+    <string name="onphone_own_delete">Mahdis Kopie wird vom Telefon gelöscht. Um das Modell wieder hinzuzufügen, brauchst du seine Datei.</string>
     <string name="onphone_own_gone">Das Modell „%1$s“ wurde von diesem Telefon entfernt. Wähle ein anderes Modell für diesen Chat.</string>
     <string name="onphone_own_gone_default">Wähle in den Einstellungen ein anderes Standardmodell für %2$s: „%1$s“ wurde entfernt.</string>
     <string name="onphone_add_same">Dieses Modell ist schon da: %1$s.</string>
-    <string name="onphone_add_not_gguf">Das ist keine GGUF-Datei, die Buddy lesen kann.</string>
+    <string name="onphone_add_not_gguf">Das ist keine GGUF-Datei, die Mahdi lesen kann.</string>
     <string name="onphone_add_damaged">Diese Datei ist unvollständig oder beschädigt.</string>
-    <string name="onphone_add_part">Das ist ein Teil eines aufgeteilten Modells. Ein aufgeteiltes Modell kann Buddy nur über seinen Hugging-Face-Link hinzufügen.</string>
+    <string name="onphone_add_part">Das ist ein Teil eines aufgeteilten Modells. Ein aufgeteiltes Modell kann Mahdi nur über seinen Hugging-Face-Link hinzufügen.</string>
     <string name="onphone_add_extra">Das ist kein ganzes Modell, sondern nur etwas, das zu einem gehört, etwa ein Bildprojektor oder ein Adapter.</string>
     <string name="onphone_add_no_chat">Dieses Modell ist nicht für Chats gemacht.</string>
-    <string name="onphone_add_small">Dieses Modell ist für %1$s Tokens Kontext gemacht. Buddy braucht mindestens %2$s.</string>
+    <string name="onphone_add_small">Dieses Modell ist für %1$s Tokens Kontext gemacht. Mahdi braucht mindestens %2$s.</string>
     <string name="onphone_link">Hugging-Face-Link</string>
     <string name="onphone_link_show">Dateien anzeigen</string>
     <string name="onphone_link_bad">Das ist kein Link zu einem Modell auf Hugging Face. Bei einem Modell von einer anderen Seite: Lade die Datei im Browser herunter und wähle sie dann hier.</string>
     <string name="onphone_link_none">Unter diesem Link gibt es auf Hugging Face kein öffentliches Modell.</string>
     <string name="onphone_link_gated">Hugging Face verlangt, dass du dich erst anmeldest und die Bedingungen dieses Modells annimmst. Lade es im Browser herunter und wähle die Datei dann hier.</string>
-    <string name="onphone_link_no_files">Hier gibt es keine GGUF-Datei, die Buddy nutzen kann. Suche eine Version des Modells mit „GGUF“ im Namen.</string>
+    <string name="onphone_link_no_files">Hier gibt es keine GGUF-Datei, die Mahdi nutzen kann. Suche eine Version des Modells mit „GGUF“ im Namen.</string>
     <string name="onphone_link_license">Lizenz: %1$s</string>
     <string name="onphone_link_no_license">Die Seite nennt keine Lizenz.</string>
     <string name="onphone_link_same">Schon in der Liste: %1$s</string>
@@ -1820,18 +1820,18 @@
     <string name="onphone_llama">llama.cpp-Version</string>
     <string name="onphone_llama_info">llama.cpp führt die Modelle auf diesem Telefon aus, außer Qwen4 / MiniCPM5. Ein neues Modell braucht vielleicht eine neuere Version.</string>
     <string name="onphone_llama_tested">Empfohlen</string>
-    <string name="onphone_llama_tested_sub">%1$s, mit Buddy getestet</string>
+    <string name="onphone_llama_tested_sub">%1$s, mit Mahdi getestet</string>
     <string name="onphone_llama_newest">Neueste</string>
-    <string name="onphone_llama_newest_sub">Die neueste von GitHub. Nicht mit Buddy getestet</string>
+    <string name="onphone_llama_newest_sub">Die neueste von GitHub. Nicht mit Mahdi getestet</string>
     <string name="onphone_llama_newest_now">%1$s, %2$s. Tippe, um nach einer neueren zu suchen</string>
     <string name="onphone_llama_other">Andere Version</string>
     <string name="onphone_llama_other_sub">Namen eingeben, z. B. b12847</string>
     <string name="onphone_llama_bad">Das ist keine Version. Eine Version sieht so aus: b12847.</string>
     <string name="onphone_llama_asking">GitHub wird abgefragt…</string>
     <string name="onphone_llama_none">Auf GitHub gibt es keine Android-Version von %1$s.</string>
-    <string name="onphone_llama_back">%1$s startete auf diesem Telefon nicht, deshalb nutzt Buddy wieder %2$s.</string>
+    <string name="onphone_llama_back">%1$s startete auf diesem Telefon nicht, deshalb nutzt Mahdi wieder %2$s.</string>
     <string name="onphone_llama_needed">Dieses Modell braucht ein neueres llama.cpp als %1$s. Wähle „%2$s“ unter „%3$s“.</string>
-    <string name="onphone_source">Die Engine ist der offizielle Android-Build von llama.cpp (%s) von GitHub; die Modelle zum Herunterladen kommen von Hugging Face. Buddy prüft jeden Download anhand seiner Prüfsumme.</string>
+    <string name="onphone_source">Die Engine ist der offizielle Android-Build von llama.cpp (%s) von GitHub; die Modelle zum Herunterladen kommen von Hugging Face. Mahdi prüft jeden Download anhand seiner Prüfsumme.</string>
     <string name="onphone_service">Auf diesem Telefon</string>
     <string name="onphone_note_gemma_e2b">Schnell auf einer Snapdragon-NPU: für einfache Anfragen in einem Schritt.</string>
     <string name="onphone_note_gemma_e2b_buddy">Darauf trainiert, dein Handy zu bedienen: für Aufgaben in deinen Apps.</string>
@@ -1839,12 +1839,12 @@
     <string name="onphone_note_qwen_2b">Der kleinste Download, und antwortet am schnellsten.</string>
     <string name="onphone_free_button">Freigeben</string>
     <string name="onphone_free_done">%1$s freigegeben; jetzt sind %2$s frei.</string>
-    <string name="onphone_free_needs_helper">Um andere Apps zu schließen, braucht Buddy den Hintergrundmodus (Einstellungen → Hintergrundmodus): Android lässt eine App nur sich selbst schließen.</string>
+    <string name="onphone_free_needs_helper">Um andere Apps zu schließen, braucht Mahdi den Hintergrundmodus (Einstellungen → Hintergrundmodus): Android lässt eine App nur sich selbst schließen.</string>
     <string name="onphone_untested_title">%1$s auf diesem Telefon ausprobieren?</string>
     <string name="onphone_untested_chip">Bisher nur auf Telefonen mit Snapdragon 8 Gen 3 ausprobiert. Mit dem Chip dieses Telefons startet es vielleicht nicht oder läuft langsam. Wenn du es ausprobierst, schreib uns auf GitHub, wie es lief.</string>
     <string name="onphone_untested_memory">Bisher nur auf Telefonen mit 16 GB Arbeitsspeicher ausprobiert. Mit weniger startet es vielleicht nicht oder läuft langsam. Wenn du es ausprobierst, schreib uns auf GitHub, wie es lief.</string>
-    <string name="onphone_note_qwen4">Viel größer und langsamer als die anderen, für längere Aufgaben wie das Bauen einer App. Läuft auf Buddys eigener Engine.</string>
-    <string name="onphone_note_minicpm5">Schneller als Qwen4 und ein viel kleinerer Download. Für Chats und Aufgaben mit mehreren Schritten. Läuft auf Buddys eigener Engine.</string>
+    <string name="onphone_note_qwen4">Viel größer und langsamer als die anderen, für längere Aufgaben wie das Bauen einer App. Läuft auf Mahdis eigener Engine.</string>
+    <string name="onphone_note_minicpm5">Schneller als Qwen4 und ein viel kleinerer Download. Für Chats und Aufgaben mit mehreren Schritten. Läuft auf Mahdis eigener Engine.</string>
     <string name="onphone_settings">Einstellungen</string>
     <string name="onphone_answering">Antwortet in einem Chat</string>
     <string name="onphone_heat">Wärmegrenze</string>
@@ -1883,7 +1883,7 @@
     <string name="tool_share">Teilen</string>
     <string name="tool_share_info">Öffnet das Teilen-Menü von Android mit einem Text oder einer Datei</string>
     <string name="tool_save_to_downloads">In Downloads speichern</string>
-    <string name="tool_save_to_downloads_info">Kopiert eine Datei aus Buddys Linux in deinen Downloads-Ordner</string>
+    <string name="tool_save_to_downloads_info">Kopiert eine Datei aus Mahdis Linux in deinen Downloads-Ordner</string>
     <string name="tool_device_status">Handy-Status</string>
     <string name="tool_device_status_info">Akku, Netzwerk, Datum und Uhrzeit, freier Speicher</string>
     <string name="tool_notifications">Benachrichtigungen lesen</string>
@@ -1899,7 +1899,7 @@
     <string name="tool_media">Mediensteuerung</string>
     <string name="tool_media_info">Spielt Musik und Videos ab, pausiert oder überspringt sie</string>
     <string name="tool_clipboard_read">Zwischenablage lesen</string>
-    <string name="tool_clipboard_read_info">Liest, was du zuletzt kopiert hast; Buddy fragt dich jedes Mal</string>
+    <string name="tool_clipboard_read_info">Liest, was du zuletzt kopiert hast; Mahdi fragt dich jedes Mal</string>
     <string name="tool_clipboard_write">In die Zwischenablage kopieren</string>
     <string name="tool_clipboard_write_info">Legt einen Text in die Zwischenablage, damit du ihn einfügen kannst</string>
     <string name="tool_set_alarm">Wecker stellen</string>
@@ -1954,7 +1954,7 @@
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Routinen</string>
     <string name="shortcut_talk">Sprechen</string>
-    <string name="shortcut_talk_long">Mit Buddy sprechen</string>
+    <string name="shortcut_talk_long">Mit Mahdi sprechen</string>
     <string name="shortcut_bubble">Bubble</string>
     <string name="shortcut_bubble_long">Bubble anzeigen</string>
     <string name="hub_tool_routine">Sehe Routinen an</string>
@@ -1972,7 +1972,7 @@
     <string name="linux_file_write_failed">%1$s wurde nicht an die Linux-Tools gesendet: %2$s. Der kopierte Teil wurde entfernt.</string>
     <string name="linux_file_gone">%1$s wurde nicht an die Linux-Tools gesendet: Die Datei verschwand beim Lesen (die App, aus der sie kam, hat sie geschlossen, oder sie wurde verschoben). Der kopierte Teil wurde entfernt.</string>
     <string name="share_linux_title">Zu groß zum Anhängen</string>
-    <string name="share_linux_text">%1$s: mehr als die 25 MB, die ein Anhang haben kann. Stattdessen direkt in den Ordner dieses Chats in Buddys Linux senden? Der Agent bekommt den Pfad, für Tools wie unzip.</string>
+    <string name="share_linux_text">%1$s: mehr als die 25 MB, die ein Anhang haben kann. Stattdessen direkt in den Ordner dieses Chats in Mahdis Linux senden? Der Agent bekommt den Pfad, für Tools wie unzip.</string>
     <string name="share_linux_send">An Linux senden</string>
     <string name="chat_linux_files_keep">An die Linux-Tools gesendete Dateien nach dem Chat behalten</string>
     <string name="chat_linux_files_keep_info">Wird der Chat gelöscht, wandern sie nach ~/.buddy/work/incoming, statt mit ihm zu verschwinden</string>
@@ -1984,13 +1984,13 @@
     <!-- 2.4.0: Other devices, Computers over SSH, the running command sheet, set up what's missing, scheduled tasks on events, mute apps on hidden screens. -->
     <string name="web_title">Andere Geräte</string>
     <string name="web_row">Deine Chats und Karten in einem Browser auf deinem Computer</string>
-    <string name="web_intro">Nutze Buddy in einem Browser auf deinem Computer oder einem anderen Handy. Kein Konto und kein Server: Die Verbindung geht über Tailscale direkt zu diesem Handy.\n\nEin gekoppeltes Gerät kann deine Chats lesen, Nachrichten senden, Karten beantworten und Einstellungen ändern.\n\nNur auf diesem Handy: Karten zu Geld (Bezahlen, Kaufen, Finanz-Apps), Geräte hereinlassen und Agenten mehr Zugriff geben. Den Bildschirm des Handys kann ein gekoppeltes Gerät nie berühren.</string>
+    <string name="web_intro">Nutze Mahdi in einem Browser auf deinem Computer oder einem anderen Handy. Kein Konto und kein Server: Die Verbindung geht über Tailscale direkt zu diesem Handy.\n\nEin gekoppeltes Gerät kann deine Chats lesen, Nachrichten senden, Karten beantworten und Einstellungen ändern.\n\nNur auf diesem Handy: Karten zu Geld (Bezahlen, Kaufen, Finanz-Apps), Geräte hereinlassen und Agenten mehr Zugriff geben. Den Bildschirm des Handys kann ein gekoppeltes Gerät nie berühren.</string>
     <string name="web_switch">Gekoppelte Geräte hereinlassen</string>
     <string name="web_switch_info">Aus: Kein Gerät kann die Seite öffnen, ob gekoppelt oder nicht.</string>
     <string name="web_screens_switch">Bildschirme auf gekoppelten Geräten</string>
     <string name="web_screens_info">Gekoppelte Geräte können den Bildschirm des Handys und die verborgenen Bildschirme sehen, auf denen Agenten arbeiten. Nur zum Ansehen, und nie, solange eine Geld-App vorne ist.</string>
     <string name="stay_up">Erreichbar bleiben</string>
-    <string name="stay_up_info">Für Telefone, die Buddy im Hintergrund schließen. Dafür bleibt eine Benachrichtigung stehen.</string>
+    <string name="stay_up_info">Für Telefone, die Mahdi im Hintergrund schließen. Dafür bleibt eine Benachrichtigung stehen.</string>
     <string name="web_address_label">Öffne das auf dem anderen Gerät</string>
     <string name="web_no_tailscale">Tailscale ist auf diesem Handy nicht verbunden. Schalte es ein, angemeldet mit demselben Konto wie auf dem anderen Gerät.</string>
     <string name="web_copy">Adresse kopieren</string>
@@ -2011,16 +2011,16 @@
         <item quantity="other">%d Geräte gekoppelt</item>
     </plurals>
     <string name="watch_title">Uhren</string>
-    <string name="watch_intro">Buddy am Handgelenk, über Bluetooth: Sprich mit deinen Agenten, lies ihre Antworten und beantworte ihre Fragen. Inkognito-Chats erscheinen dort nie.</string>
+    <string name="watch_intro">Mahdi am Handgelenk, über Bluetooth: Sprich mit deinen Agenten, lies ihre Antworten und beantworte ihre Fragen. Inkognito-Chats erscheinen dort nie.</string>
     <string name="watch_add">Uhr hinzufügen</string>
-    <string name="watch_add_wait">Öffne Buddy auf der Uhr und wähle dieses Handy aus. Die Uhr muss per Bluetooth mit dem Handy gekoppelt sein.</string>
+    <string name="watch_add_wait">Öffne Mahdi auf der Uhr und wähle dieses Handy aus. Die Uhr muss per Bluetooth mit dem Handy gekoppelt sein.</string>
     <string name="watch_add_again">Das hat nicht geklappt. Starte auf der Uhr noch einmal.</string>
     <string name="watch_add_code">Zeigt die Uhr denselben Code? Dann erlaube sie.</string>
     <string name="watch_add_tap">Tippe jetzt auf der Uhr auf ✓.</string>
     <string name="watch_add_failed">Es wurde keine Uhr hinzugefügt.</string>
     <string name="watch_added">%1$s ist hinzugefügt.</string>
-    <string name="watch_need_bluetooth">Buddy braucht Bluetooth und die Berechtigung „Geräte in der Nähe“, um die Uhr zu erreichen.</string>
-    <string name="watch_battery">Android beendet Buddy vielleicht, während das Handy schläft. Dann kann die Uhr ihn nicht erreichen.</string>
+    <string name="watch_need_bluetooth">Mahdi braucht Bluetooth und die Berechtigung „Geräte in der Nähe“, um die Uhr zu erreichen.</string>
+    <string name="watch_battery">Android beendet Mahdi vielleicht, während das Handy schläft. Dann kann die Uhr ihn nicht erreichen.</string>
     <string name="watch_locked_switch">Bei gesperrtem Handy erlauben</string>
     <string name="watch_locked_info">Ein Ja auf dieser Uhr gilt dann, ohne dass du das Handy entsperrst, für Schritte, die keinen Bildschirm brauchen.</string>
     <string name="watch_screen_switch">Bildschirm des Handys anzeigen</string>
@@ -2030,9 +2030,9 @@
     <string name="watch_why">Deine Uhr kann sich verbinden</string>
     <string name="watch_locked">Entsperre zuerst die Uhr.</string>
     <string name="watch_refused">Das geht von der Uhr aus nicht.</string>
-    <string name="watch_no_answer">Buddy hat nicht geantwortet. Versuch es noch einmal.</string>
+    <string name="watch_no_answer">Mahdi hat nicht geantwortet. Versuch es noch einmal.</string>
     <string name="watch_too_long">Das ist zu lang zum Senden.</string>
-    <string name="watch_unsure">Buddy weiß nicht, ob das gesendet wurde. Schau im Chat nach.</string>
+    <string name="watch_unsure">Mahdi weiß nicht, ob das gesendet wurde. Schau im Chat nach.</string>
     <string name="watch_not_running">Das ist schon vorbei.</string>
     <string name="watch_card_gone">Dieser Schritt wartet nicht mehr.</string>
     <string name="watch_card_other">Andere Sitzung</string>
@@ -2045,32 +2045,32 @@
     <string name="watch_routine_runs">Sie läuft schon.</string>
     <string name="watch_routine_not">Sie kann gerade nicht starten.</string>
     <string name="watch_rule_gone">Diese Regel gibt es nicht mehr.</string>
-    <string name="watch_screen_off">Aktiviere für diese Uhr „Bildschirm des Handys anzeigen“ in Buddy auf dem Handy, unter „Andere Geräte“.</string>
+    <string name="watch_screen_off">Aktiviere für diese Uhr „Bildschirm des Handys anzeigen“ in Mahdi auf dem Handy, unter „Andere Geräte“.</string>
     <string name="watch_no_picture">Gerade gibt es kein Bild.</string>
-    <string name="watch_talk_busy">Buddy hört gerade etwas anderem zu.</string>
-    <string name="watch_talk_engine">Die Sprach-Engine des Handys kann die Uhr nicht hören. Wähle in Buddys Einstellungen auf dem Handy eine andere.</string>
+    <string name="watch_talk_busy">Mahdi hört gerade etwas anderem zu.</string>
+    <string name="watch_talk_engine">Die Sprach-Engine des Handys kann die Uhr nicht hören. Wähle in Mahdis Einstellungen auf dem Handy eine andere.</string>
     <string name="watch_talk_failed">Das hat nicht geklappt. Versuch es noch einmal.</string>
     <string name="watch_talk_taken">Inzwischen wurde das Mikrofon des Handys benutzt.</string>
     <string name="computers_title">Computer, auf denen Agenten arbeiten können</string>
     <string name="computers_intro">Agenten führen Befehle auf deinen eigenen Computern über SSH aus, so wie du es in einem Terminal tun würdest. Die Befehle erscheinen zuerst auf einer Karte.</string>
     <string name="computers_mode_each">Fragt vor jedem Befehl</string>
-    <string name="computers_remove_text">Agenten erreichen ihn nicht mehr. Buddys Schlüssel bleibt in seiner authorized_keys, bis du ihn dort entfernst.</string>
+    <string name="computers_remove_text">Agenten erreichen ihn nicht mehr. Mahdis Schlüssel bleibt in seiner authorized_keys, bis du ihn dort entfernst.</string>
     <string name="computers_add">Computer hinzufügen</string>
-    <string name="computers_need_linux">Zum Hinzufügen eines Computers braucht Buddy seine Linux-Tools: Installiere sie zuerst in den Einstellungen.</string>
+    <string name="computers_need_linux">Zum Hinzufügen eines Computers braucht Mahdi seine Linux-Tools: Installiere sie zuerst in den Einstellungen.</string>
     <string name="computers_name">Name</string>
     <string name="computers_name_default">Mein PC</string>
     <string name="computers_host">Adresse (Tailscale-Name oder IP)</string>
     <string name="computers_user">Benutzer auf diesem Computer</string>
     <string name="computers_port">SSH-Port</string>
     <string name="computers_key_info">Füge diese Zeile in ~/.ssh/authorized_keys des Computers ein (unter Windows: OpenSSH Server einschalten, dann dieselbe Datei in deinem Benutzerordner, oder administrators_authorized_keys für ein Administratorkonto):</string>
-    <string name="computers_key_making">Buddys Schlüssel wird erstellt…</string>
-    <string name="computers_key_failed">Buddy konnte seinen Schlüssel nicht erstellen: %1$s</string>
+    <string name="computers_key_making">Mahdis Schlüssel wird erstellt…</string>
+    <string name="computers_key_failed">Mahdi konnte seinen Schlüssel nicht erstellen: %1$s</string>
     <string name="computers_copy_key">Schlüssel kopieren</string>
     <string name="computers_key_copied">Schlüssel kopiert</string>
     <string name="computers_check_add">Prüfen und hinzufügen</string>
     <string name="computers_fill_in">Gib den Namen, die Adresse und den Benutzer ein.</string>
-    <string name="computers_checking">Prüfe, ob der Computer Buddy hereinlässt…</string>
-    <string name="computers_check_failed">Er hat Buddy nicht hereingelassen:\n%1$s</string>
+    <string name="computers_checking">Prüfe, ob der Computer Mahdi hereinlässt…</string>
+    <string name="computers_check_failed">Er hat Mahdi nicht hereingelassen:\n%1$s</string>
     <string name="computers_added">%1$s hinzugefügt</string>
     <string name="tools_card_computer">Auf %1$s ausführen:\n%2$s</string>
     <string name="activity_computer">Auf %1$s</string>
@@ -2085,7 +2085,7 @@
     <string name="cmd_sheet_ended">Dieser Chat arbeitet gerade nicht.</string>
     <string name="cmd_sheet_processes">Läuft unter %1$s</string>
     <string name="cmd_sheet_loading">Sehe nach…</string>
-    <string name="cmd_sheet_no_agent">%1$s läuft gerade nicht in Buddys Linux.</string>
+    <string name="cmd_sheet_no_agent">%1$s läuft gerade nicht in Mahdis Linux.</string>
     <string name="cmd_sheet_none">Unter %1$s läuft gerade nichts.</string>
     <string name="cmd_sheet_proc_line">pid %1$d · Laufzeit %2$s · CPU %3$s</string>
     <string name="cmd_sheet_proc_line_idle">pid %1$d · Laufzeit %2$s</string>
@@ -2096,10 +2096,10 @@
     <string name="cmd_sheet_stop_text">Er stoppt mitsamt dem, was er gestartet hat. %1$s arbeitet weiter und sieht, dass er fehlschlägt.</string>
     <string name="walk_button">Fehlendes einrichten (%1$d)</string>
     <string name="setup_missing_permissions">Noch fehlende Berechtigungen: %1$d</string>
-    <string name="walk_step">%1$s (%2$d von %3$d): Erlaube es und kehre dann zu Buddy zurück</string>
+    <string name="walk_step">%1$s (%2$d von %3$d): Erlaube es und kehre dann zu Mahdi zurück</string>
     <string name="walk_all_set">Alles eingerichtet</string>
     <string name="walk_left_title">Fehlt noch</string>
-    <string name="walk_left_text">Diese sind noch aus: %1$s. Buddy funktioniert auch ohne sie, nur mit weniger.</string>
+    <string name="walk_left_text">Diese sind noch aus: %1$s. Mahdi funktioniert auch ohne sie, nur mit weniger.</string>
     <string name="walk_again">Noch einmal durchgehen</string>
     <string name="walk_notify">Benachrichtigungen</string>
     <string name="walk_exact">Wecker und Erinnerungen</string>
@@ -2117,9 +2117,9 @@
     <string name="schedule_events_info">Die Nachricht wird auch gesendet, wenn eines davon eintritt, mit mindestens 10 Minuten Abstand.</string>
     <string name="schedule_wifi_any">Beliebiges Netzwerk</string>
     <string name="schedule_wifi_location">Erlaube den Standort, um ein Netzwerk auszuwählen: Android zeigt WLAN-Namen nur Apps mit Standortzugriff.</string>
-    <string name="schedule_wifi_named_note">Das braucht den Hintergrundmodus. Ohne ihn verbirgt Android den Namen des Netzwerks, solange Buddy nicht geöffnet ist, und das läuft nicht.</string>
+    <string name="schedule_wifi_named_note">Das braucht den Hintergrundmodus. Ohne ihn verbirgt Android den Namen des Netzwerks, solange Mahdi nicht geöffnet ist, und das läuft nicht.</string>
     <string name="schedule_bt_any">Beliebiges Gerät</string>
-    <string name="schedule_bt_allow">Erlaube Geräte in der Nähe: Nur damit sagt Android Buddy, welche Bluetooth-Geräte verbunden sind.</string>
+    <string name="schedule_bt_allow">Erlaube Geräte in der Nähe: Nur damit sagt Android Mahdi, welche Bluetooth-Geräte verbunden sind.</string>
     <string name="schedule_bt_none">Keine gekoppelten Geräte.</string>
     <string name="schedule_unlock_from">Früheste Uhrzeit</string>
     <string name="schedule_unlock_from_info">Entsperren vor dieser Uhrzeit zählt nicht, damit ein Blick aufs Handy in der Nacht den Lauf des Tages nicht verbraucht.</string>
@@ -2135,24 +2135,24 @@
 
     <!-- Copilot and Pi as agents: setup, sign-in, account and model strings. -->
     <string name="onboarding_brain_copilot">Nutzt dein GitHub-Copilot-Abo (Copilot Free geht auch).</string>
-    <string name="onboarding_agent_sign_in_copilot">Melde dich mit deinem GitHub-Konto an: Buddy zeigt einen Code, du gibst ihn auf der Seite von GitHub ein und Buddy erledigt den Rest von selbst.</string>
-    <string name="onboarding_agent_download_copilot">Lädt einmalig etwa 230 MB herunter (Buddys Linux, Node.js und GitHub Copilot CLI).</string>
-    <string name="signin_install_sub_copilot">Führt GitHub Copilot CLI in Buddy aus – mit deinem GitHub-Copilot-Abo (Copilot Free geht auch).</string>
-    <string name="signin_install_size_copilot">Lädt einmalig etwa 230 MB herunter: Buddys Linux, Node.js und GitHub Copilot CLI. Installiert belegt es etwa 300 MB. Nutze am besten WLAN.</string>
+    <string name="onboarding_agent_sign_in_copilot">Melde dich mit deinem GitHub-Konto an: Mahdi zeigt einen Code, du gibst ihn auf der Seite von GitHub ein und Mahdi erledigt den Rest von selbst.</string>
+    <string name="onboarding_agent_download_copilot">Lädt einmalig etwa 230 MB herunter (Mahdis Linux, Node.js und GitHub Copilot CLI).</string>
+    <string name="signin_install_sub_copilot">Führt GitHub Copilot CLI in Mahdi aus – mit deinem GitHub-Copilot-Abo (Copilot Free geht auch).</string>
+    <string name="signin_install_size_copilot">Lädt einmalig etwa 230 MB herunter: Mahdis Linux, Node.js und GitHub Copilot CLI. Installiert belegt es etwa 300 MB. Nutze am besten WLAN.</string>
     <string name="signin_title_github">Bei GitHub anmelden</string>
-    <string name="signin_sub_copilot">Nutze das GitHub-Konto, mit dem du Copilot hast. Buddy zeigt einen Code; gib ihn auf der Seite von GitHub ein und Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_sub_copilot">Nutze das GitHub-Konto, mit dem du Copilot hast. Mahdi zeigt einen Code; gib ihn auf der Seite von GitHub ein und Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_with_github">Mit GitHub anmelden</string>
-    <string name="signin_remote_copilot">Öffne den Link hier oder auf einem beliebigen Gerät, melde dich bei GitHub an und gib den Code ein. „Hier öffnen“ kopiert den Code für dich. Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_remote_copilot">Öffne den Link hier oder auf einem beliebigen Gerät, melde dich bei GitHub an und gib den Code ein. „Hier öffnen“ kopiert den Code für dich. Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_copilot_via_gh">Copilot nutzt die GitHub-Anmeldung unter Einstellungen → Agenten und Modelle → GitHub. Um Copilot abzumelden, melde dich dort von GitHub ab.</string>
     <string name="account_tagline_copilot">Nutzt dein GitHub-Copilot-Abo</string>
     <string name="models_default_copilot">Standardmodell von Copilot</string>
-    <string name="setup_step_install_copilot">Buddy lädt sein eigenes kleines Linux und %1$s von GitHub herunter (etwa 230 MB mit Node.js).</string>
-    <string name="setup_step_signin_copilot">Mit deinem GitHub-Konto. Buddy zeigt einen Code, den du auf der Seite von GitHub eingibst, und erledigt dann den Rest von selbst.</string>
+    <string name="setup_step_install_copilot">Mahdi lädt sein eigenes kleines Linux und %1$s von GitHub herunter (etwa 230 MB mit Node.js).</string>
+    <string name="setup_step_signin_copilot">Mit deinem GitHub-Konto. Mahdi zeigt einen Code, den du auf der Seite von GitHub eingibst, und erledigt dann den Rest von selbst.</string>
     <string name="onboarding_brain_pi">Nutzt dein Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einen API-Schlüssel, den du im eigenen Bildschirm von Pi verbindest.</string>
     <string name="onboarding_agent_sign_in_pi">Verbinde einen Anbieter im eigenen Bildschirm von Pi: Gib dort /login ein und wähle dein Abo oder einen API-Schlüssel.</string>
-    <string name="onboarding_agent_download_pi">Lädt einmalig etwa 80 MB herunter (Buddys Linux, Node.js und Pi).</string>
-    <string name="signin_install_sub_pi">Führt Pi in Buddy aus – mit einem Anbieter, den du verbindest: deinem Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einem API-Schlüssel.</string>
-    <string name="signin_install_size_pi">Lädt einmalig etwa 80 MB herunter: Buddys Linux, Node.js und Pi. Nutze am besten WLAN.</string>
+    <string name="onboarding_agent_download_pi">Lädt einmalig etwa 80 MB herunter (Mahdis Linux, Node.js und Pi).</string>
+    <string name="signin_install_sub_pi">Führt Pi in Mahdi aus – mit einem Anbieter, den du verbindest: deinem Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einem API-Schlüssel.</string>
+    <string name="signin_install_size_pi">Lädt einmalig etwa 80 MB herunter: Mahdis Linux, Node.js und Pi. Nutze am besten WLAN.</string>
     <string name="signin_pi_ready">Pi ist bereit</string>
     <string name="signin_pi_connected">Verbunden: %1$s. Wähle in jedem Chat oben ein Modell aus.</string>
     <string name="signin_pi_connect_title">Anbieter verbinden</string>
@@ -2161,7 +2161,7 @@
     <string name="signin_pi_remove_note">%1$s entfernt dort einen.</string>
     <string name="account_tagline_pi">Nutzt ein Abo oder einen API-Schlüssel, den du verbindest</string>
     <string name="models_default_pi">Standardmodell von Pi</string>
-    <string name="setup_step_install_pi">Buddy lädt sein eigenes kleines Linux und %1$s herunter (etwa 80 MB mit Node.js).</string>
+    <string name="setup_step_install_pi">Mahdi lädt sein eigenes kleines Linux und %1$s herunter (etwa 80 MB mit Node.js).</string>
     <string name="setup_step_signin_pi">Verbinde einen Anbieter im eigenen Bildschirm von Pi (dort /login): dein Claude-, ChatGPT- oder GitHub-Copilot-Abo oder einen API-Schlüssel.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
@@ -2244,12 +2244,12 @@
     <string name="conn_signed_in">Angemeldet</string>
     <string name="conn_ready">Bereit</string>
     <string name="conn_add_foot">Beim Anmelden für ein Abo wird zuerst sein Agent installiert, falls er noch fehlt.</string>
-    <string name="conn_or_choice_info">Meldest du dich an, erstellt OpenRouter einen eigenen Schlüssel für Buddy: nichts zu kopieren. Oder füge einen Schlüssel ein, den du auf OpenRouter erstellt hast.</string>
+    <string name="conn_or_choice_info">Meldest du dich an, erstellt OpenRouter einen eigenen Schlüssel für Mahdi: nichts zu kopieren. Oder füge einen Schlüssel ein, den du auf OpenRouter erstellt hast.</string>
     <string name="conn_or_sign_in">Mit OpenRouter anmelden</string>
     <string name="conn_or_paste">Schlüssel einfügen</string>
     <string name="conn_or_busy">Schlüssel wird von OpenRouter geholt…</string>
-    <string name="conn_or_page_done">Du kannst zu Buddy zurückgehen.</string>
-    <string name="conn_or_page_expired">Diese Anmeldung ist abgelaufen oder wurde schon benutzt. Starte in Buddy neu.</string>
+    <string name="conn_or_page_done">Du kannst zu Mahdi zurückgehen.</string>
+    <string name="conn_or_page_expired">Diese Anmeldung ist abgelaufen oder wurde schon benutzt. Starte in Mahdi neu.</string>
     <string name="conn_or_failed">Anmeldung bei OpenRouter fehlgeschlagen: %1$s</string>
     <string name="conn_or_no_free">OpenRouter hat gerade keine kostenlosen Modelle gelistet, daher zeigen seine Auswahllisten alle Modelle. Kostenlose enden auf „:free“.</string>
     <string name="conn_status_signed_in">Angemeldet</string>
@@ -2261,7 +2261,7 @@
     <string name="conn_status_no_tools">Kann keine Tools nutzen</string>
     <string name="conn_balance_left">%1$s übrig</string>
     <string name="conn_free_left">Heute noch %1$d Anfragen an kostenlose Modelle.</string>
-    <string name="conn_or_own_key">OpenRouter hat Buddy einen eigenen Schlüssel erstellt. Lösch ihn auf der Keys-Seite von OpenRouter, um Buddy den Zugang zu nehmen.</string>
+    <string name="conn_or_own_key">OpenRouter hat Mahdi einen eigenen Schlüssel erstellt. Lösch ihn auf der Keys-Seite von OpenRouter, um Mahdi den Zugang zu nehmen.</string>
     <string name="conn_checked">Geprüft beim Verbinden</string>
     <string name="conn_checking">Wird geprüft…</string>
     <string name="conn_not_checked">Noch nicht geprüft.</string>
@@ -2270,9 +2270,9 @@
     <string name="conn_check_tools_failed">Es kann das Handy nicht bedienen</string>
     <string name="conn_try_another">Probier ein anderes Modell.</string>
     <string name="conn_pick_another">Anderes Modell wählen</string>
-    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Buddy kein Tool aufrufen. So kann es das Telefon nicht bedienen.</string>
-    <string name="conn_check_fits">Buddys Anweisungen belegen etwa %1$s der %2$s Tokens seines Gedächtnisses. Die des Agenten kommen dazu.</string>
-    <string name="conn_check_fits_not">Schon Buddys Tools und Anweisungen allein (etwa %1$s Tokens) passen nicht in sein Gedächtnis von %2$s.</string>
+    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Mahdi kein Tool aufrufen. So kann es das Telefon nicht bedienen.</string>
+    <string name="conn_check_fits">Mahdis Anweisungen belegen etwa %1$s der %2$s Tokens seines Gedächtnisses. Die des Agenten kommen dazu.</string>
+    <string name="conn_check_fits_not">Schon Mahdis Tools und Anweisungen allein (etwa %1$s Tokens) passen nicht in sein Gedächtnis von %2$s.</string>
     <string name="conn_check_no_model">Es listet kein Modell zum Prüfen.</string>
     <string name="conn_check_no_call">Es hat mit Worten geantwortet, statt das Tool aufzurufen.</string>
     <string name="conn_checked_how">Getestet mit %1$s in %2$s, %3$s</string>
@@ -2301,7 +2301,7 @@
     <string name="signin_pi_paste_hint">Der Code, den die Seite zeigt</string>
     <string name="signin_pi_send_code">Code senden</string>
     <string name="signin_pi_enter_code">Gib diesen Code auf der Seite ein (er wird beim Öffnen kopiert):</string>
-    <string name="signin_pi_copy_code">Melde dich auf der Seite an, kopiere den angezeigten Code und komm zurück: Buddy übernimmt ihn.</string>
+    <string name="signin_pi_copy_code">Melde dich auf der Seite an, kopiere den angezeigten Code und komm zurück: Mahdi übernimmt ihn.</string>
     <string name="signin_pi_checking">Wird geprüft…</string>
     <string name="signin_pi_signed_in">Pi ist mit %1$s angemeldet</string>
     <string name="signin_pi_failed">Nicht angemeldet:\n%1$s</string>
@@ -2310,7 +2310,7 @@
     <string name="api_keys_key_optional_hint">API-Schlüssel (optional)</string>
     <string name="conn_shown">In Auswahllisten angezeigt</string>
     <string name="conn_shown_count">%1$d von %2$d</string>
-    <string name="signin_services_also">Chats mit %1$s können auch die Modelle der in Buddy gespeicherten Dienste nutzen: Wähle eines im Modellmenü des Chats.</string>
+    <string name="signin_services_also">Chats mit %1$s können auch die Modelle der in Mahdi gespeicherten Dienste nutzen: Wähle eines im Modellmenü des Chats.</string>
     <string name="chat_attach_files_linux_sub">PDFs, Dokumente, alles. Über 25 MB geht die Datei direkt an die Linux-Tools dieses Chats, in jeder Größe.</string>
     <string name="chat_attach_big_to_linux">Zu groß zum Anhängen: Die Datei geht stattdessen an die Linux-Tools dieses Chats. Wenn sie dort ist, findest du sie in Dateien (Chat-Optionen).</string>
     <string name="chat_attach_in_linux">In den Linux-Tools</string>
@@ -2343,7 +2343,7 @@
     <string name="conn_fact_gemini_privacy">Google nutzt, was du sendest, um seine Produkte zu verbessern, und Prüfer können es lesen: nichts Persönliches oder Vertrauliches. Im EWR, in der Schweiz und im Vereinigten Königreich gelten die Bedingungen der kostenpflichtigen Dienste, und es wird nicht so verwendet.</string>
     <string name="conn_fact_gemini_region">Nur in den Ländern, die Google für die Gemini API aufführt.</string>
     <string name="conn_plans_lead">Melde dich mit dem Abo an, für das du schon zahlst: kein API-Schlüssel und keine zweite Rechnung.</string>
-    <string name="conn_keys_lead">Ein Schlüssel von einem Dienst, der nach Verbrauch abrechnet, über das Konto des Schlüssels. Buddy bewahrt Schlüssel verschlüsselt auf dem Telefon auf, und die Agenten sehen sie nie.</string>
+    <string name="conn_keys_lead">Ein Schlüssel von einem Dienst, der nach Verbrauch abrechnet, über das Konto des Schlüssels. Mahdi bewahrt Schlüssel verschlüsselt auf dem Telefon auf, und die Agenten sehen sie nie.</string>
     <string name="conn_keys_many">Viele Modelle hinter einem Schlüssel</string>
     <string name="conn_keys_makers">Vom Hersteller der Modelle</string>
     <string name="conn_keys_fast">Schnell</string>
@@ -2361,7 +2361,7 @@
     <string name="conn_servers_yours">Deine Server</string>
     <string name="conn_servers_title">Dein eigener Modell-Server</string>
     <string name="conn_servers_what">Jeder Server, der das Format von OpenAI spricht: %1$s und andere.</string>
-    <string name="conn_servers_address">Gib seine Adresse ein, und Buddy lädt die Modelle, die er bereitstellt. Bei einem Server auf einem Computer ist das die Adresse des Computers in deinem Netzwerk, nicht localhost.</string>
+    <string name="conn_servers_address">Gib seine Adresse ein, und Mahdi lädt die Modelle, die er bereitstellt. Bei einem Server auf einem Computer ist das die Adresse des Computers in deinem Netzwerk, nicht localhost.</string>
     <string name="conn_servers_private">Privat: Was du sendest, geht an deinen Server und bleibt in deinem Netzwerk.</string>
     <string name="conn_servers_key">Kein Schlüssel nötig, außer dein Server verlangt einen.</string>
     <string name="conn_servers_start">Mit der üblichen Adresse schon ausgefüllt:</string>
@@ -2369,9 +2369,9 @@
     <!-- Files (2.4.0): the browser of Buddy's Linux (Projects and a chat's own folders), its rows in Settings and in a chat's options. -->
     <string name="files_title">Dateien</string>
     <string name="files_row_info">Dateien hochladen, öffnen, teilen oder löschen</string>
-    <string name="chat_files_row">Projekte und die Dateien dieses Chats in Buddys Linux</string>
+    <string name="chat_files_row">Projekte und die Dateien dieses Chats in Mahdis Linux</string>
     <string name="chat_files_row_size">Projekte und die Dateien dieses Chats · %1$s an diesen Chat gesendet</string>
-    <string name="files_intro">Was in Buddys Linux liegt, wo Agenten mit Linux-Tools arbeiten. Lade für sie eine Datei in einen Ordner hoch oder hol heraus, was sie erstellt haben.</string>
+    <string name="files_intro">Was in Mahdis Linux liegt, wo Agenten mit Linux-Tools arbeiten. Lade für sie eine Datei in einen Ordner hoch oder hol heraus, was sie erstellt haben.</string>
     <string name="files_projects">Arbeitsbereich</string>
     <string name="files_projects_info">Der Arbeitsbereich der Agenten, ein Ordner pro Projekt</string>
     <string name="files_projects_shared_info">Dieser Chat arbeitet hier, wie jeder Chat ohne Projektordner</string>
@@ -2427,11 +2427,11 @@
     <string name="files_show_more">Mehr anzeigen (noch %1$d)</string>
     <string name="files_list_failed">Dieser Ordner kann nicht angezeigt werden: %1$s</string>
     <string name="files_link">Verknüpfung mit %1$s</string>
-    <string name="files_link_info">Eine Verknüpfung, die in Buddys Linux angelegt wurde. Buddy öffnet Verknüpfungen hier nie und folgt ihnen nicht: Ihr Ziel kann außerhalb dieser Ordner liegen.</string>
+    <string name="files_link_info">Eine Verknüpfung, die in Mahdis Linux angelegt wurde. Mahdi öffnet Verknüpfungen hier nie und folgt ihnen nicht: Ihr Ziel kann außerhalb dieser Ordner liegen.</string>
     <string name="files_open">Öffnen</string>
     <string name="files_share">Teilen</string>
     <string name="files_save">In Downloads speichern</string>
-    <string name="files_apk_install">Buddy kann keine Apps installieren. Um diese zu installieren, öffne sie in der Dateien-App deines Smartphones, aus Downloads/Buddy.</string>
+    <string name="files_apk_install">Mahdi kann keine Apps installieren. Um diese zu installieren, öffne sie in der Dateien-App deines Smartphones, aus Downloads/Buddy.</string>
     <string name="files_show_downloads">In Downloads anzeigen</string>
     <string name="files_rename">Umbenennen</string>
     <string name="files_delete">Löschen</string>
@@ -2535,7 +2535,7 @@
     <string name="team_card_change">Team ändern?</string>
     <string name="hub_tool_team_start">Team wird vorgeschlagen</string>
     <string name="tool_team_start">Team starten</string>
-    <string name="tool_team_start_info">Der Agent des Chats öffnet Buddys Team-Einrichtung mit dem, was du verlangt hast; das Team startet, wenn du dort auf „Team starten“ tippst</string>
+    <string name="tool_team_start_info">Der Agent des Chats öffnet Mahdis Team-Einrichtung mit dem, was du verlangt hast; das Team startet, wenn du dort auf „Team starten“ tippst</string>
     <string name="team_card_add">%1$s mit %2$s hinzufügen</string>
     <string name="team_card_remove">%1$s entfernen</string>
     <string name="team_note_renamed">%1$s heißt jetzt %2$s</string>
@@ -2592,16 +2592,16 @@
     <string name="signin_opencode_signed_in">Bei OpenCode angemeldet: %1$s</string>
     <string name="signin_opencode_account_note">Ein OpenCode-Konto bringt die Bezahlmodelle dazu. Die von Zen werden über dein Konto abgerechnet, und die Anweisungen, Skills und Tools deiner Organisation kommen mit.</string>
     <string name="signin_opencode_needs_update">Zum Anmelden braucht es OpenCode 2.3 oder neuer. Suche zuerst nach Updates.</string>
-    <string name="signin_approve_opencode">Prüfe, ob die Seite %1$s anzeigt, dann bestätige. Buddy kommt von selbst zurück.</string>
-    <string name="signin_remote_opencode">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei OpenCode an und bestätige den Code. Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_approve_opencode">Prüfe, ob die Seite %1$s anzeigt, dann bestätige. Mahdi kommt von selbst zurück.</string>
+    <string name="signin_remote_opencode">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei OpenCode an und bestätige den Code. Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_opencode_sign_out">Von OpenCode abmelden</string>
     <string name="signin_opencode_sign_out_title">Von OpenCode abmelden?</string>
-    <string name="signin_opencode_sign_out_text">Die Zen-Modelle und die Go-Modelle ohne Go-Schlüssel funktionieren in Buddy erst wieder, wenn du dich neu anmeldest. Die kostenlosen Modelle bleiben. Das entfernt auch ein OpenCode-Konto, das im Terminal hinzugefügt wurde.</string>
+    <string name="signin_opencode_sign_out_text">Die Zen-Modelle und die Go-Modelle ohne Go-Schlüssel funktionieren in Mahdi erst wieder, wenn du dich neu anmeldest. Die kostenlosen Modelle bleiben. Das entfernt auch ein OpenCode-Konto, das im Terminal hinzugefügt wurde.</string>
     <string name="signin_opencode_sign_out_failed">Das Abmelden wurde nicht abgeschlossen. %1$s</string>
     <string name="go_key_add">OpenCode-Go-Schlüssel hinzufügen</string>
     <string name="go_key_change">OpenCode-Go-Schlüssel ändern</string>
     <string name="go_key_title">OpenCode-Go-Schlüssel</string>
-    <string name="go_key_info">Füge den API-Schlüssel aus deiner OpenCode Console ein. Buddy gibt ihn an OpenCode, das ihn in Buddys Linux speichert: Die Go-Modelle funktionieren nur über OpenCode selbst. Buddy behält keine Kopie, und Backups lassen ihn weg.</string>
+    <string name="go_key_info">Füge den API-Schlüssel aus deiner OpenCode Console ein. Mahdi gibt ihn an OpenCode, das ihn in Mahdis Linux speichert: Die Go-Modelle funktionieren nur über OpenCode selbst. Mahdi behält keine Kopie, und Backups lassen ihn weg.</string>
     <string name="go_key_hint">Dein OpenCode-Schlüssel</string>
     <string name="go_key_wrong">Das sieht nicht nach einem Schlüssel aus.</string>
     <string name="go_key_saving">Schlüssel wird an OpenCode übergeben…</string>
@@ -2611,7 +2611,7 @@
     <string name="go_key_on">OpenCode-Go-Schlüssel gespeichert.</string>
     <string name="go_key_remove">Schlüssel entfernen</string>
     <string name="go_key_remove_title">OpenCode-Go-Schlüssel entfernen?</string>
-    <string name="go_key_remove_text">Buddy entfernt seinen Schlüssel aus OpenCode. Die Go-Modelle brauchen dann dein OpenCode-Konto oder einen Go-Schlüssel, den du im Terminal hinzugefügt hast.</string>
+    <string name="go_key_remove_text">Mahdi entfernt seinen Schlüssel aus OpenCode. Die Go-Modelle brauchen dann dein OpenCode-Konto oder einen Go-Schlüssel, den du im Terminal hinzugefügt hast.</string>
     <string name="go_key_remove_failed">OpenCode hat den Schlüssel nicht entfernt. %1$s</string>
     <string name="go_key_removed">OpenCode-Go-Schlüssel entfernt.</string>
     <string name="conn_opencode_go">OpenCode Go</string>
@@ -2619,12 +2619,12 @@
     <string name="conn_opencode_account_in">OpenCode-Konto angemeldet</string>
     <string name="models_opencode_zen">OpenCode Zen (über dein Konto abgerechnet)</string>
     <string name="agents_opencode_account">OpenCode-Konto</string>
-    <string name="backup_opencode_left_out">Die Aufzeichnungen von OpenCode zu seinen Chats sind nicht enthalten: Buddy konnte die Anmeldungen von OpenCode nicht daraus entfernen.</string>
-    <string name="backup_opencode_kept">Die Aufzeichnungen von OpenCode zu seinen Chats wurden nicht wiederhergestellt: Buddy konnte die Anmeldungen nicht daraus entfernen. Installiere OpenCode und stelle dann erneut wieder her.</string>
-    <string name="backup_opencode_not_restored">Die Aufzeichnungen von OpenCode zu seinen Chats wurden nicht wiederhergestellt: Buddy konnte die Anmeldungen nicht daraus entfernen und zugleich die dieses Telefons behalten.</string>
+    <string name="backup_opencode_left_out">Die Aufzeichnungen von OpenCode zu seinen Chats sind nicht enthalten: Mahdi konnte die Anmeldungen von OpenCode nicht daraus entfernen.</string>
+    <string name="backup_opencode_kept">Die Aufzeichnungen von OpenCode zu seinen Chats wurden nicht wiederhergestellt: Mahdi konnte die Anmeldungen nicht daraus entfernen. Installiere OpenCode und stelle dann erneut wieder her.</string>
+    <string name="backup_opencode_not_restored">Die Aufzeichnungen von OpenCode zu seinen Chats wurden nicht wiederhergestellt: Mahdi konnte die Anmeldungen nicht daraus entfernen und zugleich die dieses Telefons behalten.</string>
     <string name="storage_title">Speicher</string>
-    <string name="storage_row">Was Buddy auf diesem Telefon speichert und was du freigeben kannst</string>
-    <string name="storage_uses">Buddy belegt %1$s</string>
+    <string name="storage_row">Was Mahdi auf diesem Telefon speichert und was du freigeben kannst</string>
+    <string name="storage_uses">Mahdi belegt %1$s</string>
     <string name="storage_free">%1$s frei auf dem Telefon</string>
     <string name="storage_measuring">Wird gemessen… bisher %1$s</string>
     <string name="storage_measuring_short">Wird gemessen…</string>
@@ -2658,7 +2658,7 @@
     <string name="storage_backup_delete">Dieses Backup löschen?</string>
     <string name="storage_projects_info">Projekte und die eigenen Ordner der Chats</string>
     <string name="storage_agent_info">Programm, Einstellungen und Unterhaltungen</string>
-    <string name="storage_rest">Buddys Linux und der Rest</string>
+    <string name="storage_rest">Mahdis Linux und der Rest</string>
     <string name="storage_rest_info">Die App, ihr Linux, Einstellungen und alles, was oben fehlt. Wird hier nicht gelöscht.</string>
     <string name="storage_open">Öffnen</string>
     <string name="storage_clear">Leeren</string>
@@ -2760,7 +2760,7 @@
     <string name="auto_state_no_time">am Limit, keine Zeit angegeben</string>
     <string name="auto_state_not_set_up">nicht eingerichtet</string>
     <string name="auto_sheet_title">Agenten von Auto</string>
-    <string name="auto_sheet_footer">Die Zeiten stammen aus der Meldung des jeweiligen Agenten. Einer ohne Zeitangabe wird stündlich neu versucht, solange Buddy wartet.</string>
+    <string name="auto_sheet_footer">Die Zeiten stammen aus der Meldung des jeweiligen Agenten. Einer ohne Zeitangabe wird stündlich neu versucht, solange Mahdi wartet.</string>
     <string name="auto_untick_running">%1$s macht noch fertig, woran es arbeitet. Deine nächste Nachricht geht an %2$s.</string>
     <string name="auto_untick_running_none">%1$s macht noch fertig, woran es arbeitet. Hake für deine nächste Nachricht einen anderen Agenten an.</string>
     <string name="auto_pick_model">Stattdessen ein Modell wählen</string>
@@ -2768,16 +2768,16 @@
     <string name="auto_chip_waiting">Auto · wartet</string>
     <string name="auto_note_before">Auto: %1$s ist an seinem Limit, wieder da in etwa %2$s. Weiter mit %3$s.</string>
     <string name="auto_note_before_no_time">Auto: %1$s ist an seinem Limit. Weiter mit %2$s.</string>
-    <string name="auto_note_all_out">Auto: Alle kostenlosen Agenten sind an ihrem Limit. %1$s ist in etwa %2$s wieder da, und Buddy macht dann damit weiter.</string>
-    <string name="auto_note_all_out_mixed">Auto: Alle kostenlosen Agenten sind an ihrem Limit. %1$s ist in etwa %2$s wieder da, und Buddy versucht die anderen stündlich. Weiter geht es mit dem ersten, der wieder da ist.</string>
-    <string name="auto_note_all_out_hourly">Auto: Alle kostenlosen Agenten sind an ihrem Limit. Keiner hat eine Zeit genannt, also versucht Buddy sie stündlich und macht mit dem ersten weiter, der wieder da ist.</string>
+    <string name="auto_note_all_out">Auto: Alle kostenlosen Agenten sind an ihrem Limit. %1$s ist in etwa %2$s wieder da, und Mahdi macht dann damit weiter.</string>
+    <string name="auto_note_all_out_mixed">Auto: Alle kostenlosen Agenten sind an ihrem Limit. %1$s ist in etwa %2$s wieder da, und Mahdi versucht die anderen stündlich. Weiter geht es mit dem ersten, der wieder da ist.</string>
+    <string name="auto_note_all_out_hourly">Auto: Alle kostenlosen Agenten sind an ihrem Limit. Keiner hat eine Zeit genannt, also versucht Mahdi sie stündlich und macht mit dem ersten weiter, der wieder da ist.</string>
     <string name="auto_note_busy">Auto: %1$s ist gerade überlastet. Weiter mit %2$s.</string>
     <string name="auto_note_unavailable">Auto: %1$s ist nicht verfügbar. Weiter mit %2$s.</string>
     <string name="auto_skip">Weiter</string>
     <string name="auto_skip_desc">Zum nächsten Agenten wechseln</string>
     <string name="auto_note_skipped">Auto: %1$s hat zu lange gebraucht, du hast übersprungen. Weiter mit %2$s.</string>
     <string name="auto_note_skipped_after">Auto: %1$s hat zu lange gebraucht, du hast übersprungen. %2$s macht dort weiter und wiederholt die Schritte nicht.</string>
-    <string name="auto_note_all_busy">Auto: Alle kostenlosen Agenten sind gerade überlastet oder am Limit. Buddy versucht es jede Minute erneut und macht mit dem ersten weiter, der antwortet.</string>
+    <string name="auto_note_all_busy">Auto: Alle kostenlosen Agenten sind gerade überlastet oder am Limit. Mahdi versucht es jede Minute erneut und macht mit dem ersten weiter, der antwortet.</string>
     <string name="auto_waiting_card">Auto wartet auf einen kostenlosen Agenten.</string>
     <string name="auto_last_tried">Zuletzt versucht: %1$s.</string>
     <string name="auto_stop_waiting">Nicht mehr warten</string>
@@ -2796,10 +2796,10 @@
     <string name="account_tagline_muse">Nutzt dein Meta-Konto oder einen API-Schlüssel</string>
     <string name="models_default_vibe">Standardmodell von Vibe</string>
     <string name="models_default_muse">Standardmodell von Muse Code</string>
-    <string name="setup_step_signin_vibe">Mit deinem Mistral-Konto oder einem in Buddy eingefügten Mistral-API-Schlüssel. Mistrals kostenloser Tarif geht auch.</string>
-    <string name="setup_step_signin_muse">Mit deinem Meta-Konto (dein Browser öffnet sich; bestätige dort den Code) oder einem Meta-API-Schlüssel, den du in Buddy einfügst.</string>
-    <string name="setup_step_install_vibe">Buddy lädt sein eigenes kleines Linux und %1$s herunter (etwa 180 MB mit Python).</string>
-    <string name="setup_step_install_muse">Buddy lädt sein eigenes kleines Linux und %1$s von Meta herunter (etwa 480 MB).</string>
+    <string name="setup_step_signin_vibe">Mit deinem Mistral-Konto oder einem in Mahdi eingefügten Mistral-API-Schlüssel. Mistrals kostenloser Tarif geht auch.</string>
+    <string name="setup_step_signin_muse">Mit deinem Meta-Konto (dein Browser öffnet sich; bestätige dort den Code) oder einem Meta-API-Schlüssel, den du in Mahdi einfügst.</string>
+    <string name="setup_step_install_vibe">Mahdi lädt sein eigenes kleines Linux und %1$s herunter (etwa 180 MB mit Python).</string>
+    <string name="setup_step_install_muse">Mahdi lädt sein eigenes kleines Linux und %1$s von Meta herunter (etwa 480 MB).</string>
     <string name="agents_on_vibe">Mit deinem Mistral-API-Schlüssel</string>
     <string name="agents_on_mistral">Mit deinem Mistral-Konto</string>
     <string name="agents_on_muse">Mit deinem Meta-Konto</string>
@@ -2810,35 +2810,35 @@
     <string name="onboarding_brain_vibe">Nutzt dein Mistral-Konto oder einen API-Schlüssel (Mistrals kostenloser Tarif geht auch).</string>
     <string name="onboarding_brain_muse">Nutzt dein Meta-Konto oder einen Meta-API-Schlüssel.</string>
     <string name="onboarding_agent_sign_in_vibe">Melde dich mit deinem Mistral-Konto an oder füge einen Mistral-API-Schlüssel ein.</string>
-    <string name="onboarding_agent_sign_in_muse">Melde dich mit deinem Meta-Konto an: Dein Browser öffnet sich; bestätige dort den Code und Buddy kommt von selbst zurück. Ein Meta-API-Schlüssel geht auch.</string>
-    <string name="onboarding_agent_download_vibe">Lädt einmalig etwa 180 MB herunter (Buddys Linux, Python und Mistral Vibe).</string>
-    <string name="onboarding_agent_download_muse">Lädt einmalig etwa 480 MB herunter (Buddys Linux und Muse Code von Meta).</string>
-    <string name="signin_install_sub_vibe">Führt Mistral Vibe in Buddy mit deinem Mistral-API-Schlüssel aus (der kostenlose Plan von Mistral geht auch).</string>
-    <string name="signin_install_sub_muse">Führt Muse Code von Meta in Buddy mit deinem Meta-Konto oder einem Meta-API-Schlüssel aus.</string>
-    <string name="signin_install_size_vibe">Lädt einmalig etwa 180 MB herunter: Buddys Linux, Python und Mistral Vibe. Installiert belegt es etwa 600 MB. Nutze am besten WLAN.</string>
-    <string name="signin_install_size_muse">Lädt einmalig etwa 480 MB herunter: Buddys Linux und Muse Code von Meta. Nutze am besten WLAN.</string>
+    <string name="onboarding_agent_sign_in_muse">Melde dich mit deinem Meta-Konto an: Dein Browser öffnet sich; bestätige dort den Code und Mahdi kommt von selbst zurück. Ein Meta-API-Schlüssel geht auch.</string>
+    <string name="onboarding_agent_download_vibe">Lädt einmalig etwa 180 MB herunter (Mahdis Linux, Python und Mistral Vibe).</string>
+    <string name="onboarding_agent_download_muse">Lädt einmalig etwa 480 MB herunter (Mahdis Linux und Muse Code von Meta).</string>
+    <string name="signin_install_sub_vibe">Führt Mistral Vibe in Mahdi mit deinem Mistral-API-Schlüssel aus (der kostenlose Plan von Mistral geht auch).</string>
+    <string name="signin_install_sub_muse">Führt Muse Code von Meta in Mahdi mit deinem Meta-Konto oder einem Meta-API-Schlüssel aus.</string>
+    <string name="signin_install_size_vibe">Lädt einmalig etwa 180 MB herunter: Mahdis Linux, Python und Mistral Vibe. Installiert belegt es etwa 600 MB. Nutze am besten WLAN.</string>
+    <string name="signin_install_size_muse">Lädt einmalig etwa 480 MB herunter: Mahdis Linux und Muse Code von Meta. Nutze am besten WLAN.</string>
     <string name="signin_title_vibe">Bei Mistral Vibe anmelden</string>
-    <string name="signin_sub_vibe">Mit deinem Mistral-Konto: Der Browser öffnet sich, du meldest dich an, und Buddy holt sich selbst einen API-Schlüssel für Vibe. Oder füge einen selbst erstellten Schlüssel ein. Mistrals kostenloser Tarif geht auch.</string>
-    <string name="signin_remote_vibe">Öffne den Link unten auf einem beliebigen Gerät und melde dich bei deinem Mistral-Konto an. Buddy erledigt den Rest von selbst.</string>
-    <string name="signin_approve_vibe">Melde dich auf der Seite bei deinem Mistral-Konto an. Buddy holt den Schlüssel und kommt von selbst zurück.</string>
+    <string name="signin_sub_vibe">Mit deinem Mistral-Konto: Der Browser öffnet sich, du meldest dich an, und Mahdi holt sich selbst einen API-Schlüssel für Vibe. Oder füge einen selbst erstellten Schlüssel ein. Mistrals kostenloser Tarif geht auch.</string>
+    <string name="signin_remote_vibe">Öffne den Link unten auf einem beliebigen Gerät und melde dich bei deinem Mistral-Konto an. Mahdi erledigt den Rest von selbst.</string>
+    <string name="signin_approve_vibe">Melde dich auf der Seite bei deinem Mistral-Konto an. Mahdi holt den Schlüssel und kommt von selbst zurück.</string>
     <string name="signin_with_mistral">Mit Mistral anmelden</string>
     <string name="signin_title_muse">Bei Muse Code anmelden</string>
-    <string name="signin_sub_muse">Nutze dein Meta-Konto: Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Buddy kommt von selbst zurück. Oder füge einen Meta-API-Schlüssel ein.</string>
+    <string name="signin_sub_muse">Nutze dein Meta-Konto: Dein Browser öffnet sich mit einem Code; bestätige ihn dort und Mahdi kommt von selbst zurück. Oder füge einen Meta-API-Schlüssel ein.</string>
     <string name="signin_with_meta">Mit Meta anmelden</string>
     <string name="signin_key_change">Anderen Schlüssel nutzen</string>
-    <string name="signin_remote_muse">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei deinem Meta-Konto an und bestätige den Code. Buddy erledigt den Rest von selbst.</string>
+    <string name="signin_remote_muse">Öffne auf einem beliebigen Gerät den Link unten, melde dich bei deinem Meta-Konto an und bestätige den Code. Mahdi erledigt den Rest von selbst.</string>
     <string name="signin_key_title_vibe">Mistral-API-Schlüssel</string>
     <string name="signin_key_title_muse">Meta-API-Schlüssel</string>
-    <string name="signin_key_info_vibe">Erstelle einen Schlüssel auf der Seite, die „Schlüssel holen“ öffnet, kopiere ihn und füge ihn hier ein. Er bleibt in Buddys Linux, in Vibes eigener Datei (~/.vibe/.env).</string>
-    <string name="signin_key_info_muse">Erstelle einen Schlüssel auf der Seite, die „Schlüssel holen“ öffnet (dev.meta.ai), kopiere ihn und füge ihn hier ein. Muse Code speichert ihn in Buddys Linux (~/.config/muse/auth.json).</string>
+    <string name="signin_key_info_vibe">Erstelle einen Schlüssel auf der Seite, die „Schlüssel holen“ öffnet, kopiere ihn und füge ihn hier ein. Er bleibt in Mahdis Linux, in Vibes eigener Datei (~/.vibe/.env).</string>
+    <string name="signin_key_info_muse">Erstelle einen Schlüssel auf der Seite, die „Schlüssel holen“ öffnet (dev.meta.ai), kopiere ihn und füge ihn hier ein. Muse Code speichert ihn in Mahdis Linux (~/.config/muse/auth.json).</string>
     <string name="signin_key_get">Schlüssel holen</string>
     <string name="signin_key_hint">Schlüssel einfügen</string>
     <string name="signin_key_wrong">Das sieht nicht nach einem Schlüssel aus. Füge den ganzen Schlüssel ohne Leerzeichen ein.</string>
     <string name="signin_key_busy">Schließe die Anmeldung zuerst ab oder brich sie ab, dann speichere den Schlüssel.</string>
     <string name="signin_key_failed">Der Schlüssel wurde nicht gespeichert:\n%1$s</string>
-    <string name="signin_key_timeout">Es hat länger als eine Minute gedauert, deshalb hat Buddy es gestoppt.</string>
+    <string name="signin_key_timeout">Es hat länger als eine Minute gedauert, deshalb hat Mahdi es gestoppt.</string>
     <string name="signin_key_saved_vibe">Läuft mit deinem Mistral-API-Schlüssel. Was es kostet, hängt vom Tarif dieses Schlüssels bei Mistral ab.</string>
-    <string name="signin_vibe_account">Mit deinem Mistral-Konto angemeldet: Buddy hat darüber einen API-Schlüssel für Vibe bekommen. Was es kostet, hängt von deinem Tarif bei Mistral ab.</string>
+    <string name="signin_vibe_account">Mit deinem Mistral-Konto angemeldet: Mahdi hat darüber einen API-Schlüssel für Vibe bekommen. Was es kostet, hängt von deinem Tarif bei Mistral ab.</string>
     <string name="signin_key_saved_muse">Läuft mit dem Meta-API-Schlüssel, den du hinzugefügt hast.</string>
     <string name="signin_muse_account">Läuft mit deinem Meta-Konto.</string>
 
@@ -2859,16 +2859,16 @@
     <string name="account_tagline_hermes">Nutzt ein Abo oder einen API-Schlüssel, den du verbindest</string>
     <string name="models_default_hermes">Standardmodell von Hermes</string>
     <string name="setup_step_signin_hermes">Melde dich mit deinem ChatGPT- oder Claude-Abo an, oder verbinde einen anderen Anbieter oder einen API-Schlüssel.</string>
-    <string name="setup_step_install_hermes">Buddy lädt sein eigenes kleines Linux und %1$s herunter (etwa 210 MB mit Python).</string>
+    <string name="setup_step_install_hermes">Mahdi lädt sein eigenes kleines Linux und %1$s herunter (etwa 210 MB mit Python).</string>
     <string name="onboarding_brain_hermes">Nutzt dein ChatGPT- oder Claude-Abo oder einen API-Schlüssel. Es merkt sich, was es lernt, und macht sich eigene Skills.</string>
     <string name="onboarding_agent_sign_in_hermes">Melde dich mit deinem ChatGPT- oder Claude-Abo an, oder verbinde einen anderen Anbieter oder einen API-Schlüssel.</string>
-    <string name="onboarding_agent_download_hermes">Lädt einmalig etwa 210 MB herunter (Buddys Linux, Python und Hermes).</string>
-    <string name="signin_install_sub_hermes">Führt Hermes in Buddy mit einem Anbieter aus, den du verbindest: dein ChatGPT- oder Claude-Abo oder ein API-Schlüssel.</string>
-    <string name="signin_install_size_hermes">Lädt einmalig etwa 210 MB herunter: Buddys Linux, Python und Hermes. Installiert belegt es etwa 450 MB, und die Installation dauert einige Minuten. Nutze am besten WLAN.</string>
+    <string name="onboarding_agent_download_hermes">Lädt einmalig etwa 210 MB herunter (Mahdis Linux, Python und Hermes).</string>
+    <string name="signin_install_sub_hermes">Führt Hermes in Mahdi mit einem Anbieter aus, den du verbindest: dein ChatGPT- oder Claude-Abo oder ein API-Schlüssel.</string>
+    <string name="signin_install_size_hermes">Lädt einmalig etwa 210 MB herunter: Mahdis Linux, Python und Hermes. Installiert belegt es etwa 450 MB, und die Installation dauert einige Minuten. Nutze am besten WLAN.</string>
     <string name="signin_hermes_ready">Hermes ist bereit</string>
     <string name="signin_hermes_connect_text">Hermes hat keine eigenen Modelle. Melde dich mit deinem ChatGPT- oder Claude-Abo an, oder verbinde einen API-Schlüssel oder einen anderen Anbieter, und Hermes nutzt ihn.</string>
     <string name="signin_hermes_other">Anderer Anbieter (Einrichtung in Hermes selbst)</string>
-    <string name="signin_hermes_sign_out_text">Hermes wird bei jedem darin verbundenen Anbieter abgemeldet, und deren API-Schlüssel werden daraus entfernt. Sein Gedächtnis, seine Skills und Chats bleiben, ebenso die in Buddy gespeicherten Dienste.</string>
+    <string name="signin_hermes_sign_out_text">Hermes wird bei jedem darin verbundenen Anbieter abgemeldet, und deren API-Schlüssel werden daraus entfernt. Sein Gedächtnis, seine Skills und Chats bleiben, ebenso die in Mahdi gespeicherten Dienste.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT mit einem Code, auf jedem Gerät</string>
     <string name="conn_hermes">Dein Abo, in Hermes</string>
     <string name="conn_hermes_sub">ChatGPT, Claude oder ein anderer Anbieter, mit dem Hermes arbeitet</string>
@@ -2942,7 +2942,7 @@
     <string name="work_now">Jetzt</string>
     <string name="work_other_screen">Element %1$s ist auf deinem Bildschirm. Dieser Chat kann nur auf seinem Hintergrundbildschirm tippen.</string>
     <string name="work_missing_element">Element %1$s ist nicht mehr auf dem Bildschirm.</string>
-    <string name="work_protected">Nur du kannst diesen Bereich von Buddy antippen.</string>
+    <string name="work_protected">Nur du kannst diesen Bereich von Mahdi antippen.</string>
     <string name="work_app_missing">Keine installierte App hat diesen Namen.</string>
     <string name="work_background">Im Hintergrund gestartet</string>
     <string name="work_repeat">%1$s ×%2$d</string>
@@ -3061,49 +3061,49 @@
     <string name="core_continue">Zum Fortfahren tippen</string>
     <!-- Settings, phone tools in your own sessions: a switch under the command to copy. On: the tools work also while
          Buddy isn't on screen. -->
-    <string name="core_terminal_switch">Auch wenn Buddy nicht geöffnet ist</string>
-    <string name="core_terminal_switch_info">Agenten in deinen eigenen Terminals können die Smartphone-Tools dann jederzeit nutzen. Solange das an ist, bleibt eine Benachrichtigung. Aus: Sie bekommen nur Antworten, solange Buddy geöffnet ist oder arbeitet.</string>
+    <string name="core_terminal_switch">Auch wenn Mahdi nicht geöffnet ist</string>
+    <string name="core_terminal_switch_info">Agenten in deinen eigenen Terminals können die Smartphone-Tools dann jederzeit nutzen. Solange das an ist, bleibt eine Benachrichtigung. Aus: Sie bekommen nur Antworten, solange Mahdi geöffnet ist oder arbeitet.</string>
     <!-- In a chat's schedule, above the button core_battery_allow. -->
-    <string name="core_battery_schedule">Die Akku-Optimierung ist für Buddy an. Ist Buddy nicht geöffnet, wenn die Aufgabe fällig ist, hält Android sie eventuell zurück, bis du auf eine Benachrichtigung tippst.</string>
+    <string name="core_battery_schedule">Die Akku-Optimierung ist für Mahdi an. Ist Mahdi nicht geöffnet, wenn die Aufgabe fällig ist, hält Android sie eventuell zurück, bis du auf eine Benachrichtigung tippst.</string>
     <!-- Button: opens Android's own question. -->
     <string name="core_battery_allow">Akku-Optimierung ausschalten</string>
     <!-- A sheet when a notification rule is switched on. "Android asks you next" = Android's own question follows. -->
-    <string name="core_battery_rules">Die Akku-Optimierung ist für Buddy an. Ist Buddy nicht geöffnet, wenn eine Benachrichtigung passt, hält Android die Regel eventuell zurück, bis du auf eine Benachrichtigung tippst. Android fragt dich gleich.</string>
+    <string name="core_battery_rules">Die Akku-Optimierung ist für Mahdi an. Ist Mahdi nicht geöffnet, wenn eine Benachrichtigung passt, hält Android die Regel eventuell zurück, bis du auf eine Benachrichtigung tippst. Android fragt dich gleich.</string>
 
     <!-- ===== Settings, Storage: the automatic cleanup and its notifications ===== -->
     <!-- Settings, Storage: a switch. Once a day Buddy clears the download caches of its Linux by itself. -->
     <string name="maint_title">Automatisch aufräumen</string>
     <string name="maint_info">Löscht einmal am Tag einen Teil der Dateien, die die Tools der Agenten heruntergeladen haben</string>
     <!-- Under the switch while it is on. %1$s = a size, e.g. 500 MB. npm, pip and Node.js are names. "Compiled files" = what Node.js keeps to start programs faster. -->
-    <string name="maint_details">Wenn in Buddy nichts läuft, werden die Downloads von npm und pip geleert, sobald sie zusammen mehr als %1$s belegen, und kompilierte Dateien von Node.js, wenn sie 7 Tage alt sind. Programme laden oder erstellen sie bei Bedarf neu. Den Zeitpunkt bestimmt Android.</string>
+    <string name="maint_details">Wenn in Mahdi nichts läuft, werden die Downloads von npm und pip geleert, sobald sie zusammen mehr als %1$s belegen, und kompilierte Dateien von Node.js, wenn sie 7 Tage alt sind. Programme laden oder erstellen sie bei Bedarf neu. Den Zeitpunkt bestimmt Android.</string>
     <!-- A switch: a notification when Buddy uses much more storage than before. -->
     <string name="maint_growth">Bei schnellem Wachstum melden</string>
     <!-- Under maint_growth. %1$s = a size, 1 GB. -->
-    <string name="maint_rate">Wenn Buddy an einem Tag um mehr als %1$s wächst. Wird etwa alle 3 Stunden geprüft.</string>
+    <string name="maint_rate">Wenn Mahdi an einem Tag um mehr als %1$s wächst. Wird etwa alle 3 Stunden geprüft.</string>
     <!-- A switch: a notification when downloads are left after a cleanup. -->
     <string name="maint_residue">Melden, was übrig bleibt</string>
     <!-- Under maint_residue. %1$s = a size, e.g. 250 MB. -->
     <string name="maint_residue_info">Wenn die Downloads von npm und pip nach dem Aufräumen noch mehr als %1$s belegen.</string>
     <!-- Above a choice of sizes (5 GB, 8 GB...) and maint_off: a notification when Buddy uses more than that. -->
-    <string name="maint_limit">Melden, wenn Buddy mehr belegt als</string>
+    <string name="maint_limit">Melden, wenn Mahdi mehr belegt als</string>
     <!-- The first choice under maint_limit: no notification. Short. -->
     <string name="maint_off">Aus</string>
     <!-- In place of the list of cleanups, before the first one. -->
     <string name="maint_empty">Noch nicht aufgeräumt.</string>
     <!-- A notification. %1$s = what Buddy uses, %2$s = the size picked under maint_limit. -->
-    <string name="maint_alert">Buddy belegt %1$s, mehr als die von dir gewählten %2$s.</string>
+    <string name="maint_alert">Mahdi belegt %1$s, mehr als die von dir gewählten %2$s.</string>
     <!-- The switch maint_title couldn't be turned on. -->
     <string name="maint_failed">Einschalten nicht möglich: Android hat die tägliche Aufgabe nicht angenommen.</string>
     <!-- A notification. %1$s = a size, %2$s = a time, e.g. 3 hr. -->
-    <string name="maint_grew">Buddy ist in %2$s um %1$s gewachsen.</string>
+    <string name="maint_grew">Mahdi ist in %2$s um %1$s gewachsen.</string>
     <!-- A notification after a cleanup. %1$s = a size. -->
     <string name="maint_left">Die Downloads von npm und pip belegen noch %1$s.</string>
     <!-- Beside the switches above when their notifications can't show. -->
     <string name="maint_blocked">Benachrichtigungen zum Speicher sind in den Android-Einstellungen aus.</string>
     <!-- In the list of cleanups, after its date: it didn't run, or stopped, and is tried again later. -->
-    <string name="maint_defer">Verschoben: Buddy war beschäftigt</string>
+    <string name="maint_defer">Verschoben: Mahdi war beschäftigt</string>
     <!-- Under maint_read, when Buddy's growth in a day isn't known. -->
-    <string name="maint_gap">Die letzte Prüfung ist zu lange her, um zu sagen, wie schnell Buddy wächst.</string>
+    <string name="maint_gap">Die letzte Prüfung ist zu lange her, um zu sagen, wie schnell Mahdi wächst.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Letzte Prüfung</string>
 

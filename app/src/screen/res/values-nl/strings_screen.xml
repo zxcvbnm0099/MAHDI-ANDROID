@@ -3,9 +3,9 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Hervatten</string>
-    <string name="control_title">Buddy bedient je telefoon</string>
-    <string name="control_text">Raak het scherm niet aan tot Buddy klaar is, of tik op Stoppen om het over te nemen.</string>
-    <string name="pause_call_ended_title">Gesprek beëindigd · Buddy is gepauzeerd</string>
+    <string name="control_title">Mahdi bedient je telefoon</string>
+    <string name="control_text">Raak het scherm niet aan tot Mahdi klaar is, of tik op Stoppen om het over te nemen.</string>
+    <string name="pause_call_ended_title">Gesprek beëindigd · Mahdi is gepauzeerd</string>
     <string name="pause_call_ended_text">Tik om de taak te hervatten</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -78,7 +78,7 @@
     <string name="routines_step_wait">Wachten</string>
     <string name="routines_blanks_info">Wat moet hij deze keer typen?</string>
     <string name="routines_blanks_need">Vul elk veld in.</string>
-    <string name="routines_need_access">De toegankelijkheidsservice van Buddy staat uit, dus hij kan het scherm niet gebruiken.</string>
+    <string name="routines_need_access">De toegankelijkheidsservice van Mahdi staat uit, dus hij kan het scherm niet gebruiken.</string>
     <string name="routines_done_title">“%1$s” is klaar</string>
     <string name="routines_done_text">Alle stappen zijn gelukt.</string>
     <string name="routines_stopped_title">“%1$s” is gestopt</string>

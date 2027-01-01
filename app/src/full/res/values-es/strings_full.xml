@@ -2,22 +2,22 @@
 <!-- The texts only the full Buddy shows (app/src/full), from app/src/main/res/values-es/strings.xml. -->
 <resources>
     <string name="service_label">Asistente MAHDI-ANDROID</string>
-    <string name="service_description">Muestra la burbuja de chat de Buddy y permite que el agente que elijas (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot o Pi), que se ejecuta dentro de Buddy en este teléfono, lea la pantalla, toque, escriba y se desplace por ti. Nada sale del teléfono, excepto lo que el propio agente envía a su servicio de IA (Anthropic, OpenAI, Google, xAI, GitHub o el proveedor de tu modelo de OpenCode o Pi).</string>
+    <string name="service_description">Muestra la burbuja de chat de Mahdi y permite que el agente que elijas (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot o Pi), que se ejecuta dentro de Mahdi en este teléfono, lea la pantalla, toque, escriba y se desplace por ti. Nada sale del teléfono, excepto lo que el propio agente envía a su servicio de IA (Anthropic, OpenAI, Google, xAI, GitHub o el proveedor de tu modelo de OpenCode o Pi).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
     <string name="onboarding_access_privacy_local">Con un modelo local, lo que el agente lee en tu pantalla va a tu propio servidor, no a una empresa de IA. Enviar, publicar, comprar y borrar siempre piden tu aprobación.</string>
     <!-- Guide, step: turn on Buddy's accessibility service. -->
-    <string name="onboarding_access_title">Deja que Buddy vea y toque</string>
+    <string name="onboarding_access_title">Deja que Mahdi vea y toque</string>
     <string name="onboarding_access_done">Accesibilidad activada.</string>
-    <string name="onboarding_access_text">El servicio de accesibilidad de Buddy muestra la burbuja y permite que el agente lea la pantalla, toque y escriba, solo cuando le pides que haga algo.</string>
+    <string name="onboarding_access_text">El servicio de accesibilidad de Mahdi muestra la burbuja y permite que el agente lea la pantalla, toque y escriba, solo cuando le pides que haga algo.</string>
     <!-- %1$s = the agent's name (Claude Code or Codex); %2$s = the company it sends to (Anthropic or OpenAI). -->
-    <string name="onboarding_access_privacy">Nada sale del teléfono, excepto lo que %1$s envía a %2$s para responderte. Buddy siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
+    <string name="onboarding_access_privacy">Nada sale del teléfono, excepto lo que %1$s envía a %2$s para responderte. Mahdi siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
     <!-- Same as onboarding_access_privacy, when both Claude Code and Codex are set up. -->
-    <string name="onboarding_access_privacy_both">Nada sale del teléfono, excepto lo que Claude Code y Codex envían a Anthropic y OpenAI para responderte. Buddy siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
+    <string name="onboarding_access_privacy_both">Nada sale del teléfono, excepto lo que Claude Code y Codex envían a Anthropic y OpenAI para responderte. Mahdi siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
     <!-- Same as onboarding_access_privacy, for OpenCode. %1$s = OpenCode. The model's provider = whichever AI company runs the chosen model. -->
-    <string name="onboarding_access_privacy_opencode">Nada sale del teléfono, excepto lo que %1$s envía al proveedor del modelo para responderte. Buddy siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
+    <string name="onboarding_access_privacy_opencode">Nada sale del teléfono, excepto lo que %1$s envía al proveedor del modelo para responderte. Mahdi siempre te pide aprobación antes de enviar, publicar, comprar o eliminar algo.</string>
     <!-- Path in Android's Accessibility settings. "Downloaded apps" = that section's name on Android (use Android's wording in your language); "Buddy assistant" = Buddy's service name (service_label). -->
-    <string name="onboarding_access_list_hint">En la lista: Apps descargadas (o Aplicaciones instaladas) → Asistente Buddy → actívalo.</string>
+    <string name="onboarding_access_list_hint">En la lista: Apps descargadas (o Aplicaciones instaladas) → Asistente Mahdi → actívalo.</string>
     <string name="onboarding_access_open">Abrir configuración de accesibilidad</string>
     <!-- Android 13+ greys out the switch for apps installed from a file. Title of a help box and a help question. -->
     <string name="onboarding_access_greyed_title">¿El interruptor está en gris?</string>
@@ -30,15 +30,15 @@
     <!-- Guide, step: how much the agent asks before acting. -->
     <string name="onboarding_safety_title">¿Cuánto debe preguntar?</string>
     <!-- Ends with a colon: the two options follow. -->
-    <string name="onboarding_safety_text">Las apps de mensajería, redes sociales, compras, pagos y bancos siempre necesitan tu aprobación antes de que Buddy envíe, publique, compre o elimine algo. Para tus otras apps:</string>
+    <string name="onboarding_safety_text">Las apps de mensajería, redes sociales, compras, pagos y bancos siempre necesitan tu aprobación antes de que Mahdi envíe, publique, compre o elimine algo. Para tus otras apps:</string>
     <string name="onboarding_safety_ask_title">Preguntar antes</string>
     <string name="onboarding_safety_ask_text">El agente pregunta antes de hacer algo arriesgado, como cambiar una configuración. Más seguro, pero con más preguntas.</string>
     <string name="onboarding_safety_auto_title">Trabajar por su cuenta</string>
     <string name="onboarding_safety_auto_text">Sin interrupciones: el agente simplemente hace lo que pediste, como encender una cámara o una luz.</string>
     <!-- "Settings → App permissions" = Buddy's own screens. "Trust" and "Hard" = names of approval modes; use the same translations as those mode labels. -->
-    <string name="onboarding_safety_note">Puedes cambiarlo para cada app cuando quieras: Ajustes → Seguridad y aprobaciones → Permisos de apps. Pon una app en “Libre” para que el agente trabaje en ella sin preguntarte, o en “Preguntar antes” para que sea el propio Buddy quien te pregunte.</string>
+    <string name="onboarding_safety_note">Puedes cambiarlo para cada app cuando quieras: Ajustes → Seguridad y aprobaciones → Permisos de apps. Pon una app en “Libre” para que el agente trabaje en ella sin preguntarte, o en “Preguntar antes” para que sea el propio Mahdi quien te pregunte.</string>
     <!-- "Settings" = Android's Settings app. -->
-    <string name="onboarding_try_text">Prueba una primera tarea. Buddy abrirá Configuración y la leerá por ti.</string>
+    <string name="onboarding_try_text">Prueba una primera tarea. Mahdi abrirá Configuración y la leerá por ti.</string>
     <!-- Example request: shown on this screen and put in the chat's input box, ready to send to the agent. "Settings" = Android's Settings app. -->
     <string name="onboarding_try_prompt">Abre Configuración y dime qué versión de Android tengo</string>
     <!-- onboarding_try_prompt in quotation marks (%1$s). Use your language's quotation marks. -->
@@ -46,17 +46,17 @@
     <!-- ✕ = the close target that appears while dragging the bubble. -->
     <string name="onboarding_try_tip">Consejo: la burbuja flota sobre otras apps. Arrástrala hasta la ✕ para ocultarla.</string>
     <string name="onboarding_try_now">Probar ahora</string>
-    <string name="main_setup_next_accessibility">Siguiente: abre el servicio de accesibilidad de Buddy</string>
+    <string name="main_setup_next_accessibility">Siguiente: abre el servicio de accesibilidad de Mahdi</string>
     <!-- Notification category name in Android's notification settings for Buddy. -->
     <string name="notice_channel_name">Burbuja oculta</string>
-    <string name="notice_hidden_title">Buddy está oculto</string>
+    <string name="notice_hidden_title">Mahdi está oculto</string>
     <string name="notice_hidden_text">Toca para volver a mostrar la burbuja.</string>
     <!-- Notification button: opens Buddy's chat list. Keep short. -->
     <string name="notice_open_chats">Abrir chats</string>
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Actualizaciones de Buddy</string>
+    <string name="update_channel_name">Actualizaciones de Mahdi</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s está disponible</string>
+    <string name="update_available_title">Mahdi %1$s está disponible</string>
     <!-- %1$s = the installed version number. -->
     <string name="update_notification_text">Tienes la versión %1$s. Toca para ver las novedades y actualizar; tus chats se conservan.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
@@ -68,7 +68,7 @@
     <string name="update_checking">Buscando actualizaciones…</string>
     <string name="update_check_failed">No se pudo conectar con GitHub. Inténtalo de nuevo más tarde.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s está actualizado.</string>
+    <string name="update_up_to_date">Mahdi %1$s está actualizado.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
     <string name="update_sheet_text">Tienes la versión %1$s. Al actualizar se conservan tus chats, ajustes y sesiones iniciadas.</string>
     <string name="update_about">Acerca de esta versión</string>
@@ -77,18 +77,18 @@
     <!-- On the Update button while the new version downloads. -->
     <string name="update_downloading">Descargando…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Permite que Buddy instale apps y vuelve a tocar Actualizar.</string>
+    <string name="update_needs_permission">Permite que Mahdi instale apps y vuelve a tocar Actualizar.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">Esta versión todavía no incluye buddy.apk.</string>
+    <string name="update_error_no_apk">Esta versión todavía no incluye MAHDI-ANDROID.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
     <string name="update_error_download">La descarga falló (%1$s).</string>
-    <string name="update_error_not_newer">El archivo descargado no es una versión más reciente de Buddy, así que no se abrió.</string>
+    <string name="update_error_not_newer">El archivo descargado no es una versión más reciente de Mahdi, así que no se abrió.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s También puedes descargarlo en %2$s (buddy.apk) o usar Obtainium para recibir actualizaciones automáticas (consulta %3$s).</string>
+    <string name="update_failed_manual">%1$s También puedes descargarlo en %2$s (MAHDI-ANDROID.apk) o usar Obtainium para recibir actualizaciones automáticas (consulta %3$s).</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <!-- Floating bubble, read by TalkBack. -->
-    <string name="bubble_face_description">Buddy. Toca para abrir; mantén presionado para ver las acciones</string>
+    <string name="bubble_face_description">Mahdi. Toca para abrir; mantén presionado para ver las acciones</string>
     <!-- TalkBack action on the bubble, read as "Double-tap and hold to show actions". Lowercase. -->
     <string name="bubble_show_actions">mostrar acciones</string>
     <!-- Status pill beside the bubble: at most two lines, about 250dp wide; longer text is cut off with "…".
@@ -128,10 +128,10 @@
     <string name="bubble_tip_stop_voice">Consejo: mantén presionada la burbuja para silenciar la voz</string>
     <string name="bubble_tip_hold_menu">Consejo: mantén presionada la burbuja para pausar, detener o agregar una instrucción</string>
     <string name="bubble_stopping">Deteniendo…</string>
-    <string name="bubble_nothing_running">No hay nada en curso en los chats de Buddy.</string>
+    <string name="bubble_nothing_running">No hay nada en curso en los chats de Mahdi.</string>
     <string name="bubble_nothing_running_chat">No hay nada en curso en este chat.</string>
-    <string name="bubble_allow_mic_tap_mic">Permite el acceso al micrófono en Buddy y vuelve a tocar el micrófono.</string>
-    <string name="bubble_allow_mic_tap_bubble">Permite el acceso al micrófono en Buddy y vuelve a tocar la burbuja.</string>
+    <string name="bubble_allow_mic_tap_mic">Permite el acceso al micrófono en Mahdi y vuelve a tocar el micrófono.</string>
+    <string name="bubble_allow_mic_tap_bubble">Permite el acceso al micrófono en Mahdi y vuelve a tocar la burbuja.</string>
     <!-- A message was copied to the clipboard. -->
     <string name="bubble_copied">Copiado</string>
     <!-- Voice input, shown in the status pill beside the bubble. -->
@@ -187,8 +187,8 @@
     <string name="card_answer_hint">Tu respuesta…</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
-    <string name="hub_accessibility_dead">El servicio de accesibilidad de Buddy no está funcionando, aunque está activado: Android cerró Buddy y no volvió a iniciar el servicio, así que los agentes no pueden usar el teléfono. Desactiva y vuelve a activar Buddy en Ajustes de Android → Accesibilidad. Para que no vuelva a pasar: permite el inicio automático de Buddy en los ajustes de apps del teléfono, si los tiene, y dale al micrófono y a la ubicación «Mientras se usa la app», no «Solo esta vez». Algunos teléfonos también cierran apps cuando la pantalla se bloquea o la batería está baja: bloquea Buddy en las apps recientes o quítalo de la limpieza del teléfono en sus ajustes de batería o de seguridad.</string>
-    <string name="hub_accessibility_off">El servicio de accesibilidad de Buddy está desactivado, así que los agentes no pueden usar el teléfono. Activa Buddy en Ajustes de Android → Accesibilidad.</string>
+    <string name="hub_accessibility_dead">El servicio de accesibilidad de Mahdi no está funcionando, aunque está activado: Android cerró Mahdi y no volvió a iniciar el servicio, así que los agentes no pueden usar el teléfono. Desactiva y vuelve a activar Mahdi en Ajustes de Android → Accesibilidad. Para que no vuelva a pasar: permite el inicio automático de Mahdi en los ajustes de apps del teléfono, si los tiene, y dale al micrófono y a la ubicación «Mientras se usa la app», no «Solo esta vez». Algunos teléfonos también cierran apps cuando la pantalla se bloquea o la batería está baja: bloquea Mahdi en las apps recientes o quítalo de la limpieza del teléfono en sus ajustes de batería o de seguridad.</string>
+    <string name="hub_accessibility_off">El servicio de accesibilidad de Mahdi está desactivado, así que los agentes no pueden usar el teléfono. Activa Mahdi en Ajustes de Android → Accesibilidad.</string>
     <string name="steps_title">Pasos</string>
     <string name="steps_intro">Lo que hizo el agente en el teléfono en las últimas 3 ejecuciones de este chat, con cómo se veía la pantalla después de cada paso. Se guarda solo en este teléfono y se borra con el chat. Toca una imagen para verla más grande.</string>
     <string name="steps_none">Todavía no hay pasos en este chat.</string>
@@ -199,18 +199,18 @@
     <string name="steps_done">terminada</string>
     <string name="steps_failed">fallida</string>
     <string name="steps_stopped">detenida</string>
-    <string name="hub_tool_update_download">Descargando la actualización de Buddy</string>
-    <string name="hub_tool_update_check">Buscando una actualización de Buddy</string>
+    <string name="hub_tool_update_download">Descargando la actualización de Mahdi</string>
+    <string name="hub_tool_update_check">Buscando una actualización de Mahdi</string>
     <!-- Accessibility disclosure, shown before Android's accessibility settings open (required by Google Play) -->
-    <string name="ui_a11y_title">Cómo usa Buddy la accesibilidad</string>
-    <string name="ui_a11y_what">Buddy usa el servicio de accesibilidad de Android para hacer lo que le pides en otras apps: lee lo que hay en la pantalla y toca, escribe y se desplaza por ti. También muestra la burbuja flotante.</string>
+    <string name="ui_a11y_title">Cómo usa Mahdi la accesibilidad</string>
+    <string name="ui_a11y_what">Mahdi usa el servicio de accesibilidad de Android para hacer lo que le pides en otras apps: lee lo que hay en la pantalla y toca, escribe y se desplaza por ti. También muestra la burbuja flotante.</string>
     <string name="ui_a11y_data">Mientras se ejecuta una tarea, el contenido de la pantalla, que puede incluir información personal como mensajes, nombres o direcciones, se envía al servicio de IA del agente que elijas (Anthropic para Claude Code, OpenAI para Codex, Google para Antigravity, xAI para Grok, GitHub para Copilot o el proveedor de tu modelo de OpenCode o Pi), solo para llevar a cabo tu petición.</string>
-    <string name="ui_a11y_no_servers">Buddy no tiene servidores propios. No recopila, vende ni comparte estos datos, ni los usa para publicidad.</string>
-    <string name="ui_a11y_asks">Buddy te pide aprobación antes de cualquier acción que envíe, publique, compre o elimine algo. Puedes desactivar el servicio cuando quieras en la configuración de accesibilidad de Android.</string>
+    <string name="ui_a11y_no_servers">Mahdi no tiene servidores propios. No recopila, vende ni comparte estos datos, ni los usa para publicidad.</string>
+    <string name="ui_a11y_asks">Mahdi te pide aprobación antes de cualquier acción que envíe, publique, compre o elimine algo. Puedes desactivar el servicio cuando quieras en la configuración de accesibilidad de Android.</string>
 
     <!-- ===== Settings, the built-in Linux, terminal and sessions (SetupActivity, Linux, Terminal*, MonitorActivity) ===== -->
-    <string name="setup_step_a11y_title">Activa el servicio de accesibilidad de Buddy</string>
-    <string name="setup_step_a11y_body">Muestra la burbuja y permite que Buddy lea la pantalla, toque y escriba por ti.</string>
+    <string name="setup_step_a11y_title">Activa el servicio de accesibilidad de Mahdi</string>
+    <string name="setup_step_a11y_body">Muestra la burbuja y permite que Mahdi lea la pantalla, toque y escriba por ti.</string>
     <!-- Second paragraph of the accessibility step on Android 13+. "Restricted setting", "App info" and "Allow restricted settings" are Android's own labels: use the wording Android uses in your language. ⋮ is the three-dot menu icon. -->
     <string name="setup_step_a11y_restricted">¿El interruptor está en gris (“Configuración restringida”)? Android lo bloquea en las apps instaladas desde un archivo. Toca Información de la app, luego ⋮ arriba a la derecha → Permitir configuración restringida, y vuelve a intentarlo.</string>
     <!-- Button: opens Android's accessibility settings. -->
@@ -231,63 +231,63 @@
     <string name="phone_control_info">Permite que los agentes lean la pantalla, la toquen y escriban en ella, y muestra la burbuja flotante. El chat y los archivos adjuntos funcionan con esta opción desactivada. Si una app no lo acepta, desactívalo aquí o con su recuadro en los Ajustes rápidos (añádelo allí primero).</string>
     <string name="phone_control_short">Los agentes pueden leer, tocar y escribir por ti</string>
     <string name="chat_only">Continuar solo con el chat</string>
-    <string name="phone_control_off">El control del teléfono está desactivado en los ajustes de Buddy.</string>
-    <string name="phone_control_off_outside">El control del teléfono se desactivó desde fuera de Buddy.</string>
+    <string name="phone_control_off">El control del teléfono está desactivado en los ajustes de Mahdi.</string>
+    <string name="phone_control_off_outside">El control del teléfono se desactivó desde fuera de Mahdi.</string>
     <string name="phone_control_off_title">El control del teléfono está desactivado</string>
     <string name="phone_control_off_notice">Los chats siguen funcionando.</string>
-    <string name="aside_title">Apps que necesitan Buddy apagado</string>
-    <string name="aside_row">Para apps de bancos que se niegan a abrirse con Buddy activado</string>
-    <string name="aside_intro">Muchas apps de bancos y de pagos se niegan a abrirse o a iniciar sesión mientras una app como Buddy pueda leer y tocar la pantalla. Elige aquí esas apps. Cuando abras una, Buddy se apaga de verdad: su servicio de accesibilidad, su burbuja y sus pantallas ocultas. Después vuelve a abrir la app desde el principio, porque puede que ya lo haya comprobado. Aun así, una app puede negarse por otros motivos.</string>
-    <string name="aside_way_itself">Buddy vuelve solo después de que salgas de la app o la cierres, o cuando la pantalla esté apagada. Tú pones los tiempos abajo.</string>
-    <string name="aside_way_dark">Ahora mismo Buddy no puede ver cuándo sales de la app. Vuelve cuando la pantalla lleva apagada el tiempo indicado abajo, o cuando tocas Activar ahora en su notificación.</string>
-    <string name="aside_way_hand">Ahora mismo Buddy puede apagarse en este teléfono, pero no volver a encenderse: su notificación te lleva a la configuración de accesibilidad de Android. Hasta que lo actives allí, no puede empezar ningún chat ni ninguna tarea. Con el modo en segundo plano en marcha, vuelve solo.</string>
-    <string name="aside_back">Cuándo vuelve Buddy</string>
+    <string name="aside_title">Apps que necesitan Mahdi apagado</string>
+    <string name="aside_row">Para apps de bancos que se niegan a abrirse con Mahdi activado</string>
+    <string name="aside_intro">Muchas apps de bancos y de pagos se niegan a abrirse o a iniciar sesión mientras una app como Mahdi pueda leer y tocar la pantalla. Elige aquí esas apps. Cuando abras una, Mahdi se apaga de verdad: su servicio de accesibilidad, su burbuja y sus pantallas ocultas. Después vuelve a abrir la app desde el principio, porque puede que ya lo haya comprobado. Aun así, una app puede negarse por otros motivos.</string>
+    <string name="aside_way_itself">Mahdi vuelve solo después de que salgas de la app o la cierres, o cuando la pantalla esté apagada. Tú pones los tiempos abajo.</string>
+    <string name="aside_way_dark">Ahora mismo Mahdi no puede ver cuándo sales de la app. Vuelve cuando la pantalla lleva apagada el tiempo indicado abajo, o cuando tocas Activar ahora en su notificación.</string>
+    <string name="aside_way_hand">Ahora mismo Mahdi puede apagarse en este teléfono, pero no volver a encenderse: su notificación te lleva a la configuración de accesibilidad de Android. Hasta que lo actives allí, no puede empezar ningún chat ni ninguna tarea. Con el modo en segundo plano en marcha, vuelve solo.</string>
+    <string name="aside_back">Cuándo vuelve Mahdi</string>
     <string name="aside_back_left">Después de salir de la app</string>
     <string name="aside_back_left_sub">Tiempo para un código de tus mensajes u otra app entre medias</string>
     <string name="aside_back_closed">Después de cerrar la app</string>
     <string name="aside_back_dark">Con la pantalla apagada</string>
-    <string name="aside_back_info">De 0 a 60 minutos. Con 0, Buddy vuelve enseguida.</string>
+    <string name="aside_back_info">De 0 a 60 minutos. Con 0, Mahdi vuelve enseguida.</string>
     <string name="aside_at_once">Enseguida</string>
     <string name="aside_unit_seconds">Segundos</string>
     <string name="aside_unit_minutes">Minutos</string>
     <string name="aside_hint">Elige solo apps que de verdad se nieguen. Una app que se vuelve a abrir pierde lo que habías escrito en ella, y si la abrió un enlace hay que tocarlo otra vez. Los agentes no pueden trabajar en las apps que elijas.</string>
-    <string name="aside_mcp">Buddy MCP sigue activado: sin el modo en segundo plano en marcha, solo tú puedes desactivarlo, en la configuración de accesibilidad de Android.</string>
-    <string name="aside_mcp_list">Buddy MCP no conoce esta lista: mientras está activado, como después de Activar ahora, los agentes que lo usan también pueden llegar a estas apps.</string>
-    <string name="aside_others">Otros servicios de accesibilidad activados: %1$d. Una app también puede negarse por ellos; Buddy no los toca.</string>
-    <string name="aside_picked">Buddy se apaga para</string>
+    <string name="aside_mcp">Mahdi MCP sigue activado: sin el modo en segundo plano en marcha, solo tú puedes desactivarlo, en la configuración de accesibilidad de Android.</string>
+    <string name="aside_mcp_list">Mahdi MCP no conoce esta lista: mientras está activado, como después de Activar ahora, los agentes que lo usan también pueden llegar a estas apps.</string>
+    <string name="aside_others">Otros servicios de accesibilidad activados: %1$d. Una app también puede negarse por ellos; Mahdi no los toca.</string>
+    <string name="aside_picked">Mahdi se apaga para</string>
     <string name="aside_money">Parecen apps de bancos o de pagos</string>
     <string name="aside_rest">Otras apps</string>
     <string name="aside_still">Si una app se sigue negando</string>
     <string name="aside_debug">Desactivar también Depuración por USB</string>
-    <string name="aside_debug_info">Para apps que también se niegan mientras está activada. Buddy la vuelve a activar después; si mientras tanto se detiene el modo en segundo plano, puede quedarse desactivada hasta que lo inicies de nuevo. Mientras tanto, la depuración en sí puede seguir a través de Depuración inalámbrica, que Buddy activa para ello si hace falta: una app también puede verlo. Algunas apps también se niegan con las Opciones para desarrolladores activadas: ese interruptor es cosa tuya.</string>
-    <string name="aside_debug_cant">Buddy también puede desactivar Depuración por USB, pero solo donde seguro que puede volver a activarla: con el modo en segundo plano en marcha, en Android 17 o posterior. Si una app se niega por eso, desactívala tú en Opciones para desarrolladores; después, el modo en segundo plano necesita Iniciar ahora.</string>
-    <string name="aside_toast">Buddy se apaga para %1$s y vuelve a abrirla</string>
+    <string name="aside_debug_info">Para apps que también se niegan mientras está activada. Mahdi la vuelve a activar después; si mientras tanto se detiene el modo en segundo plano, puede quedarse desactivada hasta que lo inicies de nuevo. Mientras tanto, la depuración en sí puede seguir a través de Depuración inalámbrica, que Mahdi activa para ello si hace falta: una app también puede verlo. Algunas apps también se niegan con las Opciones para desarrolladores activadas: ese interruptor es cosa tuya.</string>
+    <string name="aside_debug_cant">Mahdi también puede desactivar Depuración por USB, pero solo donde seguro que puede volver a activarla: con el modo en segundo plano en marcha, en Android 17 o posterior. Si una app se niega por eso, desactívala tú en Opciones para desarrolladores; después, el modo en segundo plano necesita Iniciar ahora.</string>
+    <string name="aside_toast">Mahdi se apaga para %1$s y vuelve a abrirla</string>
     <string name="aside_off_for">Apagado para %1$s</string>
-    <string name="aside_notice">Buddy está apagado para %1$s</string>
+    <string name="aside_notice">Mahdi está apagado para %1$s</string>
     <string name="aside_notice_itself">Vuelve después de que salgas de la app</string>
     <string name="aside_notice_dark">Vuelve cuando se apaga la pantalla</string>
     <string name="aside_notice_hand">Toca para volver a activarlo en los ajustes de Android</string>
     <string name="aside_on">Activar ahora</string>
     <string name="aside_always">Siempre para %1$s</string>
-    <string name="aside_stuck">Buddy sigue apagado</string>
+    <string name="aside_stuck">Mahdi sigue apagado</string>
     <string name="aside_stuck_text">Se apagó para %1$s y no pudo volver a encenderse. Toca para activarlo.</string>
-    <string name="aside_run">Buddy está apagado mientras usas una app que lo necesita apagado, así que los agentes no pueden usar el teléfono. Toca Activar ahora en su notificación para usarlo ya.</string>
-    <string name="aside_chat_wait">En espera: Buddy está apagado por una app que tienes abierta</string>
-    <string name="aside_chat_back">Buddy ha vuelto, la tarea continúa</string>
+    <string name="aside_run">Mahdi está apagado mientras usas una app que lo necesita apagado, así que los agentes no pueden usar el teléfono. Toca Activar ahora en su notificación para usarlo ya.</string>
+    <string name="aside_chat_wait">En espera: Mahdi está apagado por una app que tienes abierta</string>
+    <string name="aside_chat_back">Mahdi ha vuelto, la tarea continúa</string>
     <string name="setup_chat_bubble">Burbuja de chat</string>
     <!-- ✕ is the close target that appears while dragging the bubble. -->
     <string name="setup_chat_bubble_info">Flota sobre otras apps. Arrástrala hasta la ✕ para ocultarla; las tarjetas de aprobación seguirán apareciendo cuando un agente necesite que apruebes algo.</string>
-    <string name="setup_bubble_hide_in_app">Ocultar mientras Buddy está abierto</string>
-    <string name="setup_bubble_hide_in_app_info">Sin burbuja sobre las pantallas de Buddy. Ahí sigue apareciendo para una tarjeta de aprobación o una pregunta, y vuelve cuando sales de Buddy.</string>
+    <string name="setup_bubble_hide_in_app">Ocultar mientras Mahdi está abierto</string>
+    <string name="setup_bubble_hide_in_app_info">Sin burbuja sobre las pantallas de Mahdi. Ahí sigue apareciendo para una tarjeta de aprobación o una pregunta, y vuelve cuando sales de Mahdi.</string>
     <string name="setup_tap_action">Al tocar la burbuja</string>
     <string name="setup_tap_panel">Panel</string>
     <string name="setup_tap_talk">Hablar</string>
     <string name="setup_tap_app">App completa</string>
     <string name="setup_tap_panel_info">Abre el chat flotante sobre la app en la que estás. Mantén presionada la burbuja para ver más opciones.</string>
-    <string name="setup_tap_app_info">Abre el chat en pantalla completa en Buddy. Mantén presionada la burbuja para ver más opciones.</string>
+    <string name="setup_tap_app_info">Abre el chat en pantalla completa en Mahdi. Mantén presionada la burbuja para ver más opciones.</string>
     <string name="settings_bubble_panel">Al tocar se abre el chat</string>
     <string name="settings_bubble_talk">Al tocar se abre el micrófono</string>
-    <string name="settings_bubble_app">Al tocar se abre Buddy a pantalla completa</string>
+    <string name="settings_bubble_app">Al tocar se abre Mahdi a pantalla completa</string>
     <string name="settings_bubble_off">La burbuja está desactivada</string>
     <string name="setup_panel_size">Tamaño del panel de chat</string>
     <string name="setup_panel_full">Grande</string>
@@ -295,20 +295,20 @@
     <string name="setup_panel_size_info">Grande ocupa la pantalla de borde a borde. Compacto es más pequeño y deja libres los bordes de la pantalla, para que los gestos laterales sigan funcionando.</string>
     <string name="setup_tap_to_talk_info">Un toque abre el micrófono: di lo que quieras y se enviará cuando hagas una pausa. Mantén presionada la burbuja para ver el chat y más.</string>
     <string name="setup_voice_cards">Responder a las tarjetas con la voz</string>
-    <string name="setup_voice_cards_info">Después de leer una tarjeta en voz alta, Buddy escucha: di «aprobar» o «rechazar», o la opción que quieras. Requiere «Leer respuestas en voz alta». No funciona con el teléfono bloqueado. Cualquiera que esté cerca podría responder.</string>
+    <string name="setup_voice_cards_info">Después de leer una tarjeta en voz alta, Mahdi escucha: di «aprobar» o «rechazar», o la opción que quieras. Requiere «Leer respuestas en voz alta». No funciona con el teléfono bloqueado. Cualquiera que esté cerca podría responder.</string>
     <string name="setup_voice_cards_short">Podría responder cualquiera que esté cerca</string>
-    <string name="voice_card_approval">Buddy necesita tu aprobación. %1$s</string>
-    <string name="voice_card_question">Buddy pregunta: %1$s Opciones: %2$s</string>
+    <string name="voice_card_approval">Mahdi necesita tu aprobación. %1$s</string>
+    <string name="voice_card_question">Mahdi pregunta: %1$s Opciones: %2$s</string>
     <string name="voice_card_hint">Di aprobar o rechazar.</string>
     <string name="voice_card_yes">aprobar,aprobado,apruebo,sí,si,vale,ok,adelante,sí por favor</string>
     <string name="voice_card_no">rechazar,rechazado,rechazo,no,para,cancelar,cancela</string>
     <string name="setup_update_notices">Avisos de actualización</string>
-    <string name="setup_update_notices_info">Buddy consulta GitHub una vez al día y te avisa cuando sale una nueva versión.</string>
+    <string name="setup_update_notices_info">Mahdi consulta GitHub una vez al día y te avisa cuando sale una nueva versión.</string>
     <string name="setup_check_updates">Buscar actualizaciones</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">Tienes Buddy %1$s. O pídele a cualquier agente: “actualízate”.</string>
+    <string name="setup_check_updates_info">Tienes Mahdi %1$s. O pídele a cualquier agente: “actualízate”.</string>
     <string name="setup_ask_new_apps">Preguntar por cada app nueva</string>
-    <string name="setup_ask_new_apps_info">La primera vez que un agente trabaja en una app que no has configurado en %1$s, Buddy pregunta si puede trabajar allí por su cuenta o si debe preguntarte antes, y guarda tu respuesta para esa app. Solo en chats en “Según la app”, y nunca para apps de banca y pagos, Ajustes y tiendas de apps, que siempre preguntan.</string>
+    <string name="setup_ask_new_apps_info">La primera vez que un agente trabaja en una app que no has configurado en %1$s, Mahdi pregunta si puede trabajar allí por su cuenta o si debe preguntarte antes, y guarda tu respuesta para esa app. Solo en chats en “Según la app”, y nunca para apps de banca y pagos, Ajustes y tiendas de apps, que siempre preguntan.</string>
     <string name="setup_ask_new_apps_short">Una vez por app. Banco, Ajustes y tiendas de apps siempre preguntan</string>
 
     <!-- ===== Approvals and app permissions, tool cards, dictation (AppPermissionsActivity, Guard, Tools, Reviewer, dictation) ===== -->
@@ -319,30 +319,30 @@
     <!-- An app the agent opened the installer for is now installed (adjective). -->
     <string name="tools_status_installed">App instalada</string>
     <!-- Downloading Buddy's update. %1$s = version number, e.g. 2.1.13 -->
-    <string name="tools_status_downloading">Descargando Buddy %1$s…</string>
+    <string name="tools_status_downloading">Descargando Mahdi %1$s…</string>
     <!-- Notification rules -->
     <string name="card_label_countdown">APROBACIÓN AUTOMÁTICA</string>
-    <string name="rules_log_no_service">el servicio de accesibilidad de Buddy está desactivado</string>
+    <string name="rules_log_no_service">el servicio de accesibilidad de Mahdi está desactivado</string>
     <string name="bubble_browser_thumb">Vista en directo del navegador en segundo plano. Toca para abrirlo en pantalla completa.</string>
     <string name="bubble_browser_thumb_hide">Ocultar</string>
     <string name="check_a11y">Servicio de accesibilidad</string>
-    <string name="check_a11y_bad">No está en marcha, así que Buddy no puede ver ni usar la pantalla. Activa Buddy en los ajustes de accesibilidad.</string>
+    <string name="check_a11y_bad">No está en marcha, así que Mahdi no puede ver ni usar la pantalla. Activa Mahdi en los ajustes de accesibilidad.</string>
     <!-- Background mode -->
     <string name="background_title">Modo en segundo plano</string>
     <string name="background_row">Los agentes trabajan en una pantalla propia mientras usas tu teléfono</string>
     <string name="background_intro">En el modo en segundo plano, un agente trabaja en una pantalla propia que tú no ves. Sigues teniendo tu pantalla, tu teclado y tu botón Atrás, y el agente continúa aunque el teléfono esté bloqueado.</string>
-    <string name="background_how">Android solo permite crear una pantalla así con Depuración inalámbrica, por eso Buddy se empareja con ella una vez, aquí mismo, en este teléfono. No hace falta ordenador.</string>
+    <string name="background_how">Android solo permite crear una pantalla así con Depuración inalámbrica, por eso Mahdi se empareja con ella una vez, aquí mismo, en este teléfono. No hace falta ordenador.</string>
     <string name="background_first">La primera vez: activa Opciones para desarrolladores. Busca «Número de compilación» en los Ajustes de Android y tócalo 7 veces.</string>
-    <string name="background_step1">1. Toca Configurar. Buddy abre Opciones para desarrolladores y busca Depuración inalámbrica por ti.</string>
+    <string name="background_step1">1. Toca Configurar. Mahdi abre Opciones para desarrolladores y busca Depuración inalámbrica por ti.</string>
     <string name="background_step2">2. Activa Depuración inalámbrica (el Wi-Fi debe estar conectado) y abre “Emparejar dispositivo con código de sincronización”.</string>
-    <string name="background_step3">3. Lee el código, se empareja y te trae de vuelta aquí. Si se detiene en algún punto, haz ese paso tú y Buddy sigue.</string>
+    <string name="background_step3">3. Lee el código, se empareja y te trae de vuelta aquí. Si se detiene en algún punto, haz ese paso tú y Mahdi sigue.</string>
     <string name="background_setup">Configurar</string>
     <string name="background_open_options">Abrir Opciones para desarrolladores</string>
-    <string name="background_installing">Obteniendo adb para el Linux de Buddy…</string>
+    <string name="background_installing">Obteniendo adb para el Linux de Mahdi…</string>
     <string name="background_waiting">Esperando “Emparejar dispositivo con código de sincronización” en Depuración inalámbrica…</string>
     <string name="background_pairing">Emparejando…</string>
     <string name="background_starting">Iniciando el ayudante…</string>
-    <string name="background_using_screen">Buddy está usando la pantalla un momento…</string>
+    <string name="background_using_screen">Mahdi está usando la pantalla un momento…</string>
     <string name="background_ready">Listo</string>
     <string name="background_ready_info">Actívalo en cada chat: Opciones del chat → Trabajar en segundo plano.</string>
     <string name="background_ready_short">Los agentes pueden trabajar en una pantalla que no ves.</string>
@@ -351,28 +351,28 @@
     <string name="background_mute_short">No suenan mientras las usa un agente</string>
     <string name="background_keep">Mantenerlo en marcha</string>
     <string name="background_restart_short">Necesita Wi-Fi una vez</string>
-    <string name="debug_lock_short">Buddy la reactiva cuando Android la detiene</string>
+    <string name="debug_lock_short">Mahdi la reactiva cuando Android la detiene</string>
     <string name="debug_lock_not_needed">No hace falta mientras el puerto de «Sin Wi-Fi» esté abierto</string>
-    <string name="background_fixed_short">Abre un puerto accesible para otros en tu red, pero solo entra la clave de Buddy</string>
+    <string name="background_fixed_short">Abre un puerto accesible para otros en tu red, pero solo entra la clave de Mahdi</string>
     <string name="background_shell_short">Un mensaje o una página que lean podría intentar engañarlos</string>
     <string name="background_shell_ask_short">Si está desactivado, nada se interpone entre un agente engañado y tu teléfono</string>
-    <string name="background_install_short">La tarjeta de Buddy es entonces la única pregunta</string>
+    <string name="background_install_short">La tarjeta de Mahdi es entonces la única pregunta</string>
     <string name="background_about">Cómo funciona y qué es seguro</string>
     <string name="background_paired">Emparejado</string>
-    <string name="background_asleep">Su ayudante no está en marcha. Se inicia con la primera tarea en segundo plano, o ahora. Después de reiniciar el teléfono, toca Iniciar ahora: Buddy activa Depuración inalámbrica para ello (el Wi-Fi debe estar conectado).</string>
+    <string name="background_asleep">Su ayudante no está en marcha. Se inicia con la primera tarea en segundo plano, o ahora. Después de reiniciar el teléfono, toca Iniciar ahora: Mahdi activa Depuración inalámbrica para ello (el Wi-Fi debe estar conectado).</string>
     <string name="background_start_now">Iniciar ahora</string>
     <string name="background_failed">No funcionó: %1$s</string>
-    <string name="background_needs_linux">El modo en segundo plano necesita el Linux de Buddy. Instala primero un agente.</string>
-    <string name="background_needs_service">Activa primero el servicio de accesibilidad de Buddy.</string>
-    <string name="background_no_dialog">Buddy no vio a tiempo el cuadro de emparejamiento. Inténtalo de nuevo.</string>
+    <string name="background_needs_linux">El modo en segundo plano necesita el Linux de Mahdi. Instala primero un agente.</string>
+    <string name="background_needs_service">Activa primero el servicio de accesibilidad de Mahdi.</string>
+    <string name="background_no_dialog">Mahdi no vio a tiempo el cuadro de emparejamiento. Inténtalo de nuevo.</string>
     <string name="background_remove">Quitar el modo en segundo plano</string>
     <string name="background_remove_title">¿Quitar el modo en segundo plano?</string>
-    <string name="background_remove_text">Buddy olvida el emparejamiento y detiene su ayudante. Los chats vuelven a trabajar en la pantalla real.</string>
+    <string name="background_remove_text">Mahdi olvida el emparejamiento y detiene su ayudante. Los chats vuelven a trabajar en la pantalla real.</string>
     <string name="background_default">Los chats nuevos trabajan en segundo plano</string>
     <string name="background_default_info">Cada chat sigue teniendo su propio interruptor en Opciones del chat.</string>
     <string name="background_restart">Tras un reinicio</string>
-    <string name="background_restart_info">Después de reiniciar el teléfono, Buddy activa Depuración inalámbrica e inicia el ayudante por sí mismo, una vez desbloqueado el teléfono. Necesita Wi-Fi tras el reinicio, en una red donde la Depuración inalámbrica esté siempre permitida. Si no ha funcionado, toca Iniciar ahora.</string>
-    <string name="background_restart_cant">Este teléfono no deja que Buddy active Depuración inalámbrica por sí mismo, así que aquí no puede funcionar: después de un reinicio, toca Iniciar ahora.</string>
+    <string name="background_restart_info">Después de reiniciar el teléfono, Mahdi activa Depuración inalámbrica e inicia el ayudante por sí mismo, una vez desbloqueado el teléfono. Necesita Wi-Fi tras el reinicio, en una red donde la Depuración inalámbrica esté siempre permitida. Si no ha funcionado, toca Iniciar ahora.</string>
+    <string name="background_restart_cant">Este teléfono no deja que Mahdi active Depuración inalámbrica por sí mismo, así que aquí no puede funcionar: después de un reinicio, toca Iniciar ahora.</string>
     <string name="chat_bg_connected">Conectado</string>
     <string name="chat_bg_pill">Oculto</string>
     <string name="chat_bg_disconnected">Sin conexión</string>
@@ -382,23 +382,23 @@
     <string name="chat_bg_more">Más ajustes</string>
     <string name="chat_bg_connected_info">Los agentes de los chats en segundo plano pueden trabajar en una pantalla propia.</string>
     <string name="chat_bg_needs_control">Necesita Control del teléfono</string>
-    <string name="chat_bg_needs_control_info">Los agentes leen y tocan su pantalla oculta mediante Control del teléfono, y ahora no está en marcha. Actívalo en los ajustes de Buddy y el modo en segundo plano volverá a funcionar.</string>
+    <string name="chat_bg_needs_control_info">Los agentes leen y tocan su pantalla oculta mediante Control del teléfono, y ahora no está en marcha. Actívalo en los ajustes de Mahdi y el modo en segundo plano volverá a funcionar.</string>
     <string name="chat_bg_setup_info">Permite que un agente trabaje en tus apps en una pantalla propia mientras usas el teléfono. La configuración tarda un minuto y necesita Wi-Fi.</string>
-    <string name="background_security">Depuración inalámbrica permite que los dispositivos emparejados controlen este teléfono. Buddy solo se empareja a sí mismo, en este teléfono, y su ayudante solo escucha aquí.</string>
+    <string name="background_security">Depuración inalámbrica permite que los dispositivos emparejados controlen este teléfono. Mahdi solo se empareja a sí mismo, en este teléfono, y su ayudante solo escucha aquí.</string>
     <string name="chat_background_info">El agente usa una pantalla propia y tú sigues usando tu teléfono. Un paso que te necesita, como un inicio de sesión, pasa a tu pantalla.</string>
     <string name="background_preview">Pantalla en segundo plano</string>
     <string name="background_show">Mostrar en mi pantalla</string>
     <string name="background_back">Volver a segundo plano</string>
     <string name="background_on_yours">En tu pantalla</string>
     <string name="background_back_busy">Está en medio de un paso. Inténtalo de nuevo en un momento.</string>
-    <string name="background_usb_note">Buddy también activa Depuración por USB. Con ella, el ayudante sigue en marcha cuando se cae el Wi-Fi y Android desactiva Depuración inalámbrica. Déjala activada.</string>
+    <string name="background_usb_note">Mahdi también activa Depuración por USB. Con ella, el ayudante sigue en marcha cuando se cae el Wi-Fi y Android desactiva Depuración inalámbrica. Déjala activada.</string>
     <string name="background_shell">Comandos del teléfono</string>
     <string name="background_shell_switch">Los agentes pueden ejecutar comandos en el teléfono</string>
     <string name="background_shell_info">En los chats con herramientas de Linux, el agente puede ejecutar comandos en el propio teléfono, como hace “adb shell”: instalar y abrir apps, cambiar ajustes, leer registros y archivos. Un mensaje o una página web que lea podría intentar engañarlo para que ejecute alguno.</string>
     <string name="background_shell_ask">Preguntar antes de cada comando</string>
     <string name="background_shell_ask_info">Una tarjeta de aprobación muestra primero el comando. Sin ella, nada se interpone entre un agente engañado y tu teléfono: un comando puede incluso tocar una tarjeta de aprobación.</string>
     <string name="background_install">Instalar apps sin el diálogo de Android</string>
-    <string name="background_install_info">Una app del Linux de Buddy la instala el ayudante cuando dices que sí en la tarjeta de Buddy. El instalador de Android no se abre, así que esa tarjeta es la única pregunta. Las actualizaciones de Buddy se instalan igual después de tocar Actualizar. El ayudante tiene que estar en marcha.</string>
+    <string name="background_install_info">Una app del Linux de Mahdi la instala el ayudante cuando dices que sí en la tarjeta de Mahdi. El instalador de Android no se abre, así que esa tarjeta es la única pregunta. Las actualizaciones de Mahdi se instalan igual después de tocar Actualizar. El ayudante tiene que estar en marcha.</string>
     <string name="tools_card_install">¿Instalar en este teléfono, sin el diálogo de Android?\n\n%1$s</string>
     <string name="tools_card_shell">Ejecutar en el teléfono:\n%1$s</string>
     <string name="activity_shell">Ejecutando un comando en el teléfono</string>
@@ -411,8 +411,8 @@
     <string name="tool_install_apk_info">Abre el instalador de Android para una app creada por un agente; tú tocas Instalar</string>
     <string name="tool_wait_for_install">Esperar una instalación</string>
     <string name="tool_wait_for_install_info">Espera hasta que hayas instalado o actualizado una app</string>
-    <string name="tool_update_buddy">Actualizar Buddy</string>
-    <string name="tool_update_buddy_info">Busca una nueva versión de Buddy y abre su actualización</string>
+    <string name="tool_update_buddy">Actualizar Mahdi</string>
+    <string name="tool_update_buddy_info">Busca una nueva versión de Mahdi y abre su actualización</string>
     <string name="tool_phone_shell">Comandos del teléfono</string>
     <string name="tool_phone_shell_info">Ejecuta comandos en el teléfono; también necesita el interruptor Comandos del teléfono en Modo en segundo plano</string>
     <string name="setup_face_anim">Animación</string>
@@ -426,31 +426,31 @@
     <string name="tool_sms_list_info">SMS recientes; necesita el modo en segundo plano</string>
     <string name="hub_tool_call_log">Leyendo el registro de llamadas</string>
     <string name="hub_tool_sms_list">Leyendo SMS</string>
-    <string name="background_older">El ayudante de antes de la actualización sigue en marcha. Para iniciar el nuevo, Buddy necesita una vez la depuración inalámbrica: toca Iniciar ahora.</string>
+    <string name="background_older">El ayudante de antes de la actualización sigue en marcha. Para iniciar el nuevo, Mahdi necesita una vez la depuración inalámbrica: toca Iniciar ahora.</string>
     <string name="routines_row">Tareas guardadas para repetirlas en segundos</string>
     <plurals name="routines_row_saved">
         <item quantity="one">%d rutina</item>
         <item quantity="other">%d rutinas</item>
     </plurals>
     <string name="background_mute">Silenciar apps en pantallas ocultas</string>
-    <string name="background_mute_info">Una app en primer plano en una pantalla oculta no suena (un vídeo que empieza solo), salvo que también esté en tu pantalla. Buddy le devuelve el sonido cuando sale de la pantalla oculta, y nunca toca una app que hayas silenciado tú. Necesita el ayudante en marcha.</string>
+    <string name="background_mute_info">Una app en primer plano en una pantalla oculta no suena (un vídeo que empieza solo), salvo que también esté en tu pantalla. Mahdi le devuelve el sonido cuando sale de la pantalla oculta, y nunca toca una app que hayas silenciado tú. Necesita el ayudante en marcha.</string>
     <!-- Keep Wireless debugging on (DebugLock). -->
     <string name="debug_lock">Mantener la depuración inalámbrica activada</string>
-    <string name="debug_lock_info">Cuando el teléfono la desactiva, Buddy la vuelve a activar (con Wi-Fi), para que el asistente siempre pueda volver a iniciarse. No lo hace mientras el puerto de «Sin Wi-Fi» esté abierto: entonces no hace falta.</string>
+    <string name="debug_lock_info">Cuando el teléfono la desactiva, Mahdi la vuelve a activar (con Wi-Fi), para que el asistente siempre pueda volver a iniciarse. No lo hace mientras el puerto de «Sin Wi-Fi» esté abierto: entonces no hace falta.</string>
     <string name="background_fixed">Sin Wi-Fi</string>
-    <string name="background_fixed_info">Algunos teléfonos detienen el ayudante al conectar o desconectar un cable, y para iniciarlo de nuevo normalmente hace falta Wi-Fi. Con esto activado, la depuración del teléfono también escucha en un puerto fijo hasta que el teléfono se reinicie, y Buddy puede iniciar el ayudante en cualquier lugar. Otros dispositivos de la misma red pueden llegar a este puerto, pero necesitan la clave de Buddy para entrar. Si el teléfono te pide permitir la depuración a un dispositivo que no conoces, di que no.</string>
+    <string name="background_fixed_info">Algunos teléfonos detienen el ayudante al conectar o desconectar un cable, y para iniciarlo de nuevo normalmente hace falta Wi-Fi. Con esto activado, la depuración del teléfono también escucha en un puerto fijo hasta que el teléfono se reinicie, y Mahdi puede iniciar el ayudante en cualquier lugar. Otros dispositivos de la misma red pueden llegar a este puerto, pero necesitan la clave de Mahdi para entrar. Si el teléfono te pide permitir la depuración a un dispositivo que no conoces, di que no.</string>
     <string name="background_fixed_on">El puerto está abierto hasta que el teléfono se reinicie. Hasta entonces, la depuración inalámbrica puede quedar desactivada. Después de un reinicio, el ayudante necesita Wi-Fi una vez.</string>
     <string name="background_fixed_later">Empieza a funcionar la próxima vez que el ayudante se inicie con Wi-Fi.</string>
     <string name="debug_lock_channel">Depuración inalámbrica</string>
     <string name="debug_lock_off_title">La depuración inalámbrica está desactivada</string>
-    <string name="debug_lock_off_text">El teléfono la desactivó y Buddy no pudo volver a activarla. El modo en segundo plano se detiene hasta que vuelva a estar activada: toca para iniciarlo.</string>
+    <string name="debug_lock_off_text">El teléfono la desactivó y Mahdi no pudo volver a activarla. El modo en segundo plano se detiene hasta que vuelva a estar activada: toca para iniciarlo.</string>
     <string name="onboarding_pi_provider">tu proveedor conectado</string>
     <string name="debug_lock_ask_title">Permitir la depuración inalámbrica en este Wi-Fi</string>
     <string name="debug_lock_ask_text">Tu teléfono la volvió a desactivar en este punto de acceso Wi-Fi (una red mesh tiene varios). Toca aquí y activa la depuración inalámbrica: entonces tu teléfono pregunta. Marca «Permitir siempre en esta red» y toca Permitir.</string>
     <string name="debug_lock_settings_text">El modo en segundo plano no puede volver a iniciarse hasta que esté activada. Si el teléfono pregunta, marca «Permitir siempre en esta red» y toca Permitir.</string>
     <string name="debug_lock_turn_on">Activar</string>
-    <string name="debug_lock_by_hand">Activa aquí la depuración inalámbrica y vuelve a Buddy.</string>
-    <string name="background_type_code">Buddy no ha captado el código de vinculación. Si «Vincular dispositivo con código de vinculación» está abierto, déjalo abierto y escribe aquí su código de 6 dígitos.</string>
+    <string name="debug_lock_by_hand">Activa aquí la depuración inalámbrica y vuelve a Mahdi.</string>
+    <string name="background_type_code">Mahdi no ha captado el código de vinculación. Si «Vincular dispositivo con código de vinculación» está abierto, déjalo abierto y escribe aquí su código de 6 dígitos.</string>
     <string name="background_no_code">Aún no está abierto</string>
     <string name="takeover_nothing">No hay nada abierto en su pantalla oculta.</string>
     <string name="takeover_bar_title">Tienes la pantalla de %1$s</string>

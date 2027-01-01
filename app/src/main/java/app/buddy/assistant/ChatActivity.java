@@ -5123,7 +5123,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         java.util.List<Object[]> items = new java.util.ArrayList<>();
         if (!m.text.isEmpty()) { // (files only: nothing to copy or quote)
             items.add(new Object[]{R.drawable.ms_content_copy, R.string.chat_copy, (Runnable) () -> {
-                c.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Buddy", m.text));
+                c.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Mahdi", m.text));
                 copied.run();
             }});
             if (quote != null) items.add(new Object[]{R.drawable.ms_format_quote, R.string.chat_quote, quote});
@@ -5309,7 +5309,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
 
     private void copyOnLongPress(View v, java.util.function.Supplier<String> text) {
         v.setOnLongClickListener(x -> {
-            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Buddy", text.get()));
+            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Mahdi", text.get()));
             Toast.makeText(this, R.string.chat_copied, Toast.LENGTH_SHORT).show();
             return true;
         });

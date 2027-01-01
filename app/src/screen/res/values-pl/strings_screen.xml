@@ -3,9 +3,9 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Wznów</string>
-    <string name="control_title">Buddy używa twojego telefonu</string>
+    <string name="control_title">Mahdi używa twojego telefonu</string>
     <string name="control_text">Nie dotykaj ekranu, dopóki nie skończy, albo kliknij Zatrzymaj, by przejąć kontrolę.</string>
-    <string name="pause_call_ended_title">Połączenie zakończone · Buddy wstrzymany</string>
+    <string name="pause_call_ended_title">Połączenie zakończone · Mahdi wstrzymany</string>
     <string name="pause_call_ended_text">Dotknij, by wznowić zadanie</string>
 
     <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
@@ -78,7 +78,7 @@
     <string name="routines_step_wait">Czekaj</string>
     <string name="routines_blanks_info">Co ma wpisać tym razem?</string>
     <string name="routines_blanks_need">Wypełnij każde pole.</string>
-    <string name="routines_need_access">Usługa ułatwień dostępu Buddy jest wyłączona, więc nie może on używać ekranu.</string>
+    <string name="routines_need_access">Usługa ułatwień dostępu Mahdi jest wyłączona, więc nie może on używać ekranu.</string>
     <string name="routines_done_title">„%1$s” gotowa</string>
     <string name="routines_done_text">Wszystkie kroki się udały.</string>
     <string name="routines_stopped_title">„%1$s” zatrzymała się</string>
