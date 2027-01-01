@@ -511,9 +511,15 @@ public class CheckActivity extends Screen {
                     .appendQueryParameter("agent", Account.nameOf(Prefs.backend(this))) // a dropdown may not take it: in extra too
                     .appendQueryParameter("extra", extra)
                     .build();
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, u));
-            } catch (Exception ignored) {
+            Intent viewIntent = new Intent(Intent.ACTION_VIEW, u);
+            if (viewIntent.resolveActivity(getPackageManager()) != null) {
+                try {
+                    startActivity(viewIntent);
+                } catch (Exception e) {
+                    Toast.makeText(this, R.string.signin_no_browser, Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(this, R.string.signin_no_browser, Toast.LENGTH_SHORT).show();
             }
         });
     }

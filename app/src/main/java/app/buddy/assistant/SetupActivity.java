@@ -1635,9 +1635,15 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 v -> startActivity(new Intent(this, StorageActivity.class))));
         fullRows("updates", g);
         g.addView(linkRow(this, getString(R.string.setup_help), getString(R.string.setup_help_info), null, v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Edition.GUIDE_URL)));
-            } catch (Exception ignored) {
+            Intent viewIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(Edition.GUIDE_URL));
+            if (viewIntent.resolveActivity(getPackageManager()) != null) {
+                try {
+                    startActivity(viewIntent);
+                } catch (Exception e) {
+                    Toast.makeText(this, R.string.signin_no_browser, Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(this, R.string.signin_no_browser, Toast.LENGTH_SHORT).show();
             }
         }));
         g.addView(linkRow(this, getString(R.string.check_title), getString(R.string.check_info), null,
