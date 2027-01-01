@@ -2358,7 +2358,7 @@ final class Ui {
     }
 
     /** Buddy's home on GitHub. */
-    static final String REPO = "https://github.com/m777m44/MAHDI-ANDROID";
+    static final String REPO = "https://github.com/zxcvbnm0099/MAHDI-ANDROID";
 
     /**
      * A sheet's buttons side by side, each as wide as the others, or one under the other when a label doesn't fit: a

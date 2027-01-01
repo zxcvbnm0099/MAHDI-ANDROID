@@ -37,7 +37,7 @@ import static app.buddy.assistant.Ui.*;
  * notifications.
  */
 public class CheckActivity extends Screen {
-    private static final String ISSUES = "https://github.com/m777m44/MAHDI-ANDROID/issues/new?template=bug_report.yml";
+    private static final String ISSUES = "https://github.com/zxcvbnm0099/MAHDI-ANDROID/issues/new?template=bug_report.yml";
     /** About what an agent, node and Alpine's packages need to install or update. */
     static final long SPACE_NEEDED = 1024L * 1024 * 1024;
 
