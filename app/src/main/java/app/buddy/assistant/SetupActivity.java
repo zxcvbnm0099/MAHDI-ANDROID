@@ -561,7 +561,15 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
     private void appearanceSection() {
         LinearLayout ap = card();
         ap.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 16));
-        ap.addView(fieldLabel(getString(R.string.setup_theme_mode), null));
+        ap.addView(fieldLabel(getString(R.string.mahdi_lang_title), AppLocale.label(this)));
+        String curLang = AppLocale.code(this);
+        String quickSel = ("ar".equals(curLang) || "en".equals(curLang) || curLang.isEmpty()) ? curLang : "";
+        ap.addView(segmented(this, AppLocale.quickOptions(this), quickSel, false, v -> {
+            if (!v.equals(AppLocale.code(this))) AppLocale.select(this, v);
+        }), topGap(8));
+        ap.addView(linkRow(this, getString(R.string.mahdi_lang_more), AppLocale.label(this), null, v -> languageSheet()),
+                topGap(4));
+        ap.addView(fieldLabel(getString(R.string.setup_theme_mode), null), topGap(16));
         ap.addView(segmented(this, Theme.modes(this), Prefs.themeMode(this), false, v -> {
             Prefs.setThemeMode(this, v);
             themeChanged();
@@ -1929,6 +1937,22 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
     // ------------------------------------------------------- download server
 
     /** "Default", "USTC · Mainland China", or the user's own address. */
+    /** Opens a sheet to pick any supported app language (including full Arabic RTL). */
+    private void languageSheet() {
+        LinearLayout c = column(this);
+        c.addView(title(this, getString(R.string.mahdi_lang_title), 18));
+        final Dialog[] box = new Dialog[1];
+        String cur = AppLocale.code(this);
+        for (String[] opt : AppLocale.options(this)) {
+            c.addView(mirrorChoice(opt[1], null, opt[0].equals(cur), v -> {
+                if (box[0] != null) box[0].dismiss();
+                if (!opt[0].equals(cur)) AppLocale.select(this, opt[0]);
+            }), full());
+        }
+        box[0] = bottomSheet(this, c);
+        box[0].show();
+    }
+
     private String mirrorLabel(Mirrors.M m) {
         if (m.id.isEmpty()) return getString(R.string.setup_mirror_default);
         if (Mirrors.CUSTOM.equals(m.id)) return m.alpine;

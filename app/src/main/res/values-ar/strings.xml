@@ -3276,4 +3276,13 @@
     <string name="mahdi_update_installing">جارٍ تثبيت التحديث فوق النسخة الحالية…</string>
     <string name="mahdi_update_install_failed">فشل التثبيت الداخلي: %1$s</string>
     <string name="mahdi_update_signature_mismatch">النسخة المثبتة حالياً موقّعة بمفتاح مختلف. احذفها مرة واحدة ثم ثبّت هذا الإصدار — بعد ذلك ستُثبّت كل التحديثات القادمة فوقه مباشرة.</string>
+
+    <!-- MAHDI-ANDROID v4.0.3 language switcher -->
+    <string name="mahdi_lang_title">لغة التطبيق</string>
+    <string name="mahdi_lang_more">المزيد من اللغات</string>
+    <string name="mahdi_lang_system">النظام</string>
+    <string name="mahdi_lang_ar">العربية</string>
+    <string name="mahdi_lang_en">English</string>
+    <string name="mahdi_lang_fr">Français</string>
+    <string name="mahdi_lang_es">Español</string>
 </resources>

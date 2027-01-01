@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.0.3] - MAHDI-ANDROID (2027-01-01)
+
+### Added (Full In-App Arabic RTL Language Switcher)
+- **`AppLocale.java`**: Complete language switcher supporting **Arabic (full RTL)**, English, French, Spanish, and System default across Android 11–16+ (`LocaleManager.setApplicationLocales` on API 33+, `Configuration.setLocale` + `setLayoutDirection` context wrapping on API 30–32, and `DecorView.setLayoutDirection(RTL)`).
+- **`BuddyApp.java` & `Screen.java`**: Attached `AppLocale.wrap()` in `attachBaseContext()`, applied RTL window direction in `onCreate()`, and auto-recreated screens in `onResume()` whenever the language changes.
+- **`SetupActivity.java` (Settings → Appearance)**: Added a segmented quick switcher (**System / العربية / English**) and a full language picker sheet (**System / العربية / English / Français / Español**).
+- **`MainActivity.java`**: Added a compact one-tap **`ع` / `EN`** toggle button right on the top bar for instant switching to Arabic RTL and back.
+- **Localization**: Verified all Arabic strings complete (`main`: 2701/2701, `full`: 379/379, `screen`: 86/86) and added new language-switcher strings across all 20 locales.
+
 ## [4.0.2] - MAHDI-ANDROID (2027-01-01)
 
 ### Added (In-App Live Updater & Permanent Single Signing Key)

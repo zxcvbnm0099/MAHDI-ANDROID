@@ -324,6 +324,14 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             arch.setOnClickListener(v -> setArchivedView(!showArchived));
             top.addView(arch, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
         }
+        boolean ar = AppLocale.isArabic(this);
+        TextView langBtn = monoText(this, ar ? "EN" : "ع", 13, ACCENT_TEXT);
+        langBtn.setGravity(Gravity.CENTER);
+        langBtn.setContentDescription(getString(R.string.mahdi_lang_title));
+        langBtn.setBackgroundResource(ripple(this, true));
+        langBtn.setOnClickListener(v -> AppLocale.select(this, ar ? "en" : "ar"));
+        top.addView(langBtn, new LinearLayout.LayoutParams(dp(this, 36), dp(this, 44)));
+
         Sideload updates = Sideload.get();
         if (updates != null) {
             boolean avail = updates.hasUpdate();

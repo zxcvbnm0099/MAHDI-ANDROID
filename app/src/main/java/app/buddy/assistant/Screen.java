@@ -7,12 +7,20 @@ import android.os.Bundle;
 /** Base for Buddy's screens: applies the theme and rebuilds when the appearance settings change. */
 abstract class Screen extends Activity {
     private String themeKey;
+    private String localeCode;
+
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(AppLocale.wrap(base));
+    }
 
     @Override
     protected void onCreate(Bundle state) {
         Theme.apply(this);
         themeKey = Theme.key();
+        localeCode = AppLocale.code(this);
         super.onCreate(state);
+        AppLocale.applyWindowDirection(this);
         // (what agents may do is decided on these screens: no other app's window may cover what they say)
         if (Build.VERSION.SDK_INT >= 31) getWindow().setHideOverlayWindows(true);
         STACK.add(this);
@@ -40,7 +48,7 @@ abstract class Screen extends Activity {
         Edition.restoreAccess(this); // before the screen says the service is off: Buddy may switch it back on itself
         Edition.checkOffList(this); // (an Off saved while Android still listed the service: does it still stand?)
         Theme.load(this);
-        if (!Theme.key().equals(themeKey)) {
+        if (!Theme.key().equals(themeKey) || !AppLocale.code(this).equals(localeCode)) {
             madeAgain = true;
             recreate();
             return;

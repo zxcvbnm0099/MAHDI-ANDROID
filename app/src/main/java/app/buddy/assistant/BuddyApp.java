@@ -8,6 +8,11 @@ public class BuddyApp extends Application {
     private static Context ctx;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLocale.wrap(base));
+    }
+
+    @Override
     public void onCreate() {
         super.onCreate();
         ctx = this;
