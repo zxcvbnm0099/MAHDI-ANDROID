@@ -148,7 +148,34 @@ unlink_hard() {
 
 set -o pipefail
 : >"$LOG"
-v=${BUDDY_UPDATE_VERSION:-$(npm view "$pkg" version 2>>"$LOG" | num)}
+
+# Retry helper with exponential backoff for transient network failures.
+retry_cmd() {
+  local attempts=3 delay=2 i=1
+  while true; do
+    "$@" && return 0
+    if [ "$i" -ge "$attempts" ]; then return 1; fi
+    echo "buddy-update: attempt $i failed, retrying in ${delay}s..." >&2
+    sleep "$delay"
+    delay=$((delay * 2))
+    i=$((i + 1))
+  done
+}
+
+# Pre-check available disk space (at least 512 MB recommended for agent install/update).
+check_disk_space() {
+  local dir=$1 min_mb=${2:-512} target=$dir avail_mb
+  while [ ! -d "$target" ] && [ "$target" != "/" ]; do target=$(dirname "$target"); done
+  avail_mb=$(df -Pm "$target" 2>/dev/null | awk 'NR==2 {print $4}')
+  case "$avail_mb" in
+    ''|*[!0-9]*) return 0 ;;
+  esac
+  if [ "$avail_mb" -lt "$min_mb" ]; then
+    fail install "Not enough free disk space (${avail_mb} MB available, ${min_mb} MB required)."
+  fi
+}
+
+v=${BUDDY_UPDATE_VERSION:-$(retry_cmd npm view "$pkg" version 2>>"$LOG" | num)}
 [ -n "$v" ] || { tail -n 3 "$LOG"; fail find "Couldn't find $pkg's newest version on npm."; }
 echo "BUDDY_TO $v"
 have=$(version_in "$BIN") || have=
@@ -158,6 +185,7 @@ if [ "$have" = "$v" ] && { [ "$a" != copilot ] || [ -f "$C/$v/.extraction-comple
 fi
 
 mkdir -p "$NEW" || fail install "Couldn't make $NEW."
+check_disk_space "$NEW" 512
 # (beside npm, for as long as it runs: what it has fetched, of how much. Without it the update is the same)
 looks=""
 trap '[ -z "$looks" ] || kill "$looks" 2>/dev/null' EXIT
@@ -165,7 +193,7 @@ if [ -z "${BUDDY_UPDATE_SPEC:-}" ] && [ -f "${0%/*}/buddy-progress" ]; then
   sh "${0%/*}/buddy-progress" npm "$pkg@$v" $flags 2>/dev/null </dev/null 9>&- &
   looks=$!
 fi
-npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
+retry_cmd npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
   || fail install "npm couldn't install $pkg $v."
 [ -z "$looks" ] || kill "$looks" 2>/dev/null
 looks=""
@@ -244,4 +272,7 @@ case $a in
     mkdir -p /root/.local/bin && ln -sf /root/bin/buddy-copilot /root/.local/bin/copilot ;;
 esac
 gone "${NEW:?}"
+if ! PATH="$BIN:$PATH" command -v "$bin" >/dev/null 2>&1; then
+  fail broken "$bin was installed but is not found in PATH ($BIN)."
+fi
 echo "VER=$got"
