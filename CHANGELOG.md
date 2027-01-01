@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.0.2] - MAHDI-ANDROID (2027-01-01)
+
+### Added (In-App Live Updater & Permanent Single Signing Key)
+- **Permanent single signing keystore**: Configured GitHub Actions to sign every release with the same persistent PKCS12 key (`BUDDY_KEYSTORE_BASE64`, `BUDDY_KEYSTORE_PASSWORD`, `BUDDY_KEY_ALIAS`) and refuse tag releases without it, so every future update installs cleanly directly over the existing version without uninstalling.
+- **In-app Update button (`MainActivity.java`)**: Added a dedicated Update button in the top bar that highlights in the accent color whenever a newer release is detected.
+- **Live instant release detection (`Updates.java`, `Sideload.java`, `FullSideload.java`)**: Polls GitHub Releases every 60 s while the app is open (`Cache-Control: no-cache`), refreshes the header button state immediately, and automatically opens the update sheet once per new version. Background check interval shortened from 24 h to 15 min.
+- **Permanent APK download URL + progress bar (`Updates.java`)**: Downloads from `https://github.com/zxcvbnm0099/MAHDI-ANDROID/releases/latest/download/MAHDI-ANDROID.apk` (with redirect following and no-cache headers) and displays a horizontal progress bar with live percentage (`0%`–`100%`) and bytes downloaded/total.
+- **In-app installation (`Updates.java`, `UpdateInstallReceiver.java`, `app/src/full/AndroidManifest.xml`)**: Installs silently via the Background helper when alive, or streams directly into Android's `PackageInstaller.Session` with in-place overlay prompt and clear signature-mismatch guidance (`STATUS_FAILURE_CONFLICT`).
+- **Localization**: Added in-app updater strings across all 20 locales (`values-ar`, `values-fr`, `values-es`, etc.).
+
 ## [4.0.1] - MAHDI-ANDROID (2027-01-01)
 
 ### Fixed (All 10 Agents — DNS & Mirror Resilience)

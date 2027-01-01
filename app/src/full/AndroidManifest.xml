@@ -98,6 +98,11 @@
             android:name=".Updates"
             android:exported="false" />
 
+        <!-- In-app PackageInstaller session callback receiver for seamless updates over the existing install. -->
+        <receiver
+            android:name=".UpdateInstallReceiver"
+            android:exported="false" />
+
         <!-- Restores phone control accessibility service after reboot or app update if still enabled by the user. -->
         <receiver
             android:name=".AccessRestartReceiver"

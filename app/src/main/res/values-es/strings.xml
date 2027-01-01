@@ -3459,4 +3459,12 @@
     <string name="mahdi_lock_prompt">Desbloquear MAHDI-ANDROID</string>
     <string name="mahdi_widget_chat">Nuevo chat</string>
     <string name="mahdi_widget_health">Salud</string>
+
+    <!-- MAHDI-ANDROID v4.0.2 in-app updater -->
+    <string name="mahdi_update_btn_check">Buscar actualizaciones</string>
+    <string name="mahdi_update_progress">Descargando actualización: %1$d%% (%2$s / %3$s)</string>
+    <string name="mahdi_update_progress_indeterminate">Descargando actualización: %1$s…</string>
+    <string name="mahdi_update_installing">Instalando actualización sobre la versión actual…</string>
+    <string name="mahdi_update_install_failed">Error en la instalación interna: %1$s</string>
+    <string name="mahdi_update_signature_mismatch">La versión instalada tiene una firma diferente. Desinstálala una vez e instala esta versión; las futuras actualizaciones se instalarán encima directamente.</string>
 </resources>

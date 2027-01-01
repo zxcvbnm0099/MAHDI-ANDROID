@@ -3118,4 +3118,12 @@
     <string name="mahdi_lock_prompt">Unlock MAHDI-ANDROID</string>
     <string name="mahdi_widget_chat">New chat</string>
     <string name="mahdi_widget_health">Health</string>
+
+    <!-- MAHDI-ANDROID v4.0.2 in-app updater -->
+    <string name="mahdi_update_btn_check">Check for updates</string>
+    <string name="mahdi_update_progress">Downloading update: %1$d%% (%2$s / %3$s)</string>
+    <string name="mahdi_update_progress_indeterminate">Downloading update: %1$s…</string>
+    <string name="mahdi_update_installing">Installing update in place…</string>
+    <string name="mahdi_update_install_failed">In-app install failed: %1$s</string>
+    <string name="mahdi_update_signature_mismatch">This installed copy uses a different signature. Uninstall it once, then install this release — all future updates will install directly over it.</string>
 </resources>

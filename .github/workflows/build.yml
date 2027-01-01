@@ -67,21 +67,28 @@ jobs:
           KEY_ALIAS: ${{ secrets.BUDDY_KEY_ALIAS }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
             echo "BUDDY_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
             echo "BUDDY_KEY_ALIAS=${KEY_ALIAS:-mahdi}" >> "$GITHUB_ENV"
+            echo "BUDDY_KEY_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "Using persistent release signing keystore (alias: ${KEY_ALIAS:-mahdi})."
+            keytool -list -v -keystore "$RUNNER_TEMP/release.p12" -storepass "$KEYSTORE_PASSWORD" -alias "${KEY_ALIAS:-mahdi}" | grep -E "SHA256:|Owner:|Valid from:" || true
           else
-            # Generate a self-signed release key so the published APK is installable on Android.
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+              echo "::error::BUDDY_KEYSTORE_BASE64 secret is missing! Refusing to sign a release with a random key (would break in-place updates)."
+              exit 1
+            fi
             PW="$(openssl rand -hex 16)"
             echo "::add-mask::$PW"
             keytool -genkeypair -v -noprompt \
-              -keystore "$RUNNER_TEMP/release.jks" \
+              -keystore "$RUNNER_TEMP/release.p12" \
+              -storetype PKCS12 \
               -alias mahdi \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$PW" -keypass "$PW" \
               -dname "CN=MAHDI-ANDROID, O=MAHDI, C=US"
-            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
             echo "BUDDY_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
             echo "BUDDY_KEY_ALIAS=mahdi" >> "$GITHUB_ENV"
             echo "BUDDY_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
@@ -96,7 +103,7 @@ jobs:
 
       - name: Remove signing keystore
         if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks"
+        run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/release.p12"
 
       - name: Collect and verify APK
         run: |

@@ -39,12 +39,23 @@ import static app.buddy.assistant.Ui.*;
  */
 public final class Updates extends BroadcastReceiver {
     /** For the agent (update_buddy), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (buddy.apk), or with Obtainium "
-            + "for automatic updates (see " + REPO + "#updating).";
+    static final String PERMANENT_APK_URL = REPO + "/releases/latest/download/MAHDI-ANDROID.apk";
+    static final String MANUAL = "You can also get it at " + PERMANENT_APK_URL + " (or " + REPO + "/releases/latest).";
     private static final String API = "https://api.github.com/repos/zxcvbnm0099/MAHDI-ANDROID/releases/latest";
     private static final String CHANNEL = "updates", ACTION_MUTE = "app.mahdi.android.MUTE_UPDATES";
     private static final int ID = 3;
-    private static final long DAY = 24 * 3600_000L;
+    private static final long CHECK_INTERVAL_MS = 15 * 60_000L;
+    private static final long LIVE_COOLDOWN_MS = 20_000L;
+    static volatile boolean hasUpdate;
+    static volatile String latestVersion = "";
+    private static volatile long lastLiveCheckAt;
+    private static volatile String autoShownVersion = "";
+    private static volatile boolean sheetOpen;
+
+    /** Callback for live in-app APK download progress (0..100, or -1 if total size unknown). */
+    interface ProgressListener {
+        void onProgress(int percent, long downloadedBytes, long totalBytes);
+    }
 
     /** The latest release. */
     static final class Release {
@@ -74,21 +85,34 @@ public final class Updates extends BroadcastReceiver {
         }
     }
 
-    /** Asks GitHub (network: call off the main thread). */
+    /** Asks GitHub (network: call off the main thread). Always disables cache so new releases appear immediately. */
     static Release latest() throws Exception {
         JSONObject rel = new JSONObject(get(API));
         String apk = null;
         JSONArray assets = rel.optJSONArray("assets");
         for (int i = 0; assets != null && i < assets.length(); i++) {
             JSONObject a = assets.getJSONObject(i);
+            String name = a.optString("name");
             String url = a.optString("browser_download_url");
-            if ("buddy.apk".equals(a.optString("name")) && url.startsWith(REPO + "/releases/download/")) apk = url;
+            if (!url.startsWith(REPO + "/releases/download/")) continue;
+            if ("MAHDI-ANDROID.apk".equals(name)) {
+                apk = url;
+                break;
+            }
+            if (apk == null && (name.startsWith("MAHDI-ANDROID") && name.endsWith(".apk") || "buddy.apk".equals(name))) {
+                apk = url;
+            }
         }
-        return new Release(rel.optString("tag_name").replaceFirst("^v", ""), rel.optString("body").trim(), apk);
+        String ver = rel.optString("tag_name").replaceFirst("^v", "");
+        if (apk == null && !ver.isEmpty()) apk = PERMANENT_APK_URL;
+        Release r = new Release(ver, rel.optString("body").trim(), apk);
+        hasUpdate = r.newer();
+        latestVersion = r.version;
+        return r;
     }
 
     /** Result of {@link #install}: the installer is open, or Android's "allow installs" page is (then try again). */
-    static final String OPENED = "opened", NEEDS_PERMISSION = "permission";
+    static final String OPENED = "opened", NEEDS_PERMISSION = "permission", SIGNATURE_MISMATCH = "signature_mismatch";
 
     /**
      * Downloads the release's buddy.apk, checks it's a newer Buddy, and opens Android's installer (network: off the
@@ -103,17 +127,39 @@ public final class Updates extends BroadcastReceiver {
 
     /** {@link #install(Context, Release)}; with user, what went wrong is in the user's language (for the sheet). */
     private static String install(Context c, Release r, boolean user) {
-        if (r.apkUrl == null) return user ? c.getString(R.string.update_error_no_apk) : "The release has no buddy.apk yet.";
+        return install(c, r, user, null);
+    }
+
+    /** Downloads the APK via the permanent/release URL with live progress updates and installs inside the app flow. */
+    private static String install(Context c, Release r, boolean user, ProgressListener progress) {
+        String downloadUrl = r.apkUrl != null ? r.apkUrl : PERMANENT_APK_URL;
         File out = FilesProvider.apkFile(c);
         try {
-            HttpURLConnection h = (HttpURLConnection) new URL(r.apkUrl).openConnection();
-            h.setConnectTimeout(10000);
-            h.setReadTimeout(60000);
+            HttpURLConnection h = openFollowRedirects(downloadUrl, 5);
+            long total = h.getContentLengthLong();
+            long done = 0;
+            long lastNotifyAt = 0;
+            int lastPct = -2;
             try (InputStream in = h.getInputStream(); OutputStream o = new FileOutputStream(out)) {
-                copy(in, o);
+                byte[] buf = new byte[32 * 1024];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    o.write(buf, 0, n);
+                    done += n;
+                    if (progress != null) {
+                        int pct = total > 0 ? (int) Math.min(100L, done * 100L / total) : -1;
+                        long now = System.currentTimeMillis();
+                        if (pct != lastPct || now - lastNotifyAt >= 120L || done == total) {
+                            lastPct = pct;
+                            lastNotifyAt = now;
+                            progress.onProgress(pct, done, total);
+                        }
+                    }
+                }
             } finally {
                 h.disconnect();
             }
+            if (progress != null) progress.onProgress(100, done, total > 0 ? total : done);
         } catch (IOException e) {
             return user ? c.getString(R.string.update_error_download, e.getMessage())
                     : "The download failed (" + e.getMessage() + ").";
@@ -123,12 +169,10 @@ public final class Updates extends BroadcastReceiver {
             return user ? c.getString(R.string.update_error_not_newer)
                     : "The downloaded file isn't a newer Buddy, so it wasn't opened.";
         }
-        // the user's own tap on Update, and they chose installs without Android's dialog: the helper installs it and
-        // opens Buddy again. That only comes back when it didn't install; Android's installer is then the way, as ever.
-        // (an agent's update_buddy still opens the installer: its word that the user said yes isn't the user's tap)
+        // the user's own tap on Update: if background mode's helper is alive, install silently in-place over this version
         quietSaid = null;
-        if (user && Prefs.quietInstall(c) && Background.alive(c)) {
-            cancel(c); // (the "update available" notice: Buddy is replaced before it could take it down)
+        if (user && Background.alive(c)) {
+            cancel(c); // (the "update available" notice: app is replaced before it could take it down)
             quietSaid = Background.installSelf(c, out);
         }
         if (!c.getPackageManager().canRequestPackageInstalls()) {
@@ -136,7 +180,12 @@ public final class Updates extends BroadcastReceiver {
                     Uri.parse("package:" + c.getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return NEEDS_PERMISSION;
         }
+        // Keep the update flow inside the app via PackageInstaller.Session (in-place overlay prompt over this version)
         installerOpened(c, out);
+        if (user && installViaSession(c, out)) {
+            cancel(c);
+            return OPENED;
+        }
         Background.startOnUserScreen(c, new Intent(Intent.ACTION_VIEW)
                 .setDataAndType(FilesProvider.apkUri(), "application/vnd.android.package-archive")
                 // (CLEAR_TASK: a fresh installer, not the last one left in Recents with this same intent; see
@@ -144,6 +193,42 @@ public final class Updates extends BroadcastReceiver {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION));
         cancel(c);
         return OPENED;
+    }
+
+    /** Streams the downloaded APK into Android's PackageInstaller.Session to update in-place without leaving the app. */
+    private static boolean installViaSession(Context c, File apk) {
+        android.content.pm.PackageInstaller installer = c.getPackageManager().getPackageInstaller();
+        int sessionId = -1;
+        try {
+            android.content.pm.PackageInstaller.SessionParams params =
+                    new android.content.pm.PackageInstaller.SessionParams(
+                            android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(c.getPackageName());
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                params.setRequireUserAction(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+            }
+            sessionId = installer.createSession(params);
+            try (android.content.pm.PackageInstaller.Session session = installer.openSession(sessionId);
+                 InputStream in = new java.io.FileInputStream(apk);
+                 OutputStream out = session.openWrite("mahdi-update.apk", 0, apk.length())) {
+                copy(in, out);
+                session.fsync(out);
+                Intent status = new Intent(c, UpdateInstallReceiver.class).setAction(UpdateInstallReceiver.ACTION_STATUS);
+                int flags = PendingIntent.FLAG_UPDATE_CURRENT
+                        | (android.os.Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+                PendingIntent pi = PendingIntent.getBroadcast(c, sessionId, status, flags);
+                session.commit(pi.getIntentSender());
+                return true;
+            }
+        } catch (Exception e) {
+            if (sessionId >= 0) {
+                try {
+                    installer.abandonSession(sessionId);
+                } catch (Exception ignored) {
+                }
+            }
+            return false;
+        }
     }
 
     /** When an installer was last opened: Play's windows count as part of it only for a while after (see Installs). */
@@ -158,13 +243,13 @@ public final class Updates extends BroadcastReceiver {
         pendingPkg = pi == null ? null : pi.packageName;
     }
 
-    // ------------------------------------------------------------ daily check
+    // ------------------------------------------------------------ background & live checks
 
-    /** At most once a day (if Update notices is on): notify once per new version. */
+    /** Checks periodically in the background (if Update notices is on): notify once per new version. */
     static void maybeCheck(Context c) {
         if (!Prefs.updateNotices(c)) return;
         long now = System.currentTimeMillis();
-        if (now - Prefs.updateCheckedAt(c) < DAY) return;
+        if (now - Prefs.updateCheckedAt(c) < CHECK_INTERVAL_MS) return;
         new Thread(() -> {
             try {
                 Release r = latest();
@@ -177,6 +262,33 @@ public final class Updates extends BroadcastReceiver {
                 // offline: try again at the next check
             }
         }).start();
+    }
+
+    /**
+     * Checks GitHub immediately while the app is open so newly published releases appear right away.
+     * Lights up the header Update button via onStateChanged and auto-opens the in-app update sheet once per version.
+     */
+    static void checkLive(Activity a, Runnable onStateChanged) {
+        long now = System.currentTimeMillis();
+        if (now - lastLiveCheckAt < LIVE_COOLDOWN_MS) return;
+        lastLiveCheckAt = now;
+        Handler main = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            Release r;
+            try {
+                r = latest();
+            } catch (Exception ignored) {
+                return;
+            }
+            main.post(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                if (onStateChanged != null) onStateChanged.run();
+                if (r.newer() && !sheetOpen && !r.version.equals(autoShownVersion)) {
+                    autoShownVersion = r.version;
+                    sheet(a, r);
+                }
+            });
+        }, "update-live-check").start();
     }
 
     private static void notify(Context c, Release r) {
@@ -248,6 +360,8 @@ public final class Updates extends BroadcastReceiver {
     }
 
     private static void sheet(Activity a, Release r) {
+        if (sheetOpen) return;
+        sheetOpen = true;
         LinearLayout c = column(a);
         LinearLayout head = row(a);
         head.addView(faceTile(a, 44));
@@ -259,20 +373,62 @@ public final class Updates extends BroadcastReceiver {
         TextView sub = text(a, a.getString(R.string.update_sheet_text, BuildInfo.VERSION), 14, TEXT2);
         sub.setPaddingRelative(0, dp(a, 10), 0, 0);
         c.addView(sub, full());
+        // Live in-app download progress bar + percentage label (hidden until Update is tapped)
+        LinearLayout progressWrap = column(a);
+        progressWrap.setVisibility(View.GONE);
+        LinearLayout.LayoutParams pwp = full();
+        pwp.topMargin = dp(a, 12);
+        TextView progressText = text(a, a.getString(R.string.mahdi_update_progress, 0, "0 MB", "0 MB"), 13, ACCENT_TEXT);
+        android.widget.ProgressBar progressBar = new android.widget.ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setProgress(0);
+        progressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        progressBar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(OUTLINE));
+        progressWrap.addView(progressText, full());
+        LinearLayout.LayoutParams pbp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(a, 10));
+        pbp.topMargin = dp(a, 6);
+        progressWrap.addView(progressBar, pbp);
+        c.addView(progressWrap, pwp);
+
         notes(a, c, new ReleaseNotes(r.shown()));
         Button later = button(a, a.getString(R.string.update_later), false);
         Button update = button(a, a.getString(R.string.update_action), true);
         Dialog d = footerSheet(a, c, sheetButtons(a, later, update), false);
+        d.setOnDismissListener(ignored -> sheetOpen = false);
         lowSheet(c, 0.8f);
         later.setOnClickListener(v -> d.dismiss());
         Handler main = new Handler(Looper.getMainLooper());
         update.setOnClickListener(v -> {
             update.setEnabled(false);
+            later.setEnabled(false);
+            d.setCancelable(false);
             update.setText(R.string.update_downloading);
+            progressWrap.setVisibility(View.VISIBLE);
+            progressBar.setIndeterminate(true);
+            progressText.setText(a.getString(R.string.mahdi_update_progress_indeterminate, "0 KB"));
             new Thread(() -> {
-                String res = install(a, r, true);
+                String res = install(a, r, true, (pct, done, total) -> main.post(() -> {
+                    if (a.isFinishing() || a.isDestroyed()) return;
+                    if (pct >= 0 && total > 0) {
+                        progressBar.setIndeterminate(false);
+                        progressBar.setProgress(pct);
+                        progressText.setText(a.getString(R.string.mahdi_update_progress, pct,
+                                android.text.format.Formatter.formatShortFileSize(a, done),
+                                android.text.format.Formatter.formatShortFileSize(a, total)));
+                    } else {
+                        progressBar.setIndeterminate(true);
+                        progressText.setText(a.getString(R.string.mahdi_update_progress_indeterminate,
+                                android.text.format.Formatter.formatShortFileSize(a, done)));
+                    }
+                }));
                 main.post(() -> {
+                    d.setCancelable(true);
+                    later.setEnabled(true);
                     if (OPENED.equals(res)) {
+                        progressBar.setIndeterminate(false);
+                        progressBar.setProgress(100);
+                        progressText.setText(R.string.mahdi_update_installing);
                         // (the helper couldn't install it: Android's own reason, and its installer is open now)
                         if (quietSaid != null) Toast.makeText(a, quietSaid, Toast.LENGTH_LONG).show();
                         d.dismiss();
@@ -387,11 +543,36 @@ public final class Updates extends BroadcastReceiver {
 
     // ------------------------------------------------------------ helpers
 
+    private static HttpURLConnection openFollowRedirects(String url, int maxHops) throws IOException {
+        String current = url;
+        for (int i = 0; i < maxHops; i++) {
+            HttpURLConnection h = (HttpURLConnection) new URL(current).openConnection();
+            h.setInstanceFollowRedirects(true);
+            h.setUseCaches(false);
+            h.setConnectTimeout(15000);
+            h.setReadTimeout(60000);
+            h.setRequestProperty("Cache-Control", "no-cache");
+            int code = h.getResponseCode();
+            if (code == HttpURLConnection.HTTP_MOVED_PERM || code == HttpURLConnection.HTTP_MOVED_TEMP
+                    || code == HttpURLConnection.HTTP_SEE_OTHER || code == 307 || code == 308) {
+                String loc = h.getHeaderField("Location");
+                h.disconnect();
+                if (loc == null || loc.isEmpty()) throw new IOException("Redirect without Location header");
+                current = new URL(new URL(current), loc).toString();
+                continue;
+            }
+            return h;
+        }
+        throw new IOException("Too many redirects");
+    }
+
     private static String get(String url) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setUseCaches(false);
         h.setConnectTimeout(10000);
         h.setReadTimeout(20000);
         h.setRequestProperty("Accept", "application/vnd.github+json");
+        h.setRequestProperty("Cache-Control", "no-cache");
         try (InputStream in = h.getInputStream()) {
             ByteArrayOutputStream b = new ByteArrayOutputStream();
             copy(in, b);

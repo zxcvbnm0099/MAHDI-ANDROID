@@ -26,6 +26,16 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     /** The archived chats are shown instead of the others (see setArchivedView). */
     private boolean showArchived;
     private FrameLayout navSlot;
+    private final android.os.Handler updateHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable updatePoll = new Runnable() {
+        @Override
+        public void run() {
+            if (isFinishing() || isDestroyed() || !shown) return;
+            Sideload updates = Sideload.get();
+            if (updates != null) updates.checkLive(MainActivity.this, MainActivity.this::render);
+            updateHandler.postDelayed(this, 60_000L);
+        }
+    };
 
     @Override
     protected void onNewIntent(Intent intent) {
@@ -150,6 +160,8 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         Account.VIBE.refreshIfStale(this);
         Account.HERMES.refreshIfStale(this);
         Account.MUSE.refreshIfStale(this);
+        updateHandler.removeCallbacks(updatePoll);
+        updateHandler.post(updatePoll);
     }
 
     private final Runnable waitingChanged = this::render;
@@ -166,6 +178,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
 
     @Override
     protected void onPause() {
+        updateHandler.removeCallbacks(updatePoll);
         shown = false;
         hold.up(); // (a touch may end elsewhere now)
         bubbleFollows();
@@ -310,6 +323,15 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
                     getString(showArchived ? R.string.main_archived_back : R.string.main_archived_open));
             arch.setOnClickListener(v -> setArchivedView(!showArchived));
             top.addView(arch, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
+        }
+        Sideload updates = Sideload.get();
+        if (updates != null) {
+            boolean avail = updates.hasUpdate();
+            android.widget.ImageButton upd = iconButton(this, R.drawable.ms_download,
+                    getString(R.string.mahdi_update_btn_check));
+            if (avail) upd.setImageTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+            upd.setOnClickListener(v -> updates.openUpdateSheet(this));
+            top.addView(upd, new LinearLayout.LayoutParams(dp(this, 44), dp(this, 44)));
         }
         android.widget.ImageButton search = iconButton(this, R.drawable.ms_search, getString(R.string.search_title));
         search.setOnClickListener(v -> go(SearchActivity.class));

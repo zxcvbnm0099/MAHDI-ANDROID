@@ -20,6 +20,15 @@ interface Sideload {
     /** Looks for a newer Buddy now, then shows what's new with Update, or says there is none. False: it can't here. */
     boolean openUpdateSheet(Activity a);
 
+    /** Checks immediately while the app is open; notifies callback on UI state change and auto-opens sheet once per version. */
+    default void checkLive(Activity a, Runnable onStateChanged) {
+    }
+
+    /** True when the last live check found a newer release ready to install. */
+    default boolean hasUpdate() {
+        return false;
+    }
+
     /** The user switched Update notices: Off takes a waiting notice away, On also tells again of a version told before. */
     void setNotices(Context c, boolean on);
 

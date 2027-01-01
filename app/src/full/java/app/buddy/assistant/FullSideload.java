@@ -19,6 +19,16 @@ final class FullSideload implements Sideload {
     }
 
     @Override
+    public void checkLive(Activity a, Runnable onStateChanged) {
+        Updates.checkLive(a, onStateChanged);
+    }
+
+    @Override
+    public boolean hasUpdate() {
+        return Updates.hasUpdate;
+    }
+
+    @Override
     public void setNotices(Context c, boolean on) {
         Prefs.setUpdateNotices(c, on);
         if (!on) Updates.cancel(c);
