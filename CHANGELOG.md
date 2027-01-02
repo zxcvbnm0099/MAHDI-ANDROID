@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.2.6] - MAHDI-ANDROID (2027-01-02)
+
+### Fixed
+- **Codex non-interactive approval failure (`linux/buddy-run`, `HELPER_VERSION` `81 → 82`)**:
+  - Passed `-c 'approval_policy="never"'` to `codex exec` and `codex exec resume`, eliminating the `This thread is configured to ask a human for approval. codex exec runs non-interactively and immediately rejects approval requests it receives` error (Mahdi's own MCP approval cards continue handling user approvals).
+
 ## [4.2.5] - MAHDI-ANDROID (2027-01-02)
 
 ### Removed

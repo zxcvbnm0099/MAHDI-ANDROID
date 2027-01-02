@@ -22,7 +22,7 @@
 #   buddy-run <token> adopt <session> <claude|codex> <agent-session-id>  continue that session as a Buddy chat
 # (-: the token comes as the first line of the input, where no other program can read it as it could a command line)
 # Every event sent to the app carries "buddy_session" so the app can route it.
-HELPER_VERSION=81
+HELPER_VERSION=82
 set -u
 export PATH=$HOME/.local/bin:$HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 # Antigravity's Google sign-in is a file here (no keyring); a new one goes into the second since 1.6.2, which it finds
@@ -1374,7 +1374,8 @@ run_codex() {
   local cfg=(-c 'mcp_servers.phone.url="'"$URL"'/mcp?chat='"$SID"'"'
     -c 'mcp_servers.phone.bearer_token_env_var="BUDDY_TOKEN"'
     -c 'mcp_servers.phone.default_tools_approval_mode="approve"'
-    -c 'mcp_servers.phone.tool_timeout_sec=600')
+    -c 'mcp_servers.phone.tool_timeout_sec=600'
+    -c 'approval_policy="never"')
   local n
   for n in $(jq -r '.[].name' <<<"$EXTRA"); do
     cfg+=(-c 'mcp_servers.'"$n"'.url="'"$URL"'/mcpx/'"$n"'"'
