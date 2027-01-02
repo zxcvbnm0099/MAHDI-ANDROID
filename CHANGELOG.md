@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.2.5] - MAHDI-ANDROID (2027-01-02)
+
+### Removed
+- Removed the continuous "هيروس / HEROES" wake-word voice listener (`HeroesWakeService`), its manifest service entry, boot/restart hooks, Settings switch, `Prefs` flags, and `mahdi_heroes_*` localized strings across all 20 locales.
+
 ## [4.2.4] - MAHDI-ANDROID (2027-01-01)
 
 ### Fixed (Real OpenCode/Claude/Codex Thinking OFF & Silent Background Wake)

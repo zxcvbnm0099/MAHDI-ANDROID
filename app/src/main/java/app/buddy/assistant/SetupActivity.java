@@ -350,22 +350,6 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                     Prefs.setThinkingEnabled(this, on);
                     Prefs.setThinkingOpen(this, on);
                 }), full());
-        FullFeatures full = Edition.full();
-        if (full != null) {
-            g.addView(switchRow(this, getString(R.string.mahdi_heroes_title),
-                    getString(R.string.mahdi_heroes_sub),
-                    Prefs.heroesWakeEnabled(this), on -> {
-                        if (on && !Voice.micAllowed(this)) {
-                            Prefs.setHeroesWakeEnabled(this, true);
-                            Voice.askMic(this, 420);
-                            return;
-                        }
-                        Prefs.setHeroesWakeEnabled(this, on);
-                        full.syncHeroesWake(this);
-                        Toast.makeText(this, on ? R.string.mahdi_heroes_enabled_toast : R.string.mahdi_heroes_disabled_toast,
-                                Toast.LENGTH_LONG).show();
-                    }), full());
-        }
         AgentProfiles.Profile active = AgentProfiles.active(this);
         g.addView(linkRow(this, getString(R.string.mahdi_profiles_title),
                 active == null ? getString(R.string.mahdi_profiles_sub) : active.name + " · " + Account.nameOf(active.agent),
@@ -1842,23 +1826,6 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);
         list.addView(ver, full());
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == 420) {
-            FullFeatures full = Edition.full();
-            if (Voice.micAllowed(this)) {
-                Prefs.setHeroesWakeEnabled(this, true);
-                if (full != null) full.syncHeroesWake(this);
-                Toast.makeText(this, R.string.mahdi_heroes_enabled_toast, Toast.LENGTH_LONG).show();
-            } else {
-                Prefs.setHeroesWakeEnabled(this, false);
-                if (full != null) full.syncHeroesWake(this);
-                render();
-            }
-        }
     }
 
     // ------------------------------------------------------------- setup card

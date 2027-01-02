@@ -78,7 +78,6 @@ final class Edition {
         ScreenHost.set(new CoreScreenHost(BuddyCore.get())); // the Routines page needs it too, without the service
         if (!Prefs.accessWanted(a) || Aside.active()) BuddyCore.get().keepRunning();
         HomeShortcuts.routinesChanged(a); // routine buttons on the home screen: those of deleted routines greyed out
-        HeroesWakeService.sync(a); // resume "هيروس" / "HEROES" wake-word listener if enabled
     }
 
     /** The core is starting: what only this app does then. */

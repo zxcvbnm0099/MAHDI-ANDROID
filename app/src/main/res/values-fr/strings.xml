@@ -3499,21 +3499,13 @@
     <string name="mahdi_export_empty">Aucun message à exporter.</string>
     <string name="mahdi_save">Enregistrer</string>
 
-    <!-- MAHDI-ANDROID v4.2.0 Thinking toggle & HEROES wake word -->
+    <!-- MAHDI-ANDROID v4.2.0 Thinking toggle -->
     <string name="mahdi_thinking_on_short">Pensée ON</string>
     <string name="mahdi_thinking_off_short">Pensée OFF</string>
     <string name="mahdi_thinking_title">Mode réflexion (Thinking)</string>
     <string name="mahdi_thinking_sub">Afficher le raisonnement. Désactivez pour des réponses plus rapides.</string>
     <string name="mahdi_thinking_enabled_toast">Mode réflexion activé.</string>
     <string name="mahdi_thinking_disabled_toast">Mode réflexion désactivé (rapide).</string>
-    <string name="mahdi_heroes_title">Réveil vocal HEROES ("هيروس")</string>
-    <string name="mahdi_heroes_sub">Écoute même verrouillé ou fermé. Dites "هيروس" ou "HEROES" pour ouvrir la bulle et contrôler le téléphone à la voix.</string>
-    <string name="mahdi_heroes_channel">Réveil vocal HEROES</string>
-    <string name="mahdi_heroes_notice_title">MAHDI-ANDROID · HEROES prêt</string>
-    <string name="mahdi_heroes_notice_text">Dites "هيروس" ou "HEROES" pour donner une commande vocale.</string>
-    <string name="mahdi_heroes_stop">Arrêter</string>
-    <string name="mahdi_heroes_enabled_toast">Réveil vocal HEROES activé.</string>
-    <string name="mahdi_heroes_disabled_toast">Réveil vocal HEROES arrêté.</string>
 
     <!-- MAHDI-ANDROID v4.2.3 fast mode label -->
     <string name="mahdi_fast_working">Exécution rapide…</string>

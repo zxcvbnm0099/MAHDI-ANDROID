@@ -203,11 +203,6 @@ final class FullFeaturesImpl implements FullFeatures {
     }
 
     @Override
-    public void syncHeroesWake(Context c) {
-        HeroesWakeService.sync(c);
-    }
-
-    @Override
     public boolean checkRows(CheckActivity a, String place, List<CheckActivity.Result> into) {
         return FullChatUi.checkRows(a, place, into);
     }

@@ -126,11 +126,5 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Local coding agent server for interactive runs, scheduled tasks and user approvals" />
         </service>
-
-        <!-- Continuous wake-word listener for "هيروس" / "HEROES" (MAHDI-ANDROID), active even when locked/closed. -->
-        <service
-            android:name=".HeroesWakeService"
-            android:exported="false"
-            android:foregroundServiceType="microphone" />
     </application>
 </manifest>
